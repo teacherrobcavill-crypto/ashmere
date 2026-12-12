@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "bookId": "ashmere",
+  "title": "Ashmere",
+  "weatherDisplayNames": {
+    "darkness": "Sea-Fog",
+    "sandstorm": "Salt-Squall",
+    "scorched_earth": "Furnace Ash",
+    "cleansing_rain": "Estuary Deluge",
+    "arcane_winds": "Lantern Gale"
+  },
+  "arenas": {
+    "salt-refinery": {
+      "id": "salt-refinery",
+      "name": "The Salt-Refinery",
+      "backdrop": "assets/art/districts/salt-refinery.webp"
+    },
+    "silt-docks": {
+      "id": "silt-docks",
+      "name": "The Silt Docks",
+      "backdrop": "assets/art/districts/silt-docks.webp"
+    },
+    "lantern-square": {
+      "id": "lantern-square",
+      "name": "Lantern Square",
+      "backdrop": "assets/art/districts/lantern-square.webp"
+    }
+  },
+  "units": {
+    "ashmere:surveyor": {
+      "id": "ashmere:surveyor",
+      "name": "The Surveyor",
+      "family": "humanoid",
+      "baseStats": { "hp": 8, "power": 8, "speed": 8 },
+      "abilities": ["strike", "deflection", "concuss"],
+      "sprite": "assets/art/ashmere/units/surveyor.webp"
+    },
+    "ashmere:lantern-jack": {
+      "id": "ashmere:lantern-jack",
+      "name": "Lantern-Jack",
+      "family": "mechanical",
+      "baseStats": { "hp": 9, "power": 9, "speed": 6 },
+      "abilities": ["zap", "scorched_earth", "conflagrate"],
+      "sprite": "assets/art/ashmere/units/lantern-jack.webp"
+    },
+    "ashmere:ash-wisp": {
+      "id": "ashmere:ash-wisp",
+      "name": "Ash-Wisp",
+      "family": "magic",
+      "baseStats": { "hp": 7, "power": 9, "speed": 8 },
+      "abilities": ["arcane_bolt", "darkness", "nocturnal_strike"],
+      "sprite": "assets/art/ashmere/units/ash-wisp.webp"
+    },
+    "ashmere:brine-hound": {
+      "id": "ashmere:brine-hound",
+      "name": "Brine-Hound",
+      "family": "aquatic",
+      "baseStats": { "hp": 9, "power": 8, "speed": 7 },
+      "abilities": ["water_jet", "cleansing_rain", "whirlpool"],
+      "sprite": "assets/art/ashmere/units/brine-hound.webp"
+    },
+    "ashmere:sluice-crow": {
+      "id": "ashmere:sluice-crow",
+      "name": "Sluice-Crow",
+      "family": "flying",
+      "baseStats": { "hp": 6, "power": 8, "speed": 10 },
+      "abilities": ["pecking_strike", "flurry", "sandstorm"],
+      "sprite": "assets/art/ashmere/units/sluice-crow.webp"
+    },
+    "ashmere:cinder-burner": {
+      "id": "ashmere:cinder-burner",
+      "name": "Cinder-Burner",
+      "family": "elemental",
+      "baseStats": { "hp": 8, "power": 9, "speed": 7 },
+      "abilities": ["ember_lash", "immolate", "conflagrate"],
+      "sprite": "assets/art/ashmere/units/cinder-burner.webp"
+    },
+    "ashmere:brine-ooze": {
+      "id": "ashmere:brine-ooze",
+      "name": "Brine-Ooze",
+      "family": "aquatic",
+      "baseStats": { "hp": 10, "power": 7, "speed": 7 },
+      "abilities": ["water_jet", "regenerate", "whirlpool"],
+      "sprite": "assets/art/ashmere/units/brine-ooze.webp"
+    },
+    "ashmere:salt-rat": {
+      "id": "ashmere:salt-rat",
+      "name": "Salt-Rat",
+      "family": "critter",
+      "baseStats": { "hp": 6, "power": 8, "speed": 10 },
+      "abilities": ["scratch", "flurry", "rend"],
+      "sprite": "assets/art/ashmere/units/salt-rat.webp"
+    },
+    "ashmere:dock-enforcer": {
+      "id": "ashmere:dock-enforcer",
+      "name": "Dock-Enforcer",
+      "family": "humanoid",
+      "baseStats": { "hp": 9, "power": 8, "speed": 7 },
+      "abilities": ["strike", "mend", "concuss"],
+      "sprite": "assets/art/ashmere/units/dock-enforcer.webp"
+    },
+    "ashmere:dredge-automaton": {
+      "id": "ashmere:dredge-automaton",
+      "name": "Dredge-Automaton",
+      "family": "mechanical",
+      "baseStats": { "hp": 10, "power": 9, "speed": 5 },
+      "abilities": ["zap", "sandstorm", "deflection"],
+      "sprite": "assets/art/ashmere/units/dredge-automaton.webp"
+    },
+    "ashmere:drowned-mariner": {
+      "id": "ashmere:drowned-mariner",
+      "name": "Drowned Mariner",
+      "family": "undead",
+      "baseStats": { "hp": 8, "power": 9, "speed": 7 },
+      "abilities": ["shadow_slash", "darkness", "howl"],
+      "sprite": "assets/art/ashmere/units/drowned-mariner.webp"
+    },
+    "ashmere:hull-peeler": {
+      "id": "ashmere:hull-peeler",
+      "name": "The Hull-Peeler",
+      "family": "undead",
+      "baseStats": { "hp": 10, "power": 9, "speed": 5 },
+      "abilities": ["shadow_slash", "darkness", "nocturnal_strike"],
+      "sprite": "assets/art/ashmere/units/hull-peeler.webp",
+      "scale": 1.35
+    }
+  },
+  "encounters": {
+    "ashmere:refinery-skirmish": {
+      "id": "ashmere:refinery-skirmish",
+      "title": "Salt-Refinery Skirmish",
+      "arenaId": "salt-refinery",
+      "aiProfile": "wild",
+      "xpReward": 180,
+      "enemies": [
+        { "unitId": "ashmere:cinder-burner", "level": 1, "rank": 1.0 },
+        { "unitId": "ashmere:brine-ooze", "level": 1, "rank": 1.0 },
+        { "unitId": "ashmere:salt-rat", "level": 2, "rank": 1.0 }
+      ]
+    },
+    "ashmere:dock-rivals": {
+      "id": "ashmere:dock-rivals",
+      "title": "Silt Docks Rival Crew",
+      "arenaId": "silt-docks",
+      "aiProfile": "tactical",
+      "xpReward": 270,
+      "enemies": [
+        { "unitId": "ashmere:dock-enforcer", "level": 2, "rank": 1.1 },
+        { "unitId": "ashmere:dredge-automaton", "level": 2, "rank": 1.1 },
+        { "unitId": "ashmere:drowned-mariner", "level": 2, "rank": 1.1 }
+      ]
+    },
+    "ashmere:hull-peeler-boss": {
+      "id": "ashmere:hull-peeler-boss",
+      "title": "Act I Boss: The Hull-Peeler",
+      "arenaId": "silt-docks",
+      "aiProfile": "scripted",
+      "isBoss": true,
+      "bossDamageReduction": 0.5,
+      "xpReward": 450,
+      "enemies": [
+        {
+          "unitId": "ashmere:hull-peeler",
+          "level": 3,
+          "rank": 1.3,
+          "aiProfile": "scripted",
+          "script": [
+            { "when": { "turn": 1 }, "action": { "type": "ABILITY", "abilityId": "darkness" } },
+            { "when": { "turnMod": 3, "remainder": 0 }, "action": { "type": "ABILITY", "abilityId": "nocturnal_strike" } },
+            { "when": { "weatherNot": "darkness" }, "action": { "type": "ABILITY", "abilityId": "darkness" } }
+          ]
+        }
+      ]
+    }
+  }
+}
