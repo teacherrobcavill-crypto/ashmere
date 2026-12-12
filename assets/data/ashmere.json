@@ -56,7 +56,7 @@
       "name": "Brine-Hound",
       "family": "aquatic",
       "baseStats": { "hp": 9, "power": 8, "speed": 7 },
-      "abilities": ["water_jet", "cleansing_rain", "whirlpool"],
+      "abilities": ["water_jet", "cleansing_rain", "tidal_salve"],
       "sprite": "assets/art/ashmere/units/brine-hound.webp"
     },
     "ashmere:sluice-crow": {

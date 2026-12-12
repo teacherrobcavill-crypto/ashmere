@@ -2934,6 +2934,13 @@ body {
     return vars.campaign;
   }
 
+  function resetStoryCampaign(v) {
+    var vars = getVars(v);
+    if (!vars) return createStoryCampaign();
+    vars.campaign = createStoryCampaign();
+    return vars.campaign;
+  }
+
   function recruit(unitId, v) {
     var c = ensureStoryCampaign(v);
     if (!unitId) return false;
@@ -3007,6 +3014,7 @@ body {
 
   var api = {
     ensureStoryCampaign: ensureStoryCampaign,
+    resetStoryCampaign: resetStoryCampaign,
     recruit: recruit,
     downedCount: downedCount,
     restAll: restAll,
@@ -3663,6 +3671,7 @@ document.addEventListener("error", function (ev) {
   [[Begin the Survey|PrologueSetup]]
   [[Battle Test Arena (2.5D Pet Combat)|ProtoCombat_Launcher]]
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="9" name="PrologueSetup" tags="nobr" position="1100,100" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
+&lt;&lt;run setup.battle.resetStoryCampaign(State.variables)&gt;&gt;
 &lt;p class=&quot;passage-kicker&quot;&gt;Prologue &amp;middot; The Last Autumn Barge&lt;/p&gt;
 &lt;h1&gt;The Surveyor&#39;s Papers&lt;/h1&gt;
 &lt;p class=&quot;has-dropcap&quot;&gt;The Regency clerk who drew up your commission left the identity lines blank, which is either trust or laziness. Fill them in before the barge docks. Ashmere will read these papers more than once, and it will call you what they say.&lt;/p&gt;

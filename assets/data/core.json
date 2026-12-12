@@ -94,6 +94,19 @@
       "kind": "buff",
       "immortal": true,
       "description": "Cannot die until the end of the round, when it collapses."
+    },
+    "braced": {
+      "id": "braced",
+      "name": "Braced",
+      "kind": "buff",
+      "damageTakenMult": 0.5,
+      "description": "Reduces incoming attack damage by 50% on the swap-in round."
+    },
+    "tidal_salve": {
+      "id": "tidal_salve",
+      "name": "Tidal Salve",
+      "kind": "hot",
+      "description": "Restores 18% max HP at the end of each round, even while on the backline."
     }
   },
   "abilities": {
@@ -431,6 +444,29 @@
         }
       ],
       "description": "Deals Elemental damage, dealing double damage if the target is Burning."
+    },
+    "field_draught": {
+      "id": "field_draught",
+      "name": "Field Draught",
+      "family": "humanoid",
+      "style": "buff",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [{ "kind": "heal", "base": 35, "healPct": 0.35 }],
+      "description": "Universal self-heal. Restores 35% of the active companion's max HP (3-turn cooldown per companion)."
+    },
+    "tidal_salve": {
+      "id": "tidal_salve",
+      "name": "Tidal Salve",
+      "family": "aquatic",
+      "style": "buff",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "targetAlly": true,
+      "effects": [{ "kind": "hot", "base": 16, "healPct": 0.18, "duration": 3, "statusId": "tidal_salve" }],
+      "description": "Coats any living companion (active or benched) in restorative brine, healing 18% max HP per round for 3 rounds."
     }
   }
 }
