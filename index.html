@@ -2880,29 +2880,9 @@ body {
   });
 })();
 /* twine-user-script #6: "06-battle.js" */
-/* Ashmere Story Combat Helpers — Companion Recruitment, Rest & Encounter Launch */
+/* Ashmere Story Combat Helpers — Thin SugarCube Adapter */
 (function () {
   "use strict";
-
-  var UNIT_BASE_HP = {
-    "ashmere:surveyor": 8,
-    "ashmere:lantern-jack": 9,
-    "ashmere:ash-wisp": 7,
-    "ashmere:brine-hound": 9,
-    "ashmere:sluice-crow": 6
-  };
-
-  var UNIT_HP_MULT = {
-    "ashmere:surveyor": 2.0
-  };
-
-  function calcMaxHp(unitId, level, rank) {
-    var baseHp = UNIT_BASE_HP[unitId] || 8;
-    var hpMult = UNIT_HP_MULT[unitId] || 1.0;
-    var lv = Math.max(1, Math.min(25, Math.floor(level || 1)));
-    var r = rank && rank > 0 ? rank : 1.0;
-    return Math.round((100 + baseHp * 5 * lv * r) * hpMult);
-  }
 
   function getVars(v) {
     if (v) return v;
@@ -2910,96 +2890,70 @@ body {
     return null;
   }
 
-  function createStoryCampaign() {
-    var surveyorId = "ashmere:surveyor";
+  function getBattlefield() {
+    return typeof window !== "undefined" ? window.AshmereBattlefield : null;
+  }
+
+  function createEmptyShell() {
     return {
       schemaVersion: 1,
       bookId: "ashmere",
       hardMode: false,
       cameraMode: "gentle_pan",
-      lastSquadIds: [surveyorId],
-      compendium: [
-        {
-          unitId: surveyorId,
-          level: 1,
-          xp: 0,
-          hp: calcMaxHp(surveyorId, 1, 1.0),
-          rank: 1.0
-        }
-      ]
+      lastSquadIds: [],
+      compendium: []
     };
   }
 
   function ensureStoryCampaign(v) {
     var vars = getVars(v);
-    if (!vars) return createStoryCampaign();
+    var bf = getBattlefield();
+    if (!vars) {
+      return bf ? bf.createStoryCampaign("ashmere") : createEmptyShell();
+    }
     if (!vars.campaign || !Array.isArray(vars.campaign.compendium) || vars.campaign.compendium.length === 0) {
-      vars.campaign = createStoryCampaign();
+      vars.campaign = bf ? bf.createStoryCampaign("ashmere") : createEmptyShell();
     }
     return vars.campaign;
   }
 
   function resetStoryCampaign(v) {
     var vars = getVars(v);
-    if (!vars) return createStoryCampaign();
-    vars.campaign = createStoryCampaign();
-    return vars.campaign;
+    var bf = getBattlefield();
+    var fresh = bf ? bf.createStoryCampaign("ashmere") : createEmptyShell();
+    if (vars) {
+      vars.campaign = fresh;
+    }
+    return fresh;
   }
 
   function recruit(unitId, v) {
     var c = ensureStoryCampaign(v);
-    if (!unitId) return false;
-    for (var i = 0; i < c.compendium.length; i++) {
-      if (c.compendium[i].unitId === unitId) {
-        return false;
-      }
-    }
-    c.compendium.push({
-      unitId: unitId,
-      level: 1,
-      xp: 0,
-      hp: calcMaxHp(unitId, 1, 1.0),
-      rank: 1.0
-    });
-    if (!Array.isArray(c.lastSquadIds)) {
-      c.lastSquadIds = [];
-    }
-    if (c.lastSquadIds.length < 3 && c.lastSquadIds.indexOf(unitId) === -1) {
-      c.lastSquadIds.push(unitId);
-    }
-    return true;
+    var bf = getBattlefield();
+    return bf ? bf.recruitCompanion(c, unitId) : false;
   }
 
   function downedCount(v) {
     var vars = getVars(v);
-    var c = vars && vars.campaign;
-    if (!c || !c.hardMode || !Array.isArray(c.compendium)) return 0;
-    var count = 0;
-    for (var i = 0; i < c.compendium.length; i++) {
-      if (Math.floor(c.compendium[i].hp || 0) <= 0) {
-        count++;
-      }
-    }
-    return count;
+    var bf = getBattlefield();
+    return bf && vars && vars.campaign ? bf.getDownedCount(vars.campaign) : 0;
   }
 
   function restAll(v) {
     var c = ensureStoryCampaign(v);
-    if (typeof window !== "undefined" && window.AshmereBattlefield && window.AshmereBattlefield.restCompendium) {
-      window.AshmereBattlefield.restCompendium(c);
-    }
-    for (var i = 0; i < c.compendium.length; i++) {
-      var u = c.compendium[i];
-      u.hp = calcMaxHp(u.unitId, u.level, u.rank);
+    var bf = getBattlefield();
+    if (bf && bf.restCompendium) {
+      bf.restCompendium(c);
     }
   }
 
   function startEncounter(opts) {
-    if (typeof window === "undefined" || !window.AshmereBattlefield) return;
+    var bf = getBattlefield();
+    if (!bf) return;
     var vars = getVars();
     ensureStoryCampaign(vars);
     var selector = (opts && (opts.container || opts.mount)) || "#ab-mount";
-    window.AshmereBattlefield.start({
+    bf.start({
       container: selector,
       encounterId: opts.encounterId,
       bookId: (opts && opts.bookId) || "ashmere",
@@ -3034,49 +2988,32 @@ body {
   }
 })();
 /* twine-user-script #7: "99-combat-prototype.js" */
-/* Ashmere Battle Test Arena — SugarCube Launcher & Mount Helpers (Milestone 6) */
+/* Ashmere Battle Test Arena — Thin SugarCube Adapter */
 (function () {
   "use strict";
 
-  var UNIT_META = {
-    "ashmere:surveyor": { name: "The Surveyor", family: "Humanoid", baseHp: 8, hpMult: 2.0 },
-    "ashmere:lantern-jack": { name: "Lantern-Jack", family: "Mechanical", baseHp: 9 },
-    "ashmere:ash-wisp": { name: "Ash-Wisp", family: "Magic", baseHp: 7 },
-    "ashmere:brine-hound": { name: "Brine-Hound", family: "Aquatic", baseHp: 9 },
-    "ashmere:sluice-crow": { name: "Sluice-Crow", family: "Flying", baseHp: 6 }
-  };
-
-  function calcMaxHp(unitId, level, rank) {
-    var meta = UNIT_META[unitId];
-    var baseHp = meta ? meta.baseHp : 8;
-    var hpMult = (meta && meta.hpMult) || 1.0;
-    var lv = Math.max(1, Math.min(25, Math.floor(level || 1)));
-    var r = rank && rank > 0 ? rank : 1.0;
-    return Math.round((100 + baseHp * 5 * lv * r) * hpMult);
+  function getBattlefield() {
+    return typeof window !== "undefined" ? window.AshmereBattlefield : null;
   }
 
-  function createFallbackCampaign() {
-    var ids = Object.keys(UNIT_META);
+  function createEmptyShell() {
     return {
       schemaVersion: 1,
       bookId: "ashmere",
       hardMode: false,
       cameraMode: "gentle_pan",
-      lastSquadIds: ids.slice(0, 3),
-      compendium: ids.map(function (id) {
-        return { unitId: id, level: 1, xp: 0, hp: calcMaxHp(id, 1, 1.0), rank: 1.0 };
-      })
+      lastSquadIds: [],
+      compendium: []
     };
   }
 
   function ensureCampaign(v) {
-    if (!v) return createFallbackCampaign();
+    var bf = getBattlefield();
+    if (!v) {
+      return bf ? bf.createDefaultCampaign("ashmere") : createEmptyShell();
+    }
     if (!v.campaign || !Array.isArray(v.campaign.compendium) || v.campaign.compendium.length === 0) {
-      if (typeof window !== "undefined" && window.AshmereBattlefield && window.AshmereBattlefield.createDefaultCampaign) {
-        v.campaign = window.AshmereBattlefield.createDefaultCampaign("ashmere");
-      } else {
-        v.campaign = createFallbackCampaign();
-      }
+      v.campaign = bf ? bf.createDefaultCampaign("ashmere") : createEmptyShell();
     }
     return v.campaign;
   }
@@ -3089,52 +3026,35 @@ body {
 
   function restAll(v) {
     var c = ensureCampaign(v);
-    if (typeof window !== "undefined" && window.AshmereBattlefield && window.AshmereBattlefield.restCompendium) {
-      window.AshmereBattlefield.restCompendium(c);
-    }
-    for (var i = 0; i < c.compendium.length; i++) {
-      var u = c.compendium[i];
-      u.hp = calcMaxHp(u.unitId, u.level, u.rank);
+    var bf = getBattlefield();
+    if (bf && bf.restCompendium) {
+      bf.restCompendium(c);
     }
   }
 
   function resetCampaign(v) {
     var hardMode = !!(v && v.campaign && v.campaign.hardMode);
     var cameraMode = (v && v.campaign && v.campaign.cameraMode) || "gentle_pan";
-    var fresh =
-      typeof window !== "undefined" && window.AshmereBattlefield && window.AshmereBattlefield.createDefaultCampaign
-        ? window.AshmereBattlefield.createDefaultCampaign("ashmere")
-        : createFallbackCampaign();
+    var bf = getBattlefield();
+    var fresh = bf ? bf.createDefaultCampaign("ashmere") : createEmptyShell();
     fresh.hardMode = hardMode;
     fresh.cameraMode = cameraMode;
-    v.campaign = fresh;
+    if (v) {
+      v.campaign = fresh;
+    }
     return fresh;
   }
 
   function getRosterRows(v) {
     var c = ensureCampaign(v);
-    return c.compendium.map(function (u) {
-      var meta = UNIT_META[u.unitId] || { name: u.unitId, family: "Unknown", baseHp: 8 };
-      var maxHp = calcMaxHp(u.unitId, u.level, u.rank);
-      var displayHp = c.hardMode ? Math.max(0, Math.min(maxHp, Math.floor(u.hp))) : maxHp;
-      var xpNext = u.level >= 25 ? 0 : 100 * u.level;
-      return {
-        unitId: u.unitId,
-        name: meta.name,
-        family: meta.family,
-        level: u.level,
-        xp: u.xp || 0,
-        xpNext: xpNext,
-        hp: displayHp,
-        maxHp: maxHp,
-        downed: c.hardMode && displayHp <= 0
-      };
-    });
+    var bf = getBattlefield();
+    return bf && bf.getRosterRows ? bf.getRosterRows(c) : [];
   }
 
   function mountArenaBattle(containerEl) {
     if (!containerEl || typeof window === "undefined") return;
-    if (!window.AshmereBattlefield || typeof window.AshmereBattlefield.start !== "function") {
+    var bf = getBattlefield();
+    if (!bf || typeof bf.start !== "function") {
       containerEl.innerHTML =
         '<div class="callout-box is-danger">Battlefield module failed to load (<code>assets/js/ashmere-battlefield.js</code>).</div>';
       return;
@@ -3144,7 +3064,7 @@ body {
     ensureCampaign(v);
     var encounterId = v.battleEncounterId || "ashmere:refinery-skirmish";
 
-    window.AshmereBattlefield.start({
+    bf.start({
       container: containerEl,
       encounterId: encounterId,
       bookId: "ashmere",
@@ -3182,8 +3102,9 @@ body {
 
       // Preload data packs quietly while on the Test Arena launcher
       var launcherEl = document.getElementById("battle-arena-launcher");
-      if (launcherEl && window.AshmereBattlefield && window.AshmereBattlefield.preload) {
-        window.AshmereBattlefield.preload("ashmere").catch(function () {
+      var bf = getBattlefield();
+      if (launcherEl && bf && bf.preload) {
+        bf.preload("ashmere").catch(function () {
           // Non-fatal; start() will surface any real load error
         });
       }
@@ -3194,11 +3115,12 @@ body {
       ev.preventDefault();
       var $input = jQuery("#ba-campaign-code");
       var $status = jQuery("#ba-code-status");
-      if (!window.AshmereBattlefield) return;
+      var bf = getBattlefield();
+      if (!bf) return;
       try {
         var v = State.variables;
         ensureCampaign(v);
-        var code = window.AshmereBattlefield.exportCampaignCode(v.campaign);
+        var code = bf.exportCampaignCode(v.campaign);
         $input.val(code);
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(code).then(
@@ -3224,14 +3146,15 @@ body {
       ev.preventDefault();
       var $input = jQuery("#ba-campaign-code");
       var $status = jQuery("#ba-code-status");
-      if (!window.AshmereBattlefield) return;
+      var bf = getBattlefield();
+      if (!bf) return;
       var raw = String($input.val() || "").trim();
       if (!raw) {
         $status.text("Paste a campaign code first.").attr("class", "ba-code-status is-err");
         return;
       }
       try {
-        var imported = window.AshmereBattlefield.importCampaignCode(raw);
+        var imported = bf.importCampaignCode(raw);
         State.variables.campaign = imported;
         if (typeof Engine !== "undefined" && typeof Engine.play === "function") {
           Engine.play("ProtoCombat_Launcher");
