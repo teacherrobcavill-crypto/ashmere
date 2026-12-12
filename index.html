@@ -2892,11 +2892,16 @@ body {
     "ashmere:sluice-crow": 6
   };
 
+  var UNIT_HP_MULT = {
+    "ashmere:surveyor": 2.0
+  };
+
   function calcMaxHp(unitId, level, rank) {
     var baseHp = UNIT_BASE_HP[unitId] || 8;
+    var hpMult = UNIT_HP_MULT[unitId] || 1.0;
     var lv = Math.max(1, Math.min(25, Math.floor(level || 1)));
     var r = rank && rank > 0 ? rank : 1.0;
-    return Math.round(100 + baseHp * 5 * lv * r);
+    return Math.round((100 + baseHp * 5 * lv * r) * hpMult);
   }
 
   function getVars(v) {
@@ -3034,7 +3039,7 @@ body {
   "use strict";
 
   var UNIT_META = {
-    "ashmere:surveyor": { name: "The Surveyor", family: "Humanoid", baseHp: 8 },
+    "ashmere:surveyor": { name: "The Surveyor", family: "Humanoid", baseHp: 8, hpMult: 2.0 },
     "ashmere:lantern-jack": { name: "Lantern-Jack", family: "Mechanical", baseHp: 9 },
     "ashmere:ash-wisp": { name: "Ash-Wisp", family: "Magic", baseHp: 7 },
     "ashmere:brine-hound": { name: "Brine-Hound", family: "Aquatic", baseHp: 9 },
@@ -3044,9 +3049,10 @@ body {
   function calcMaxHp(unitId, level, rank) {
     var meta = UNIT_META[unitId];
     var baseHp = meta ? meta.baseHp : 8;
+    var hpMult = (meta && meta.hpMult) || 1.0;
     var lv = Math.max(1, Math.min(25, Math.floor(level || 1)));
     var r = rank && rank > 0 ? rank : 1.0;
-    return Math.round(100 + baseHp * 5 * lv * r);
+    return Math.round((100 + baseHp * 5 * lv * r) * hpMult);
   }
 
   function createFallbackCampaign() {

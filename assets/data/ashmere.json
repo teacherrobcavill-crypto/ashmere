@@ -32,6 +32,7 @@
       "name": "The Surveyor",
       "family": "humanoid",
       "baseStats": { "hp": 8, "power": 8, "speed": 8 },
+      "hpMultiplier": 2.0,
       "abilities": ["strike", "deflection", "concuss"],
       "sprite": "assets/art/ashmere/units/surveyor.webp"
     },
