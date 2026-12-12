@@ -196,18 +196,19 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
-  padding: 0;
+  gap: 4px;
+  min-height: 34px;
+  padding: 5px 10px;
   border-radius: 999px;
   border: 1px solid #3d342a;
   background: var(--bg-surface);
-  color: var(--accent-amber);
+  color: var(--text-muted);
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 11px;
+  font-weight: 600;
   line-height: 1;
   cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -217,9 +218,15 @@ body {
   outline: none;
 }
 
+.audio-toggle.is-playing {
+  border-color: var(--border-accent);
+  background: var(--accent-amber-soft);
+  color: var(--accent-amber);
+}
+
 .audio-toggle.is-muted {
   color: var(--text-muted);
-  opacity: 0.72;
+  opacity: 0.78;
 }
 
 .sheet-audio-row {
@@ -1291,6 +1298,11 @@ body {
 
     ensureContext: function () {
       if (this.ctx) return this.ctx;
+      if (typeof navigator !== "undefined" && navigator.audioSession) {
+        try {
+          navigator.audioSession.type = "playback";
+        } catch (e) { /* ignore unsupported */ }
+      }
       var Ctx = window.AudioContext || window.webkitAudioContext;
       if (!Ctx) return null;
       this.ctx = new Ctx();
@@ -1304,16 +1316,35 @@ body {
       var ctx = this.ensureContext();
       if (!ctx) return;
       var self = this;
+
+      // Play a 1-sample silent buffer synchronously inside the user gesture (iOS Safari unlock)
+      try {
+        var silent = ctx.createBuffer(1, 1, 22050);
+        var src = ctx.createBufferSource();
+        src.buffer = silent;
+        src.connect(ctx.destination);
+        src.start(0);
+      } catch (e) { /* ignore */ }
+
+      var finishUnlock = function () {
+        self.unlocked = (ctx.state === "running");
+        if (self.unlocked && !self.muted && self.lastSpec) {
+          self.applySpec(self.lastSpec, false);
+        }
+        self.syncUI();
+      };
+
       if (ctx.state === "suspended") {
-        ctx.resume().then(function () {
-          self.unlocked = true;
-          if (self.lastSpec) {
-            self.applySpec(self.lastSpec, false);
-          }
-        }).catch(function () { /* wait for next gesture */ });
+        ctx.resume().then(finishUnlock).catch(function () {
+          self.syncUI();
+        });
       } else {
-        this.unlocked = true;
+        finishUnlock();
       }
+    },
+
+    isAudible: function () {
+      return this.unlocked && !this.muted && this.volume > 0;
     },
 
     loadBuffer: function (trackId) {
@@ -1597,17 +1628,31 @@ body {
     setMuted: function (muted) {
       this.muted = Boolean(muted);
       savePrefs(this.muted, this.volume);
-      if (!this.muted) this.unlock();
+      if (!this.muted) {
+        this.unlock();
+      }
       if (this.masterGain && this.ctx) {
         var now = this.ctx.currentTime;
         this.masterGain.gain.cancelScheduledValues(now);
         this.masterGain.gain.setValueAtTime(this.masterGain.gain.value, now);
         this.masterGain.gain.linearRampToValueAtTime(this.muted ? 0 : this.volume, now + 0.12);
       }
+      if (!this.muted && this.ctx && this.ctx.state === "running" && this.lastSpec) {
+        this.applySpec(this.lastSpec, false);
+      }
       this.syncUI();
     },
 
     toggleMute: function () {
+      // If browser hasn't unlocked audio yet, tapping always turns sound ON instead of muting
+      if (!this.unlocked) {
+        if (this.volume === 0) this.volume = 0.75;
+        this.setMuted(false);
+        return;
+      }
+      if (this.muted && this.volume === 0) {
+        this.volume = 0.75;
+      }
       this.setMuted(!this.muted);
     },
 
@@ -1628,13 +1673,15 @@ body {
     },
 
     syncUI: function () {
-      var muted = this.muted || this.volume === 0;
+      var on = this.isAudible();
       var $btn = $("[data-toggle-audio]");
       if ($btn.length) {
-        $btn.attr("aria-pressed", muted ? "true" : "false")
-          .attr("aria-label", muted ? "Unmute audio" : "Mute audio")
-          .toggleClass("is-muted", muted);
-        $btn.find(".audio-icon").text(muted ? "✕" : "♪");
+        $btn.attr("aria-pressed", on ? "true" : "false")
+          .attr("aria-label", on ? "Mute sound" : "Enable sound")
+          .toggleClass("is-playing", on)
+          .toggleClass("is-muted", !on);
+        $btn.find(".audio-icon").text(on ? "🔊" : "🔇");
+        $btn.find(".audio-label").text(on ? "On" : "Off");
       }
       var $slider = $("[data-audio-volume]");
       if ($slider.length) {
@@ -1642,17 +1689,20 @@ body {
       }
       var $val = $("[data-audio-volume-label]");
       if ($val.length) {
-        $val.text(muted ? "Muted" : Math.round(this.volume * 100) + "%");
+        $val.text(on ? (Math.round(this.volume * 100) + "%") : (this.muted ? "Muted" : "Tap to enable"));
       }
     }
   };
 
   setup.audio = engine;
 
-  // Unlock AudioContext on first user gesture (required by iOS Safari)
-  ["pointerdown", "touchstart", "click", "keydown"].forEach(function (evName) {
-    document.addEventListener(evName, function () {
-      if (!engine.unlocked || (engine.ctx && engine.ctx.state === "suspended")) {
+  // Unlock AudioContext on first user gesture anywhere (except the mute toggle, which handles itself)
+  ["touchend", "click", "keydown"].forEach(function (evName) {
+    document.addEventListener(evName, function (ev) {
+      if (ev && ev.target && ev.target.closest && ev.target.closest("[data-toggle-audio]")) {
+        return;
+      }
+      if (!engine.muted && (!engine.unlocked || (engine.ctx && engine.ctx.state === "suspended"))) {
         engine.unlock();
       }
     }, { passive: true });
@@ -2092,19 +2142,21 @@ document.addEventListener("error", function (ev) {
 &lt;&lt;set _guildTier = setup.factionTierLabel($factions.guild)&gt;&gt;
 &lt;&lt;set _siltTier = setup.factionTierLabel($factions.siltBreakers)&gt;&gt;
 &lt;&lt;set _congTier = setup.factionTierLabel($factions.congregation)&gt;&gt;
-&lt;&lt;set _audioMuted = setup.audio &amp;&amp; (setup.audio.muted || setup.audio.volume === 0)&gt;&gt;
+&lt;&lt;set _audioOn = setup.audio &amp;&amp; setup.audio.isAudible()&gt;&gt;
 &lt;&lt;set _audioVolPct = setup.audio ? Math.round(setup.audio.volume * 100) : 75&gt;&gt;
-&lt;&lt;set _audioBtnClass = &quot;audio-toggle&quot; + (_audioMuted ? &quot; is-muted&quot; : &quot;&quot;)&gt;&gt;
-&lt;&lt;set _audioPressed = _audioMuted ? &quot;true&quot; : &quot;false&quot;&gt;&gt;
-&lt;&lt;set _audioAria = _audioMuted ? &quot;Unmute audio&quot; : &quot;Mute audio&quot;&gt;&gt;
-&lt;&lt;set _audioIcon = _audioMuted ? &quot;✕&quot; : &quot;♪&quot;&gt;&gt;
-&lt;&lt;set _audioVolLabel = _audioMuted ? &quot;Muted&quot; : (_audioVolPct + &quot;%&quot;)&gt;&gt;
+&lt;&lt;set _audioBtnClass = &quot;audio-toggle &quot; + (_audioOn ? &quot;is-playing&quot; : &quot;is-muted&quot;)&gt;&gt;
+&lt;&lt;set _audioPressed = _audioOn ? &quot;true&quot; : &quot;false&quot;&gt;&gt;
+&lt;&lt;set _audioAria = _audioOn ? &quot;Mute sound&quot; : &quot;Enable sound&quot;&gt;&gt;
+&lt;&lt;set _audioIcon = _audioOn ? &quot;🔊&quot; : &quot;🔇&quot;&gt;&gt;
+&lt;&lt;set _audioText = _audioOn ? &quot;On&quot; : &quot;Off&quot;&gt;&gt;
+&lt;&lt;set _audioVolLabel = _audioOn ? (_audioVolPct + &quot;%&quot;) : (setup.audio &amp;&amp; setup.audio.muted ? &quot;Muted&quot; : &quot;Tap to enable&quot;)&gt;&gt;
 
 &lt;div class=&quot;topbar-inner&quot;&gt;
   &lt;span class=&quot;chapter-title&quot;&gt;Act _actRoman &amp;middot; _locName&lt;/span&gt;
   &lt;div class=&quot;topbar-actions&quot;&gt;
     &lt;button type=&quot;button&quot; @class=&quot;_audioBtnClass&quot; data-toggle-audio=&quot;true&quot; @aria-pressed=&quot;_audioPressed&quot; @aria-label=&quot;_audioAria&quot;&gt;
       &lt;span class=&quot;audio-icon&quot; aria-hidden=&quot;true&quot;&gt;_audioIcon&lt;/span&gt;
+      &lt;span class=&quot;audio-label&quot;&gt;_audioText&lt;/span&gt;
     &lt;/button&gt;
     &lt;button type=&quot;button&quot; class=&quot;sheet-toggle&quot; data-toggle-sheet=&quot;true&quot; @aria-expanded=&quot;_sheetOpen&quot;&gt;
       &lt;span&gt;Sheet&lt;/span&gt;
