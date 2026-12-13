@@ -1433,6 +1433,104 @@ body {
       y: 246,
       connections: [],
       rumor: "The Sealed Sluice beneath Ashmere."
+    },
+
+    // ---- Book 2: The Wyrmtithe Marches ----
+    // No Ward Lanterns here: each district carries a Field Status instead
+    // (gilded / greying / ashen). `barred` holds the map's lock line while a spoke is shut.
+    "wyrmsfoot": {
+      id: "wyrmsfoot",
+      book: "book2",
+      name: "Wyrmsfoot",
+      passage: "Hub_Wyrmsfoot",
+      art: "assets/art/wyrmtithe/districts/wyrmsfoot.webp",
+      bed: "bed-wyrmsfoot",
+      defaultField: "gilded",
+      x: 170,
+      y: 128,
+      connections: ["gaunts-keep", "tourney-ground", "tithe-stone-shrine", "greenwood", "old-harrow-manor", "granary-mill"],
+      rumor: "Festival bunting over the market cross, and the Hill above it all."
+    },
+    "gaunts-keep": {
+      id: "gaunts-keep",
+      book: "book2",
+      name: "Gaunt's Keep",
+      passage: null,
+      art: "assets/art/wyrmtithe/districts/gaunts-keep.webp",
+      bed: "bed-wyrms-breath",
+      defaultField: "gilded",
+      barred: "The Knight has no cause to let you in — not yet.",
+      x: 78,
+      y: 52,
+      connections: [],
+      rumor: "The Lord Marshal's banners hang straight in a wind that isn't blowing."
+    },
+    "tourney-ground": {
+      id: "tourney-ground",
+      book: "book2",
+      name: "The Tourney Ground",
+      passage: null,
+      art: "assets/art/wyrmtithe/districts/tourney-ground.webp",
+      bed: "bed-wyrms-breath",
+      defaultField: "gilded",
+      barred: "Way barred.",
+      x: 262,
+      y: 52,
+      connections: [],
+      rumor: "Lists being raked smooth for a tourney nobody has announced."
+    },
+    "tithe-stone-shrine": {
+      id: "tithe-stone-shrine",
+      book: "book2",
+      name: "Tithe-Stone Shrine",
+      passage: "Hub_TitheStoneShrine",
+      art: "assets/art/wyrmtithe/districts/tithe-stone-shrine.webp",
+      bed: "bed-tithe-stone-shrine",
+      defaultField: "gilded",
+      x: 272,
+      y: 150,
+      connections: [],
+      rumor: "The Ring Chapter keeps the Stone, and the Stone keeps the names."
+    },
+    "greenwood": {
+      id: "greenwood",
+      book: "book2",
+      name: "The Greenwood",
+      passage: "Hub_Greenwood",
+      art: "assets/art/wyrmtithe/districts/greenwood.webp",
+      bed: "bed-greenwood",
+      defaultField: "gilded",
+      x: 62,
+      y: 150,
+      connections: [],
+      rumor: "The hunt went in at dawn. Nothing it wanted has come out."
+    },
+    "old-harrow-manor": {
+      id: "old-harrow-manor",
+      book: "book2",
+      name: "Old Harrow Manor",
+      passage: "Hub_OldHarrowManor",
+      art: "assets/art/wyrmtithe/districts/old-harrow-manor.webp",
+      bed: "bed-old-harrow",
+      defaultField: "greying",
+      x: 104,
+      y: 232,
+      connections: [],
+      rumor: "The oldest fields in the Marches, and the first to lose their colour."
+    },
+    "granary-mill": {
+      id: "granary-mill",
+      book: "book2",
+      name: "The Granary-Mill",
+      passage: null,
+      art: "assets/art/wyrmtithe/districts/granary-mill.webp",
+      bed: "bed-wyrms-breath",
+      defaultField: "gilded",
+      barred: "Way barred.",
+      x: 236,
+      y: 232,
+      connections: [],
+      rumor: "The millstones turn day and night, and the sacks come out gold."
     }
   };
 
@@ -1445,6 +1543,25 @@ body {
     "cloister-of-ash",
     "high-terrace"
   ];
+
+  var DISTRICT_ORDER_BOOK2 = [
+    "wyrmsfoot",
+    "gaunts-keep",
+    "tourney-ground",
+    "tithe-stone-shrine",
+    "greenwood",
+    "old-harrow-manor",
+    "granary-mill"
+  ];
+
+  var BOOKS = {
+    ashmere: { chartTitle: "Ashmere Chart", dialogTitle: "Ashmere — District Chart", order: DISTRICT_ORDER, home: "lantern-square" },
+    book2: { chartTitle: "Chart of the Marches", dialogTitle: "The Wyrmtithe Marches — Chart", order: DISTRICT_ORDER_BOOK2, home: "wyrmsfoot" }
+  };
+
+  function getBook(v) {
+    return BOOKS[(v && v.book) || "ashmere"] || BOOKS.ashmere;
+  }
 
   var NPCS = {
     "maren-voss": {
@@ -1494,6 +1611,25 @@ body {
       faction: "Vanished Predecessor",
       portrait: "assets/art/portraits/alistair-greaves.webp",
       defaultNote: "Your vanished Regency predecessor."
+    },
+    // ---- Book 2 ----
+    "edric-gaunt": {
+      name: "Lord Marshal Edric Gaunt",
+      faction: "The Banner Council",
+      portrait: "assets/art/wyrmtithe/portraits/edric-gaunt.webp",
+      defaultNote: "Marshal of the Marches. Handed you the hunt in front of the whole town."
+    },
+    "ysolde-ambry": {
+      name: "Mother Ysolde Ambry",
+      faction: "The Ring Chapter",
+      portrait: "assets/art/wyrmtithe/portraits/ysolde-ambry.webp",
+      defaultNote: "Keeper of the Tithe-Stone. Believes every word carved on it."
+    },
+    "wren-ashby": {
+      name: "Wren Ashby",
+      faction: "The Hedge-Brethren",
+      portrait: "assets/art/wyrmtithe/portraits/wren-ashby.webp",
+      defaultNote: "Poacher, nineteen. Elder sister of the named child. Not telling you where he is."
     }
   };
 
@@ -1533,8 +1669,46 @@ body {
     "ash-urn-sigil": {
       name: "Cloister Urn-Sigil",
       note: "A blackened lead seal lifted from Sister Olenna's oldest ash-urn; it hums faintly near salt water."
+    },
+    // ---- Book 2 ----
+    "open-account-fragment-1": {
+      name: "Open Account — Fragment I",
+      note: "A torn ledger slip in the Tallyman's hand: your name, your Calling, and a debt you don't remember signing."
+    },
+    "tithe-stone-rubbing": {
+      name: "Tithe-Stone Rubbing",
+      note: "Charcoal over the last six names on the Stone. Seven years between each, until the last: four."
+    },
+    "falcon-jesses": {
+      name: "Brass Falcon's Jesses",
+      note: "Red leather tags stamped with Gaunt's hound-and-tower. The bird came down where the gold goes grey."
     }
   };
+
+  // Book 2 Act I: the three Core Leads that gate the Flashpoint (tracked as $flags).
+  var B2_ACT1_CORE_LEADS = ["book2CoreLeadWrenDone", "book2CoreLeadFalconDone", "book2CoreLeadShrineDone"];
+
+  function getB2Act1CoreCount(v) {
+    var fl = (v && v.flags) || {};
+    var count = 0;
+    for (var i = 0; i < B2_ACT1_CORE_LEADS.length; i++) {
+      if (fl[B2_ACT1_CORE_LEADS[i]]) count++;
+    }
+    return count;
+  }
+
+  var CALLING_STAT_PRESETS_BOOK2 = {
+    "ex-warden": { grit: 5, insight: 3, guile: 3, resolve: 3 },
+    "archivist": { grit: 3, insight: 5, guile: 3, resolve: 3 },
+    "fixer": { grit: 3, insight: 3, guile: 5, resolve: 3 }
+  };
+
+  var NESSA_TIER_SCORES_BOOK2 = { warm: 1, guarded: 0, strained: -1 };
+
+  // Core Stat cap rises +3 per Book (saga bible §5).
+  function getStatCap(v) {
+    return v && v.book === "book2" ? 8 : 5;
+  }
 
   var CALLINGS = {
     "ex-warden": { label: "Ex-Warden", primaryStat: "grit" },
@@ -1578,6 +1752,12 @@ body {
       wards[did] = DISTRICTS[did].defaultWard || "lit";
     }
 
+    var fieldStatus = {};
+    for (var f = 0; f < DISTRICT_ORDER_BOOK2.length; f++) {
+      var fid = DISTRICT_ORDER_BOOK2[f];
+      fieldStatus[fid] = DISTRICTS[fid].defaultField || "gilded";
+    }
+
     var npcs = {};
     var npcIds = Object.keys(NPCS);
     for (var j = 0; j < npcIds.length; j++) {
@@ -1586,6 +1766,8 @@ body {
     }
 
     return {
+      // Which Book this run is in: "ashmere" | "book2". Scopes the map, Sheet and battles.
+      book: "ashmere",
       name: "",
       pronouns: Object.assign({}, PRONOUN_PRESETS.they),
       calling: "",
@@ -1603,6 +1785,8 @@ body {
       inScene: false,
       visited: {},
       wards: wards,
+      // Book 2: per-district Field Status ("gilded" | "greying" | "ashen").
+      fieldStatus: fieldStatus,
       vaultsUnlocked: false,
       factions: { guild: 0, siltBreakers: 0, congregation: 0 },
       commitment: "",
@@ -1635,9 +1819,107 @@ body {
         act3Climax: false,
         vaultSluicegate: false,
         memoryTide: false,
-        drownedAuditor: false
-      }
+        drownedAuditor: false,
+        // Book 2 Act I
+        book2CoreLeadWrenDone: false,
+        book2CoreLeadFalconDone: false,
+        book2CoreLeadShrineDone: false,
+        book2FlashpointFired: false,
+        book2FieldsChoice: "",
+        // Set on the ledger page when no completed Ashmere run was found on this device.
+        book2Newcomer: false
+      },
+      // Book 2: Ashmere's closed account, carried forward from the Tallyman's ledger page.
+      // "renew" | "break" | "seat" | "merge" (mirrors Ashmere's $pillars.P8 ending key).
+      ending: "renew",
+      // Book 2: a one-time aside inside Act I's existing side-quest content; flavor only.
+      reconciliationMark: false,
+      // Book 2: the Tallyman's one unapproved fragment of the Surveyor's Open Account.
+      fragment1: false,
+      // Book 2: Nessa's carried Trust tier as chosen on the ledger page ("warm" | "guarded" | "strained").
+      ledgerNessa: "warm"
     };
+  }
+
+  // ---- Book 2: Ashmere completion stamp ----
+  // Ashmere's Final Ledger writes a small record to localStorage so Book 2's ledger page can
+  // pre-select the carried ending and Nessa's tier. No record → renew + Warm.
+  var COMPLETION_KEY = "ashmere.book1.completion";
+
+  function recordAshmereCompletion(v, storage) {
+    var store = storage || (typeof localStorage !== "undefined" ? localStorage : null);
+    if (!store || !v || !v.pillars || !v.pillars.P8) return false;
+    var trust = v.npcs && v.npcs["nessa-kestrel"] ? v.npcs["nessa-kestrel"].trust || 0 : 0;
+    var tier = nessaTrustLabelBook2(trust).toLowerCase();
+    try {
+      store.setItem(COMPLETION_KEY, JSON.stringify({ ending: v.pillars.P8, nessa: tier }));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function readAshmereCompletion(storage) {
+    var store = storage || (typeof localStorage !== "undefined" ? localStorage : null);
+    var fallback = { found: false, ending: "renew", nessa: "warm" };
+    if (!store) return fallback;
+    try {
+      var rec = JSON.parse(store.getItem(COMPLETION_KEY) || "null");
+      var okEnding = rec && ["renew", "break", "seat", "merge"].indexOf(rec.ending) !== -1;
+      var okNessa = rec && Object.prototype.hasOwnProperty.call(NESSA_TIER_SCORES_BOOK2, rec.nessa);
+      if (!okEnding || !okNessa) return fallback;
+      return { found: true, ending: rec.ending, nessa: rec.nessa };
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  // Applied once the Tallyman stamps the ledger page: Lv 7 preset stats, Book 2 resets
+  // (bible §5: Stillness, Key Items, factions and local resources reset per Book).
+  function applyBook2Start(v) {
+    v.book = "book2";
+    if (!CALLINGS[v.calling]) v.calling = "archivist";
+    v.stats = Object.assign({}, CALLING_STAT_PRESETS_BOOK2[v.calling]);
+    v.cinderSalt = 0;
+    v.stillness = 0;
+    v.act = 1;
+    v.location = "wyrmsfoot";
+    v.visited = {};
+    v.items = ["open-account-fragment-1"];
+    v.factions = { guild: 0, siltBreakers: 0, congregation: 0, council: 0, brethren: 0, chapter: 0 };
+    if (["renew", "break", "seat", "merge"].indexOf(v.ending) === -1) v.ending = "renew";
+    if (!Object.prototype.hasOwnProperty.call(NESSA_TIER_SCORES_BOOK2, v.ledgerNessa)) v.ledgerNessa = "warm";
+    v.reconciliationMark = true;
+    v.fragment1 = true;
+    if (v.npcs && v.npcs["nessa-kestrel"]) {
+      v.npcs["nessa-kestrel"].trust = NESSA_TIER_SCORES_BOOK2[v.ledgerNessa];
+      v.npcs["nessa-kestrel"].met = true;
+      v.npcs["nessa-kestrel"].note = "Runs the Tithe-Knight's Pavilion. Followed you through the Breath.";
+    }
+    return v;
+  }
+
+  // Ashmere's Reconciliation Mark for the carried ending (saga bible §5).
+  function reconciliationMarkName(ending) {
+    return {
+      renew: "Ashmere's Seal-Bearer",
+      "break": "Ashmere's Seal-Breaker",
+      seat: "Ashmere's Relieved Auditor",
+      merge: "Ashmere's Fog-Remembered"
+    }[ending] || "Ashmere's Seal-Bearer";
+  }
+
+  function fieldStatusLabel(status) {
+    if (status === "ashen") return "Ashen";
+    if (status === "greying") return "Greying";
+    return "Gilded";
+  }
+
+  // Field Status → the banner's existing Ward-mood CSS class.
+  function fieldStatusMood(status) {
+    if (status === "ashen") return "dark";
+    if (status === "greying") return "rationed";
+    return "lit";
   }
 
   function applySurveyorSetup(v) {
@@ -1723,7 +2005,105 @@ body {
   }
 
   // Unified Act I Storylet & Active Lead Catalog (queried by both Hubs and Region Map)
+  function b2Flag(v, key) {
+    return Boolean(v && v.flags && v.flags[key]);
+  }
+
+  function b2Done(v, key) {
+    return Boolean(v && v.leadsDone && v.leadsDone[key]);
+  }
+
   var STORYLETS = [
+    // ---- Book 2 Act I: The Named Child ----
+    {
+      id: "b2a1_flashpoint",
+      act: 1,
+      district: "wyrmsfoot",
+      passage: "B2A1_Stocks",
+      choiceText: "Push through the crowd at the market cross",
+      tag: "Flashpoint",
+      isBottleneck: true,
+      rumor: "A crowd is gathering at the Wyrmsfoot stocks.",
+      isAvailable: function (v) {
+        return getB2Act1CoreCount(v) === 3 && !b2Flag(v, "book2FlashpointFired");
+      }
+    },
+    {
+      id: "b2a1_lead_wren",
+      act: 1,
+      district: "greenwood",
+      passage: "B2A1_Wren_Start",
+      choiceText: "Follow the hunt's trail under the trees",
+      tag: "Core Lead",
+      isBottleneck: true,
+      rumor: "The hunt has gone quiet somewhere past the deer-path.",
+      isAvailable: function (v) {
+        return !b2Flag(v, "book2CoreLeadWrenDone");
+      }
+    },
+    {
+      id: "b2a1_side_debts",
+      act: 1,
+      district: "greenwood",
+      passage: "B2A1_Debts_Start",
+      choiceText: "Answer the smallholder waving from the hedge",
+      tag: "Side Quest",
+      rumor: "A smallholder has lost a pig to a snare, and the hunt is close.",
+      isAvailable: function (v) {
+        return !b2Done(v, "b2a1_side_debts");
+      }
+    },
+    {
+      id: "b2a1_lead_shrine",
+      act: 1,
+      district: "tithe-stone-shrine",
+      passage: "B2A1_Shrine_Start",
+      choiceText: "Read the names on the Tithe-Stone",
+      tag: "Core Lead",
+      isBottleneck: true,
+      rumor: "Mother Ambry is at the Stone, recutting a name the rain has softened.",
+      isAvailable: function (v) {
+        return !b2Flag(v, "book2CoreLeadShrineDone");
+      }
+    },
+    {
+      id: "b2a1_side_doubt",
+      act: 1,
+      district: "tithe-stone-shrine",
+      passage: "B2A1_Doubt_Start",
+      choiceText: "Follow the novice who says the Mother wants a private word",
+      tag: "Side Quest",
+      rumor: "Mother Ambry has asked for you. Quietly.",
+      isAvailable: function (v) {
+        return !b2Done(v, "b2a1_side_doubt");
+      }
+    },
+    {
+      id: "b2a1_lead_falcon",
+      act: 1,
+      district: "old-harrow-manor",
+      passage: "B2A1_Falcon_Start",
+      choiceText: "Follow the glint out in the grey stubble",
+      tag: "Core Lead",
+      isBottleneck: true,
+      rumor: "Something bright came down in the Old Harrow fields.",
+      isAvailable: function (v) {
+        return !b2Flag(v, "book2CoreLeadFalconDone");
+      }
+    },
+    {
+      id: "b2a1_greyman",
+      act: 1,
+      district: "old-harrow-manor",
+      passage: "B2A1_Harrow_Approach",
+      choiceText: "Go up the lane to the manor house",
+      tag: "Advances to Act II",
+      isBottleneck: true,
+      rumor: "Something walks the Old Harrow fields at dusk, and the stubble greys behind it.",
+      isAvailable: function (v) {
+        return b2Flag(v, "book2FlashpointFired") && !(v.pillars && v.pillars.W2);
+      }
+    },
     {
       id: "act1_p2_surge",
       act: 1,
@@ -2260,11 +2640,12 @@ body {
   // Side-quest reward: +1 to the themed stat, or +1 Cinder-Salt if it is already at 5.
   function awardSideQuestStat(v, statKey) {
     if (!v.stats) v.stats = { grit: 1, insight: 1, guile: 1, resolve: 1 };
-    if ((v.stats[statKey] || 1) >= 5) {
-      v.cinderSalt = clamp((v.cinderSalt || 0) + 1, 0, 5);
+    var cap = getStatCap(v);
+    if ((v.stats[statKey] || 1) >= cap) {
+      if (v.book !== "book2") v.cinderSalt = clamp((v.cinderSalt || 0) + 1, 0, 5);
       return { overflow: true };
     }
-    v.stats[statKey] = clamp((v.stats[statKey] || 1) + 1, 1, 5);
+    v.stats[statKey] = clamp((v.stats[statKey] || 1) + 1, 1, cap);
     return { overflow: false };
   }
 
@@ -2347,7 +2728,7 @@ body {
   }
 
   function adjustFaction(v, factionKey, delta) {
-    if (!v.factions) v.factions = { guild: 0, siltBreakers: 0, congregation: 0 };
+    if (!v.factions) v.factions = { guild: 0, siltBreakers: 0, congregation: 0, council: 0, brethren: 0, chapter: 0 };
     v.factions[factionKey] = clamp((v.factions[factionKey] || 0) + delta, -2, 2);
     return v.factions[factionKey];
   }
@@ -2359,7 +2740,7 @@ body {
 
   function adjustStat(v, statKey, delta) {
     if (!v.stats) v.stats = { grit: 1, insight: 1, guile: 1, resolve: 1 };
-    v.stats[statKey] = clamp((v.stats[statKey] || 1) + delta, 1, 5);
+    v.stats[statKey] = clamp((v.stats[statKey] || 1) + delta, 1, getStatCap(v));
     return v.stats[statKey];
   }
 
@@ -2408,20 +2789,43 @@ body {
     return "Devoted";
   }
 
+  // Book 2: Nessa's Trust tier for the Tallyman's ledger page, wrapping the
+  // existing 5-tier factionTierLabel() scale into the bible's 3-word vocabulary
+  // (Warm / Guarded / Strained) without introducing a second trust mechanic.
+  function nessaTrustLabelBook2(score) {
+    var tier = factionTierLabel(score);
+    if (tier === "Trusted" || tier === "Devoted") return "Warm";
+    if (tier === "Neutral") return "Guarded";
+    return "Strained"; // Hostile or Wary
+  }
+
   function wardLabel(status) {
     if (status === "dark") return "Dark";
     if (status === "rationed") return "Rationed";
     return "Lit";
   }
 
-  function statPips(val) {
-    var n = clamp(val || 0, 0, 5);
-    return "●".repeat(n) + "○".repeat(5 - n);
+  function statPips(val, cap) {
+    var max = cap || 5;
+    var n = clamp(val || 0, 0, max);
+    return "●".repeat(n) + "○".repeat(max - n);
   }
 
   var domain = {
     DISTRICTS: DISTRICTS,
     DISTRICT_ORDER: DISTRICT_ORDER,
+    DISTRICT_ORDER_BOOK2: DISTRICT_ORDER_BOOK2,
+    BOOKS: BOOKS,
+    getBook: getBook,
+    B2_ACT1_CORE_LEADS: B2_ACT1_CORE_LEADS,
+    getB2Act1CoreCount: getB2Act1CoreCount,
+    getStatCap: getStatCap,
+    recordAshmereCompletion: recordAshmereCompletion,
+    readAshmereCompletion: readAshmereCompletion,
+    applyBook2Start: applyBook2Start,
+    reconciliationMarkName: reconciliationMarkName,
+    fieldStatusLabel: fieldStatusLabel,
+    fieldStatusMood: fieldStatusMood,
     NPCS: NPCS,
     ITEMS: ITEMS,
     CALLINGS: CALLINGS,
@@ -2458,6 +2862,7 @@ body {
     callingLabel: callingLabel,
     stillnessLabel: stillnessLabel,
     factionTierLabel: factionTierLabel,
+    nessaTrustLabelBook2: nessaTrustLabelBook2,
     wardLabel: wardLabel,
     statPips: statPips
   };
@@ -2476,6 +2881,7 @@ body {
     setup.callingLabel = callingLabel;
     setup.stillnessLabel = stillnessLabel;
     setup.factionTierLabel = factionTierLabel;
+    setup.nessaTrustLabelBook2 = nessaTrustLabelBook2;
     setup.wardLabel = wardLabel;
     setup.statPips = statPips;
     setup.getActiveLead = function (districtId) {
@@ -2503,6 +2909,9 @@ body {
   }
 
   function getVisibleDistrictIds(v, domain) {
+    if (v && v.book === "book2" && domain.DISTRICT_ORDER_BOOK2) {
+      return domain.DISTRICT_ORDER_BOOK2.slice();
+    }
     var ids = domain.DISTRICT_ORDER.slice();
     if (v && (v.vaultsUnlocked || v.act >= 3)) {
       ids.push("drowned-vaults");
@@ -2510,10 +2919,51 @@ body {
     return ids;
   }
 
+  // Book 2 districts have no Ward Lantern: their mood comes from Field Status.
+  function getNodeMood(v, d, domain) {
+    if (d.book) {
+      var field = (v.fieldStatus && v.fieldStatus[d.id]) || d.defaultField || "gilded";
+      return domain.fieldStatusMood ? domain.fieldStatusMood(field) : "lit";
+    }
+    return d.isVault ? "dark" : ((v.wards && v.wards[d.id]) || "lit");
+  }
+
+  function getBookDistrictInspectorModel(v, d, domain) {
+    var did = d.id;
+    var isCurrent = v.location === did;
+    var field = (v.fieldStatus && v.fieldStatus[did]) || d.defaultField || "gilded";
+    var lead = domain.getActiveLead(v, did);
+    var barred = Boolean(d.barred) || !d.passage;
+    var canTravel = !isCurrent && !v.inScene && !barred;
+
+    var lockText = "";
+    if (!canTravel) {
+      if (isCurrent) lockText = "Current location";
+      else if (barred) lockText = d.barred || "Way barred.";
+      else lockText = "Finish what's before you first.";
+    }
+
+    return {
+      id: did,
+      name: d.name,
+      passage: d.passage,
+      isCurrent: isCurrent,
+      isVault: false,
+      ward: getNodeMood(v, d, domain),
+      lead: lead,
+      metaText: "Field Status: " + domain.fieldStatusLabel(field),
+      noteText: isCurrent ? (lead || "You are here.") : (lead ? "Next step: " + lead : d.rumor),
+      canTravel: canTravel,
+      lockText: lockText
+    };
+  }
+
   function getMapInspectorModel(v, districtId, domain) {
-    var did = districtId || (v && v.location) || "lantern-square";
-    var d = domain.DISTRICTS[did] || domain.DISTRICTS["lantern-square"];
+    var home = domain.getBook ? domain.getBook(v).home : "lantern-square";
+    var did = districtId || (v && v.location) || home;
+    var d = domain.DISTRICTS[did] || domain.DISTRICTS[home];
     did = d.id;
+    if (d.book) return getBookDistrictInspectorModel(v, d, domain);
 
     var isCurrent = v.location === did;
     var isVault = Boolean(d.isVault);
@@ -2564,6 +3014,7 @@ body {
 
   function buildRegionMapSvg(v, selectedDistrictId, domain) {
     var selId = selectedDistrictId || (v && v.location) || "lantern-square";
+    var isBook2 = Boolean(v && v.book === "book2");
     var ids = getVisibleDistrictIds(v, domain);
     var visibleSet = {};
     for (var k = 0; k < ids.length; k++) {
@@ -2571,7 +3022,8 @@ body {
     }
 
     var parts = [
-      '<svg class="hub-svg-map" viewBox="0 0 340 274" role="img" aria-label="Clickable map of Ashmere districts">'
+      '<svg class="hub-svg-map" viewBox="0 0 340 274" role="img" aria-label="' +
+        (isBook2 ? "Clickable map of the Wyrmtithe Marches" : "Clickable map of Ashmere districts") + '">'
     ];
 
     // Derive road lines directly from canonical district coordinates & connections
@@ -2594,7 +3046,7 @@ body {
       var did = ids[i];
       var d = domain.DISTRICTS[did];
       if (!d) continue;
-      var w = d.isVault ? "dark" : ((v.wards && v.wards[did]) || "lit");
+      var w = getNodeMood(v, d, domain);
       var hasLead = domain.getActiveLead(v, did) !== "";
       var cls = "map-node ward-" + w +
         (v.location === did ? " is-current" : "") +
@@ -2674,8 +3126,9 @@ body {
       replaceMapFooter($root, model);
     };
     setup.openMapDialog = function () {
-      setup.uiSelectedDistrict = State.variables.location || "lantern-square";
-      Dialog.create("Ashmere — District Chart", "map-dialog");
+      var book = setup.domain.getBook(State.variables);
+      setup.uiSelectedDistrict = State.variables.location || book.home;
+      Dialog.create(book.dialogTitle, "map-dialog");
       Dialog.wiki(Story.get("RegionMap").processText());
       Dialog.open();
     };
@@ -2742,7 +3195,18 @@ body {
     "stinger-pillar-weight": { url: "assets/audio/web/stingers/stinger-pillar-weight.m4a", loop: false },
     "stinger-breakwater-gutter": { url: "assets/audio/web/stingers/stinger-breakwater-gutter.m4a", loop: false },
     "setpiece-bunker-governor": { url: "assets/audio/web/setpieces/setpiece-bunker-governor.m4a", loop: true },
-    "stinger-overpressure": { url: "assets/audio/web/stingers/stinger-overpressure.m4a", loop: false }
+    "stinger-overpressure": { url: "assets/audio/web/stingers/stinger-overpressure.m4a", loop: false },
+    "setpiece-wyrmtithe-title": { url: "assets/audio/wyrmtithe/web/setpieces/setpiece-wyrmtithe-title.m4a", loop: false },
+    "bed-wyrms-breath": { url: "assets/audio/wyrmtithe/web/beds/bed-wyrms-breath.m4a", loop: true },
+    "cue-wren-ashby": { url: "assets/audio/wyrmtithe/web/cues/cue-wren-ashby.m4a", loop: true },
+    "cue-grey-knight": { url: "assets/audio/wyrmtithe/web/cues/cue-grey-knight.m4a", loop: true },
+    "bed-wyrmsfoot": { url: "assets/audio/wyrmtithe/web/beds/bed-wyrmsfoot.m4a", loop: true },
+    "bed-greenwood": { url: "assets/audio/wyrmtithe/web/beds/bed-greenwood.m4a", loop: true },
+    "bed-tithe-stone-shrine": { url: "assets/audio/wyrmtithe/web/beds/bed-tithe-stone-shrine.m4a", loop: true },
+    "bed-old-harrow": { url: "assets/audio/wyrmtithe/web/beds/bed-old-harrow.m4a", loop: true },
+    "cue-greyman": { url: "assets/audio/wyrmtithe/web/cues/cue-greyman.m4a", loop: true },
+    "stinger-greyman-reseed": { url: "assets/audio/wyrmtithe/web/stingers/stinger-greyman-reseed.m4a", loop: false },
+    "stinger-flashpoint-stocks": { url: "assets/audio/wyrmtithe/web/stingers/stinger-flashpoint-stocks.m4a", loop: false }
   };
 
   if (typeof module === "object" && module.exports) {
@@ -2991,7 +3455,54 @@ body {
     "Act4_End_Break": { bed: "bed-ward-fog-surge", cue: "setpiece-p2-rite", stinger: "stinger-breakwater-gutter" },
     "Act4_End_Seat": { bed: "bed-ward-fog-surge", cue: "cue-greaves-investigation", stinger: "stinger-pillar-weight" },
     "Act4_End_Merge": { bed: "bed-ward-fog-surge", fogOverlay: true, cue: "cue-vane-stillness", stinger: "stinger-stillness-exposure" },
-    "Ending_FinalLedger": { bed: "bed-lantern-square", cue: "cue-nessa-hearth" }
+    "Ending_FinalLedger": { bed: "bed-lantern-square", cue: "cue-nessa-hearth" },
+
+    // ---- Book 2 Act I: The Named Child ----
+    "PrologueSetup_Book2": { bed: null, cue: "setpiece-wyrmtithe-title" },
+    "B2_Ledger": { bed: null, cue: "setpiece-wyrmtithe-title" },
+    "B2_Stamp": { bed: null, cue: "setpiece-wyrmtithe-title" },
+    "B2A1_Arrival": { bed: "bed-wyrms-breath", district: "wyrmsfoot", cue: null },
+    "B2A1_Gaunt": { bed: "bed-wyrmsfoot", district: "wyrmsfoot", cue: null },
+    "B2A1_Pavilion": { bed: "bed-wyrmsfoot", district: "wyrmsfoot", cue: null },
+    "B2A1_Pavilion_Rest": { bed: "bed-wyrmsfoot", district: "wyrmsfoot", cue: null },
+    "Hub_Wyrmsfoot": { bed: "bed-wyrmsfoot", district: "wyrmsfoot", cue: null },
+    "Hub_Greenwood": { bed: "bed-greenwood", district: "greenwood", cue: null },
+    "Hub_TitheStoneShrine": { bed: "bed-tithe-stone-shrine", district: "tithe-stone-shrine", cue: null },
+    "Hub_OldHarrowManor": { bed: "bed-old-harrow", district: "old-harrow-manor", cue: null },
+    "B2A1_Wren_Start": { bed: "bed-greenwood", district: "greenwood", cue: null },
+    "B2A1_Wren_Skirmish": { bed: "bed-greenwood", district: "greenwood", cue: null },
+    "B2A1_Wren_SkirmishLost": { bed: "bed-greenwood", district: "greenwood", cue: null },
+    "B2A1_Wren_Track": { bed: "bed-greenwood", district: "greenwood", cue: null },
+    "B2A1_Wren_Ambush": { bed: "bed-greenwood", district: "greenwood", cue: "cue-wren-ashby" },
+    "B2A1_Wren_Won": { bed: "bed-greenwood", district: "greenwood", cue: "cue-wren-ashby" },
+    "B2A1_Wren_Lost": { bed: "bed-greenwood", district: "greenwood", cue: "cue-wren-ashby" },
+    "B2A1_Wren_Joins": { bed: "bed-greenwood", district: "greenwood", cue: "cue-wren-ashby" },
+    "B2A1_Falcon_Start": { bed: "bed-old-harrow", district: "old-harrow-manor", cue: null },
+    "B2A1_Falcon_Mend": { bed: "bed-old-harrow", district: "old-harrow-manor", cue: null },
+    "B2A1_Falcon_Return": { bed: "bed-old-harrow", district: "old-harrow-manor", cue: null },
+    "B2A1_Shrine_Start": { bed: "bed-tithe-stone-shrine", district: "tithe-stone-shrine", cue: null },
+    "B2A1_Shrine_Anomaly": { bed: "bed-tithe-stone-shrine", district: "tithe-stone-shrine", cue: null, stinger: "stinger-clue-discovery" },
+    "B2A1_Doubt_Start": { bed: "bed-tithe-stone-shrine", district: "tithe-stone-shrine", cue: null },
+    "B2A1_Doubt_Roll": { bed: "bed-tithe-stone-shrine", district: "tithe-stone-shrine", cue: null, stinger: "stinger-clue-discovery" },
+    "B2A1_Debts_Start": { bed: "bed-greenwood", district: "greenwood", cue: null },
+    "B2A1_Debts_Pig": { bed: "bed-greenwood", district: "greenwood", cue: null },
+    "B2A1_Stocks": { bed: "bed-wyrmsfoot", district: "wyrmsfoot", cue: "cue-wren-ashby", stinger: "stinger-flashpoint-stocks" },
+    "B2A1_Stocks_Free": { bed: "bed-wyrmsfoot", district: "wyrmsfoot", cue: "cue-wren-ashby", stinger: "stinger-pillar-weight" },
+    "B2A1_Stocks_Custody": { bed: "bed-wyrmsfoot", district: "wyrmsfoot", cue: "cue-wren-ashby", stinger: "stinger-pillar-weight" },
+    "B2A1_Stocks_Sanctuary": { bed: "bed-wyrmsfoot", district: "wyrmsfoot", cue: "cue-wren-ashby", stinger: "stinger-pillar-weight" },
+    "B2A1_Harrow_Approach": { bed: "bed-old-harrow", district: "old-harrow-manor", cue: null },
+    "B2A1_Harrow_Skirmish": { bed: "bed-old-harrow", district: "old-harrow-manor", cue: null },
+    "B2A1_Harrow_Retry": { bed: "bed-old-harrow", district: "old-harrow-manor", cue: null },
+    "B2A1_Greyman": { bed: "bed-old-harrow", district: "old-harrow-manor", cue: "cue-greyman" },
+    "B2A1_Greyman_Retry": { bed: "bed-old-harrow", district: "old-harrow-manor", cue: "cue-greyman", stinger: "stinger-greyman-reseed" },
+    "B2A1_Greyman_Falls": { bed: "bed-old-harrow", district: "old-harrow-manor", cue: "cue-greyman" },
+    "B2A1_GreyFields": { bed: "bed-old-harrow", district: "old-harrow-manor", cue: "cue-greyman" },
+    "B2A1_Fields_Burn": { bed: "bed-old-harrow", district: "old-harrow-manor", cue: "cue-greyman", stinger: "stinger-pillar-weight" },
+    "B2A1_Fields_Keep": { bed: "bed-old-harrow", district: "old-harrow-manor", cue: "cue-greyman", stinger: "stinger-pillar-weight" },
+    "B2A1_Fields_Bless": { bed: "bed-old-harrow", district: "old-harrow-manor", cue: "cue-greyman", stinger: "stinger-pillar-weight" },
+    "B2A1_TitheDay": { bed: "bed-wyrmsfoot", district: "wyrmsfoot", cue: "cue-grey-knight" },
+    "B2A1_TitheDay_Knight": { bed: "bed-wyrmsfoot", district: "wyrmsfoot", cue: "cue-grey-knight", stinger: "stinger-dread-reveal" },
+    "B2A2_TitleCard": { bed: null, cue: "setpiece-wyrmtithe-title" }
   };
 
   function resolveDistrictBed(districtId, domain) {
@@ -3628,7 +4139,9 @@ body {
       var createFn =
         mode === "arena"
           ? function () { return bf ? bf.createDefaultCampaign("ashmere") : createEmptyShell(); }
-          : function () { return bf ? bf.createStoryCampaign("ashmere") : createEmptyShell(); };
+          : vars && vars.book === "book2"
+            ? function () { return bf && bf.createBook2FreshStartCampaign ? bf.createBook2FreshStartCampaign() : createEmptyShell(); }
+            : function () { return bf ? bf.createStoryCampaign("ashmere") : createEmptyShell(); };
 
       if (!vars) return createFn();
       if (!vars.campaign || !Array.isArray(vars.campaign.compendium) || vars.campaign.compendium.length === 0) {
@@ -3651,6 +4164,16 @@ body {
       var vars = getVars(v);
       var bf = getBattlefield();
       var fresh = bf ? bf.createStoryCampaign("ashmere") : createEmptyShell();
+      if (vars) vars.campaign = fresh;
+      return fresh;
+    }
+
+    function resetBook2Campaign(v) {
+      var vars = getVars(v);
+      var bf = getBattlefield();
+      var fresh = bf && bf.createBook2FreshStartCampaign
+        ? bf.createBook2FreshStartCampaign()
+        : createEmptyShell();
       if (vars) vars.campaign = fresh;
       return fresh;
     }
@@ -3748,7 +4271,7 @@ body {
       if (!rows || rows.length === 0) {
         return '<div class="sheet-item-note">No companions recruited yet.</div>';
       }
-      var pack = bf.getPack ? bf.getPack("ashmere") : null;
+      var pack = bf.getPack ? bf.getPack(c.bookId || "ashmere") : null;
       var unlockedTrinkets = Array.isArray(c.unlockedTrinkets) ? c.unlockedTrinkets : [];
       var html = '<div class="sheet-roster-list" data-sheet-roster="true">';
       for (var i = 0; i < rows.length; i++) {
@@ -3765,6 +4288,16 @@ body {
           " · " +
           hpLabel +
           "</span></div>";
+
+        if (r.masteryRank === 1 || r.masteryRank === 2) {
+          var masteryRoman = r.masteryRank === 2 ? "II" : "I";
+          html +=
+            '<div class="sheet-item-note" data-mastery-rank="' +
+            r.masteryRank +
+            '" style="margin-top:2px;">Mastery Rank ' +
+            masteryRoman +
+            " — a small boost to Power and Speed</div>";
+        }
 
         if (pack && r.loadout && r.unlockedAbilities && r.unlockedAbilities.length > 3) {
           html += '<div class="sheet-item-note" style="margin-top:4px;">Moves (3 active): ';
@@ -3896,6 +4429,7 @@ body {
       isAvailable: isAvailable,
       ensureStoryCampaign: ensureStoryCampaign,
       resetStoryCampaign: resetStoryCampaign,
+      resetBook2Campaign: resetBook2Campaign,
       recruit: recruit,
       unlockTrinket: unlockTrinket,
       equipTrinket: equipTrinket,
@@ -4035,6 +4569,7 @@ body {
 
   if (typeof window !== "undefined" && window.AshmereBattlefield && window.AshmereBattlefield.preload) {
     window.AshmereBattlefield.preload("ashmere").catch(function () {});
+    window.AshmereBattlefield.preload("book2").catch(function () {});
   }
 
   if (typeof setup !== "undefined") {
@@ -4131,6 +4666,8 @@ document.addEventListener("error", function (ev) {
   &lt;/main&gt;
   &lt;nav id=&quot;hud-bottom&quot; data-passage=&quot;HudBottom&quot; aria-label=&quot;Story controls&quot;&gt;&lt;/nav&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="2" name="StoryInit" tags="" position="225,100" size="100,100">&lt;&lt;set _init = setup.domain.createInitialState()&gt;&gt;
+/* Which Book this run is in (&quot;ashmere&quot; | &quot;book2&quot;) */
+&lt;&lt;set $book = _init.book&gt;&gt;
 /* Identity &amp; Calling */
 &lt;&lt;set $name = _init.name&gt;&gt;
 &lt;&lt;set $pronouns = _init.pronouns&gt;&gt;
@@ -4154,6 +4691,7 @@ document.addEventListener("error", function (ev) {
 &lt;&lt;set $inScene = _init.inScene&gt;&gt;
 &lt;&lt;set $visited = _init.visited&gt;&gt;
 &lt;&lt;set $wards = _init.wards&gt;&gt;
+&lt;&lt;set $fieldStatus = _init.fieldStatus&gt;&gt;
 &lt;&lt;set $vaultsUnlocked = _init.vaultsUnlocked&gt;&gt;
 
 /* Factions (-2=Hostile, -1=Wary, 0=Neutral, 1=Trusted, 2=Devoted) */
@@ -4166,20 +4704,31 @@ document.addEventListener("error", function (ev) {
 &lt;&lt;set $leadsDone = _init.leadsDone&gt;&gt;
 &lt;&lt;set $pillars = _init.pillars&gt;&gt;
 /* Misc. local storylet flags (single-scene callbacks, not Pillars) */
-&lt;&lt;set $flags = _init.flags&gt;&gt;</tw-passagedata><tw-passagedata pid="3" name="HudTop" tags="nobr" position="350,100" size="100,100">&lt;&lt;set _locName = setup.getDistrictLabel($location)&gt;&gt;
+&lt;&lt;set $flags = _init.flags&gt;&gt;
+
+/* Book 2: Ashmere&#39;s closed account carried onto the Tallyman&#39;s ledger page */
+&lt;&lt;set $ending = _init.ending&gt;&gt;
+&lt;&lt;set $reconciliationMark = _init.reconciliationMark&gt;&gt;
+&lt;&lt;set $fragment1 = _init.fragment1&gt;&gt;
+&lt;&lt;set $ledgerNessa = _init.ledgerNessa&gt;&gt;</tw-passagedata><tw-passagedata pid="3" name="HudTop" tags="nobr" position="350,100" size="100,100">&lt;&lt;set _locName = setup.getDistrictLabel($location)&gt;&gt;
 &lt;&lt;set _sheetOpen = setup.uiSheetOpen ? &quot;true&quot; : &quot;false&quot;&gt;&gt;
 &lt;&lt;set _drawerClass = &quot;sheet-drawer&quot; + (setup.uiSheetOpen ? &quot; is-open&quot; : &quot;&quot;)&gt;&gt;
 &lt;&lt;set _actRoman = setup.actRoman($act)&gt;&gt;
 &lt;&lt;set _stillLabel = setup.stillnessLabel($stillness)&gt;&gt;
 &lt;&lt;set _callingLabel = setup.callingLabel($calling)&gt;&gt;
 &lt;&lt;set _displayName = $name ? ($pronouns.honorific + &quot; &quot; + $name) : &quot;The Surveyor&quot;&gt;&gt;
-&lt;&lt;set _gritPips = setup.statPips($stats.grit)&gt;&gt;
-&lt;&lt;set _insightPips = setup.statPips($stats.insight)&gt;&gt;
-&lt;&lt;set _guilePips = setup.statPips($stats.guile)&gt;&gt;
-&lt;&lt;set _resolvePips = setup.statPips($stats.resolve)&gt;&gt;
+&lt;&lt;set _isBook2 = $book === &quot;book2&quot;&gt;&gt;
+&lt;&lt;set _statCap = setup.domain.getStatCap(State.variables)&gt;&gt;
+&lt;&lt;set _gritPips = setup.statPips($stats.grit, _statCap)&gt;&gt;
+&lt;&lt;set _insightPips = setup.statPips($stats.insight, _statCap)&gt;&gt;
+&lt;&lt;set _guilePips = setup.statPips($stats.guile, _statCap)&gt;&gt;
+&lt;&lt;set _resolvePips = setup.statPips($stats.resolve, _statCap)&gt;&gt;
 &lt;&lt;set _guildTier = setup.factionTierLabel($factions.guild)&gt;&gt;
 &lt;&lt;set _siltTier = setup.factionTierLabel($factions.siltBreakers)&gt;&gt;
 &lt;&lt;set _congTier = setup.factionTierLabel($factions.congregation)&gt;&gt;
+&lt;&lt;set _councilTier = setup.factionTierLabel($factions.council || 0)&gt;&gt;
+&lt;&lt;set _brethrenTier = setup.factionTierLabel($factions.brethren || 0)&gt;&gt;
+&lt;&lt;set _chapterTier = setup.factionTierLabel($factions.chapter || 0)&gt;&gt;
 &lt;&lt;set _audioUi = setup.audioResolver.getAudioHudModel(setup.audio)&gt;&gt;
 &lt;&lt;set _rosterRows = setup.battle ? setup.battle.getRosterRows(State.variables) : []&gt;&gt;
 
@@ -4192,7 +4741,11 @@ document.addEventListener("error", function (ev) {
     &lt;/button&gt;
     &lt;button type=&quot;button&quot; class=&quot;sheet-toggle&quot; data-toggle-sheet=&quot;true&quot; @aria-expanded=&quot;_sheetOpen&quot;&gt;
       &lt;span&gt;Sheet&lt;/span&gt;
-      &lt;span class=&quot;sheet-summary&quot;&gt;Salt $cinderSalt &amp;middot; _stillLabel&lt;/span&gt;
+      &lt;&lt;if _isBook2&gt;&gt;
+        &lt;span class=&quot;sheet-summary&quot;&gt;_stillLabel&lt;/span&gt;
+      &lt;&lt;else&gt;&gt;
+        &lt;span class=&quot;sheet-summary&quot;&gt;Salt $cinderSalt &amp;middot; _stillLabel&lt;/span&gt;
+      &lt;&lt;/if&gt;&gt;
     &lt;/button&gt;
   &lt;/div&gt;
 &lt;/div&gt;
@@ -4209,26 +4762,43 @@ document.addEventListener("error", function (ev) {
 
   &lt;!-- Block 2: Stats &amp; Cinder-Salt --&gt;
   &lt;div class=&quot;sheet-block&quot;&gt;
-    &lt;p class=&quot;sheet-block-title&quot;&gt;Capabilities &amp;amp; Cinder-Salt&lt;/p&gt;
+    &lt;&lt;if _isBook2&gt;&gt;
+      &lt;p class=&quot;sheet-block-title&quot;&gt;Capabilities&lt;/p&gt;
+    &lt;&lt;else&gt;&gt;
+      &lt;p class=&quot;sheet-block-title&quot;&gt;Capabilities &amp;amp; Cinder-Salt&lt;/p&gt;
+    &lt;&lt;/if&gt;&gt;
     &lt;div class=&quot;sheet-stats-grid&quot;&gt;
       &lt;div class=&quot;sheet-stat-row&quot;&gt;&lt;span&gt;Grit&lt;/span&gt;&lt;span class=&quot;sheet-stat-pips&quot;&gt;_gritPips&lt;/span&gt;&lt;/div&gt;
       &lt;div class=&quot;sheet-stat-row&quot;&gt;&lt;span&gt;Insight&lt;/span&gt;&lt;span class=&quot;sheet-stat-pips&quot;&gt;_insightPips&lt;/span&gt;&lt;/div&gt;
       &lt;div class=&quot;sheet-stat-row&quot;&gt;&lt;span&gt;Guile&lt;/span&gt;&lt;span class=&quot;sheet-stat-pips&quot;&gt;_guilePips&lt;/span&gt;&lt;/div&gt;
       &lt;div class=&quot;sheet-stat-row&quot;&gt;&lt;span&gt;Resolve&lt;/span&gt;&lt;span class=&quot;sheet-stat-pips&quot;&gt;_resolvePips&lt;/span&gt;&lt;/div&gt;
     &lt;/div&gt;
-    &lt;div class=&quot;sheet-salt-row&quot;&gt;
-      &lt;span&gt;Cinder-Salt Vials&lt;/span&gt;
-      &lt;span class=&quot;sheet-salt-val&quot;&gt;$cinderSalt / 5&lt;/span&gt;
-    &lt;/div&gt;
+    &lt;&lt;if _isBook2&gt;&gt;
+      &lt;div class=&quot;sheet-salt-row&quot;&gt;
+        &lt;span&gt;&lt;&lt;= setup.domain.reconciliationMarkName($ending)&gt;&gt;&lt;/span&gt;
+        &lt;span class=&quot;sheet-salt-val&quot;&gt;Mark&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;&lt;else&gt;&gt;
+      &lt;div class=&quot;sheet-salt-row&quot;&gt;
+        &lt;span&gt;Cinder-Salt Vials&lt;/span&gt;
+        &lt;span class=&quot;sheet-salt-val&quot;&gt;$cinderSalt / 5&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;&lt;/if&gt;&gt;
   &lt;/div&gt;
 
   &lt;!-- Block 3: Factions --&gt;
   &lt;div class=&quot;sheet-block&quot;&gt;
     &lt;p class=&quot;sheet-block-title&quot;&gt;Faction Standing&lt;/p&gt;
     &lt;div class=&quot;sheet-factions&quot;&gt;
-      &lt;div class=&quot;sheet-faction-row&quot;&gt;&lt;span&gt;Lamplighters&#39; Guild&lt;/span&gt;&lt;span class=&quot;faction-tier&quot;&gt;_guildTier&lt;/span&gt;&lt;/div&gt;
-      &lt;div class=&quot;sheet-faction-row&quot;&gt;&lt;span&gt;Silt-Breakers&lt;/span&gt;&lt;span class=&quot;faction-tier&quot;&gt;_siltTier&lt;/span&gt;&lt;/div&gt;
-      &lt;div class=&quot;sheet-faction-row&quot;&gt;&lt;span&gt;Quiet Congregation&lt;/span&gt;&lt;span class=&quot;faction-tier&quot;&gt;_congTier&lt;/span&gt;&lt;/div&gt;
+      &lt;&lt;if _isBook2&gt;&gt;
+        &lt;div class=&quot;sheet-faction-row&quot;&gt;&lt;span&gt;The Banner Council&lt;/span&gt;&lt;span class=&quot;faction-tier&quot;&gt;_councilTier&lt;/span&gt;&lt;/div&gt;
+        &lt;div class=&quot;sheet-faction-row&quot;&gt;&lt;span&gt;The Hedge-Brethren&lt;/span&gt;&lt;span class=&quot;faction-tier&quot;&gt;_brethrenTier&lt;/span&gt;&lt;/div&gt;
+        &lt;div class=&quot;sheet-faction-row&quot;&gt;&lt;span&gt;The Ring Chapter&lt;/span&gt;&lt;span class=&quot;faction-tier&quot;&gt;_chapterTier&lt;/span&gt;&lt;/div&gt;
+      &lt;&lt;else&gt;&gt;
+        &lt;div class=&quot;sheet-faction-row&quot;&gt;&lt;span&gt;Lamplighters&#39; Guild&lt;/span&gt;&lt;span class=&quot;faction-tier&quot;&gt;_guildTier&lt;/span&gt;&lt;/div&gt;
+        &lt;div class=&quot;sheet-faction-row&quot;&gt;&lt;span&gt;Silt-Breakers&lt;/span&gt;&lt;span class=&quot;faction-tier&quot;&gt;_siltTier&lt;/span&gt;&lt;/div&gt;
+        &lt;div class=&quot;sheet-faction-row&quot;&gt;&lt;span&gt;Quiet Congregation&lt;/span&gt;&lt;span class=&quot;faction-tier&quot;&gt;_congTier&lt;/span&gt;&lt;/div&gt;
+      &lt;&lt;/if&gt;&gt;
     &lt;/div&gt;
   &lt;/div&gt;
 
@@ -4341,9 +4911,16 @@ document.addEventListener("error", function (ev) {
 &lt;&lt;widget &quot;districtBanner&quot;&gt;&gt;
   &lt;&lt;set _did = _args[0]&gt;&gt;
   &lt;&lt;set _d = setup.DISTRICTS[_did]&gt;&gt;
-  &lt;&lt;set _ward = $wards[_did] || &quot;lit&quot;&gt;&gt;
-  &lt;&lt;set _src = &quot;assets/art/districts/&quot; + _did + &quot;.webp&quot;&gt;&gt;
-  &lt;&lt;set _cap = (_d ? _d.name : _did) + &quot; (&quot; + setup.wardLabel(_ward) + &quot;)&quot;&gt;&gt;
+  &lt;&lt;if _d &amp;&amp; _d.book&gt;&gt;
+    &lt;&lt;set _field = $fieldStatus[_did] || _d.defaultField || &quot;gilded&quot;&gt;&gt;
+    &lt;&lt;set _ward = setup.domain.fieldStatusMood(_field)&gt;&gt;
+    &lt;&lt;set _src = _d.art&gt;&gt;
+    &lt;&lt;set _cap = _d.name + &quot; (&quot; + setup.domain.fieldStatusLabel(_field) + &quot;)&quot;&gt;&gt;
+  &lt;&lt;else&gt;&gt;
+    &lt;&lt;set _ward = $wards[_did] || &quot;lit&quot;&gt;&gt;
+    &lt;&lt;set _src = &quot;assets/art/districts/&quot; + _did + &quot;.webp&quot;&gt;&gt;
+    &lt;&lt;set _cap = (_d ? _d.name : _did) + &quot; (&quot; + setup.wardLabel(_ward) + &quot;)&quot;&gt;&gt;
+  &lt;&lt;/if&gt;&gt;
   &lt;&lt;set _cls = &quot;art-district-banner art-hide-on-error ward-&quot; + _ward&gt;&gt;
   &lt;div @class=&quot;_cls&quot; @data-lightbox-src=&quot;_src&quot; @data-lightbox-caption=&quot;_cap&quot;&gt;
     &lt;img class=&quot;art-img&quot; @src=&quot;_src&quot; @alt=&quot;_cap&quot; /&gt;
@@ -4368,7 +4945,7 @@ document.addEventListener("error", function (ev) {
 /* Quiet one-line inline Map trigger for Hub passages */
 &lt;&lt;widget &quot;mapTrigger&quot;&gt;&gt;
   &lt;button type=&quot;button&quot; class=&quot;map-trigger-banner&quot; data-open-map=&quot;true&quot;&gt;
-    &lt;span class=&quot;map-trigger-title&quot;&gt;Ashmere Chart&lt;/span&gt;
+    &lt;span class=&quot;map-trigger-title&quot;&gt;&lt;&lt;= setup.domain.getBook(State.variables).chartTitle&gt;&gt;&lt;/span&gt;
     &lt;span class=&quot;map-trigger-sub&quot;&gt;Inspect districts &amp;amp; leads &amp;rsaquo;&lt;/span&gt;
   &lt;/button&gt;
 &lt;&lt;/widget&gt;&gt;
@@ -4417,7 +4994,7 @@ document.addEventListener("error", function (ev) {
    Unified encounter mounter for Acts I–IV with built-in no-engine fallback links. */
 &lt;&lt;widget &quot;battleEncounter&quot;&gt;&gt;
   &lt;div id=&quot;ab-mount&quot; class=&quot;ab-mount&quot;&gt;&lt;/div&gt;
-  &lt;&lt;set _abOpts = { encounterId: _args[0], container: &quot;#ab-mount&quot;, onWin: _args[1], onLose: _args[2] }&gt;&gt;
+  &lt;&lt;set _abOpts = { encounterId: _args[0], container: &quot;#ab-mount&quot;, onWin: _args[1], onLose: _args[2], bookId: $book }&gt;&gt;
   &lt;&lt;if typeof _args[3] === &quot;number&quot;&gt;&gt;&lt;&lt;set _abOpts.startHpPct = _args[3]&gt;&gt;&lt;&lt;/if&gt;&gt;
   &lt;&lt;if _args[4]&gt;&gt;&lt;&lt;set _abOpts.startWeather = _args[4]&gt;&gt;&lt;&lt;/if&gt;&gt;
   &lt;&lt;if setup.battle &amp;&amp; setup.battle.isAvailable()&gt;&gt;
@@ -4438,6 +5015,7 @@ document.addEventListener("error", function (ev) {
 &lt;p&gt;You have a writ, two vials of cinder-salt, and roughly one hour of daylight. Someone down there is going to ask you to sign something.&lt;/p&gt;
 &lt;div class=&quot;choices&quot;&gt;
   [[Begin the Survey|PrologueSetup]]
+  [[Begin at Book II|PrologueSetup_Book2]]
   [[Battle Test Arena (2.5D Pet Combat)|ProtoCombat_Launcher]]
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="9" name="PrologueSetup" tags="nobr" position="1100,100" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
 &lt;&lt;run setup.battle.resetStoryCampaign(State.variables)&gt;&gt;
@@ -6729,6 +7307,7 @@ document.addEventListener("error", function (ev) {
 &lt;div class=&quot;choices&quot;&gt;
   [[Close the ledger|Ending_FinalLedger]]
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="207" name="Ending_FinalLedger" tags="nobr" position="850,2600" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
+&lt;&lt;run setup.domain.recordAshmereCompletion(State.variables)&gt;&gt;
 &lt;&lt;set _endTitles = { renew: &quot;The Compact Renewed&quot;, break: &quot;The Seal Broken&quot;, seat: &quot;The New Auditor&quot;, merge: &quot;Into the Stillness&quot; }&gt;&gt;
 &lt;&lt;set _endSummaries = { renew: &quot;You renewed the drowned compact on honest terms. The dead keep the Stillness down; Ashmere keeps their names.&quot;, break: &quot;You shattered the Master Seal. The drowned dead went free, and Ashmere learned to live without stolen light.&quot;, seat: &quot;You relieved Greaves and took his place on the plinth, holding the compact alone in the dark.&quot;, merge: &quot;You stepped into the Stillness and rewrote the compact in your own memory.&quot; }&gt;&gt;
 &lt;&lt;set _ward = { lit: 0, rationed: 0, dark: 0 }&gt;&gt;
@@ -6752,6 +7331,584 @@ document.addEventListener("error", function (ev) {
 &lt;&lt;backupNudge&gt;&gt;
 &lt;div class=&quot;choices&quot;&gt;
   [[Begin a New Survey|Title]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="208" name="PrologueSetup_Book2" tags="nobr" position="975,2600" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
+&lt;&lt;set $book = &quot;book2&quot;&gt;&gt;
+&lt;&lt;run setup.battle.resetBook2Campaign(State.variables)&gt;&gt;
+&lt;p class=&quot;passage-kicker&quot;&gt;Book II &amp;middot; The Wyrmtithe Marches&lt;/p&gt;
+&lt;h1&gt;The Surveyor&#39;s Papers&lt;/h1&gt;
+&lt;p class=&quot;has-dropcap&quot;&gt;There&#39;s no barge this time and no Regency clerk. There&#39;s a desk that isn&#39;t standing on anything, a lamp that doesn&#39;t need oil, and a sheaf of papers with your identity lines left blank. The grey beyond the lamplight is very quiet, the way a held breath is quiet.&lt;/p&gt;
+&lt;p&gt;Fill them in. Wherever you&#39;re going next, they&#39;ll read these papers, and they&#39;ll call you what they say. Your Calling is the trade you had before the Ledger found a use for you. A whole survey of hard work stands behind it now.&lt;/p&gt;
+&lt;div class=&quot;setup-form&quot;&gt;
+  &lt;div class=&quot;setup-field&quot;&gt;
+    &lt;label for=&quot;surveyor-name&quot;&gt;Chosen Name&lt;/label&gt;
+    &lt;&lt;textbox &quot;$name&quot; $name&gt;&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;setup-field&quot;&gt;
+    &lt;label for=&quot;surveyor-calling&quot;&gt;Calling (sets your Core Stats at Lv 7)&lt;/label&gt;
+    &lt;&lt;listbox &quot;$calling&quot; autoselect&gt;&gt;
+      &lt;&lt;option &quot;Ex-Warden (Grit 5, others 3)&quot; &quot;ex-warden&quot;&gt;&gt;
+      &lt;&lt;option &quot;Archivist (Insight 5, others 3)&quot; &quot;archivist&quot;&gt;&gt;
+      &lt;&lt;option &quot;Fixer (Guile 5, others 3)&quot; &quot;fixer&quot;&gt;&gt;
+    &lt;&lt;/listbox&gt;&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;choices&quot;&gt;
+  [[Sign the papers and carry them to the lamp|B2_Ledger]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="209" name="B2_Ledger" tags="nobr" position="1100,2600" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
+&lt;&lt;run setup.domain.applySurveyorSetup(State.variables)&gt;&gt;
+&lt;&lt;set _det = setup.domain.readAshmereCompletion()&gt;&gt;
+&lt;&lt;set $ending = _det.ending&gt;&gt;
+&lt;&lt;set $ledgerNessa = _det.nessa&gt;&gt;
+&lt;&lt;set $flags.book2Newcomer = !_det.found&gt;&gt;
+&lt;&lt;set _endTitles = { renew: &quot;The Compact Renewed&quot;, break: &quot;The Seal Broken&quot;, seat: &quot;The New Auditor&quot;, merge: &quot;Into the Stillness&quot; }&gt;&gt;
+&lt;&lt;set _nessaTitles = { warm: &quot;Warm&quot;, guarded: &quot;Guarded&quot;, strained: &quot;Strained&quot; }&gt;&gt;
+&lt;p class=&quot;passage-kicker&quot;&gt;Between Worlds &amp;middot; The Stillness&lt;/p&gt;
+&lt;h1&gt;The Tallyman&#39;s Ledger&lt;/h1&gt;
+&lt;p class=&quot;has-dropcap&quot;&gt;The clerk behind the lamp is older than the desk, older than ink, and visibly tired of both. He turns a great ledger round to face you and taps a page headed &lt;em&gt;ASHMERE&lt;/em&gt; with one cracked fingernail. A column of figures runs down it in a hand that looks a little like yours.&lt;/p&gt;
+&lt;p&gt;&quot;Closing entry,&quot; says the Tallyman. &quot;I need it as it happened, not as you&#39;d like it. Read it back to me.&quot;&lt;/p&gt;
+&lt;&lt;if _det.found&gt;&gt;
+  &lt;div class=&quot;callout-box&quot;&gt;
+    &lt;strong&gt;Ashmere&#39;s account:&lt;/strong&gt; &lt;&lt;= _endTitles[$ending]&gt;&gt;&lt;br&gt;
+    &lt;strong&gt;Nessa Kestrel&#39;s trust:&lt;/strong&gt; &lt;&lt;= _nessaTitles[$ledgerNessa]&gt;&gt;
+  &lt;/div&gt;
+  &lt;details class=&quot;sheet-details&quot;&gt;
+    &lt;summary&gt;Choose differently&lt;/summary&gt;
+    &lt;&lt;include &quot;B2_Ledger_Choices&quot;&gt;&gt;
+  &lt;/details&gt;
+&lt;&lt;else&gt;&gt;
+  &lt;p&gt;The entry is blotted, as if someone spilled the fog on it. &quot;Then tell me,&quot; he says. &quot;I&#39;ll take your word. I generally do.&quot;&lt;/p&gt;
+  &lt;&lt;include &quot;B2_Ledger_Choices&quot;&gt;&gt;
+&lt;&lt;/if&gt;&gt;
+&lt;div class=&quot;choices&quot;&gt;
+  &lt;&lt;if _det.found&gt;&gt;
+    &lt;&lt;link &quot;Stamp as written&quot; &quot;B2_Stamp&quot;&gt;&gt;&lt;&lt;set $ending = _det.ending&gt;&gt;&lt;&lt;set $ledgerNessa = _det.nessa&gt;&gt;&lt;&lt;/link&gt;&gt;
+    [[Stamp it with my corrections|B2_Stamp]]
+  &lt;&lt;else&gt;&gt;
+    [[Stamp the closing entry|B2_Stamp]]
+  &lt;&lt;/if&gt;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="210" name="B2_Ledger_Choices" tags="nobr orphan-ok" position="1225,2600" size="100,100">&lt;div class=&quot;setup-form&quot;&gt;
+  &lt;div class=&quot;setup-field&quot;&gt;
+    &lt;span class=&quot;setup-label&quot;&gt;How Ashmere&#39;s account closed&lt;/span&gt;
+    &lt;label&gt;&lt;&lt;radiobutton &quot;$ending&quot; &quot;renew&quot; autocheck&gt;&gt; The Compact Renewed&lt;/label&gt;
+    &lt;label&gt;&lt;&lt;radiobutton &quot;$ending&quot; &quot;break&quot; autocheck&gt;&gt; The Seal Broken&lt;/label&gt;
+    &lt;label&gt;&lt;&lt;radiobutton &quot;$ending&quot; &quot;seat&quot; autocheck&gt;&gt; The New Auditor&lt;/label&gt;
+    &lt;label&gt;&lt;&lt;radiobutton &quot;$ending&quot; &quot;merge&quot; autocheck&gt;&gt; Into the Stillness&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;setup-field&quot;&gt;
+    &lt;span class=&quot;setup-label&quot;&gt;How Nessa Kestrel parted with you&lt;/span&gt;
+    &lt;label&gt;&lt;&lt;radiobutton &quot;$ledgerNessa&quot; &quot;warm&quot; autocheck&gt;&gt; Warm&lt;/label&gt;
+    &lt;label&gt;&lt;&lt;radiobutton &quot;$ledgerNessa&quot; &quot;guarded&quot; autocheck&gt;&gt; Guarded&lt;/label&gt;
+    &lt;label&gt;&lt;&lt;radiobutton &quot;$ledgerNessa&quot; &quot;strained&quot; autocheck&gt;&gt; Strained&lt;/label&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="211" name="B2_Stamp" tags="nobr" position="100,2725" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
+&lt;&lt;run setup.domain.applyBook2Start(State.variables)&gt;&gt;
+&lt;&lt;set _markName = setup.domain.reconciliationMarkName($ending)&gt;&gt;
+&lt;&lt;set _callName = setup.callingLabel($calling)&gt;&gt;
+&lt;p class=&quot;passage-kicker&quot;&gt;Between Worlds &amp;middot; The Stillness&lt;/p&gt;
+&lt;h1&gt;Stamped and Closed&lt;/h1&gt;
+&lt;p class=&quot;has-dropcap&quot;&gt;The stamp comes down hard enough to make the lamp jump. When the Tallyman lifts it, the ink reads &lt;em&gt;RECONCILED&lt;/em&gt;, and beneath it, smaller, a mark in your name: &lt;strong&gt;_markName&lt;/strong&gt;. You feel it settle on you the way a coat settles, a little heavy at the shoulders.&lt;/p&gt;
+&lt;p&gt;&quot;Where next?&quot; you ask. He looks at you as if you&#39;ve asked a cashbox for directions. &quot;Not my column.&quot; He shuts the ledger.&lt;/p&gt;
+&lt;p&gt;Then, without looking up, he slides something across the desk with two fingers: a torn slip in that same tired hand. It carries your name, and your Calling, &lt;em&gt;_callName&lt;/em&gt;, and a sum owed. You don&#39;t remember signing it. &quot;That didn&#39;t come from me,&quot; he says. &quot;Mind the step.&quot;&lt;/p&gt;
+&lt;div class=&quot;callout-box is-success&quot;&gt;Reconciliation Mark: _markName. Open Account, Fragment I recovered.&lt;/div&gt;
+&lt;div class=&quot;choices&quot;&gt;
+  [[Step past the lamp and into the grey|B2A1_Arrival]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="212" name="B2A1_Arrival" tags="nobr" position="225,2725" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
+&lt;&lt;set _wyrmLine = {
+  renew: &quot;The wyrmling sits up on your shoulder, calm as a cat on a warm wall, and blinks at them. That&#39;s all it takes.&quot;,
+  break: &quot;The wyrmling sneezes a fat orange spark and scrabbles round your collar, all claws and appetite. The crowd gasps, then laughs, then roars.&quot;,
+  seat: &quot;The wyrmling uncurls from round your shoulders slowly, like something waking on cold steps after a long watch. It looks at them as if it&#39;s been waiting.&quot;,
+  merge: &quot;The wyrmling flickers on your shoulder, half there, like something remembered rather than seen. The nearest children reach for it anyway.&quot;
+}[$ending]&gt;&gt;
+&lt;&lt;plate &quot;wyrmtithe/plates/title-wyrmtithe.webp&quot; &quot;The Wyrmtithe Marches&quot;&gt;&gt;
+&lt;p class=&quot;passage-kicker&quot;&gt;Act I &amp;middot; The Named Child&lt;/p&gt;
+&lt;h1&gt;Out of the Dragon&#39;s Smoke&lt;/h1&gt;
+&lt;p class=&quot;has-dropcap&quot;&gt;The grey thins, and the light comes in gold. You&#39;re walking out of a ring of smoke at the foot of a long green hill. The grass is scorched black, and beyond it there&#39;s a town strung with bunting, and a crowd. The crowd is cheering. It takes you a step or two to understand that it&#39;s cheering for you.&lt;/p&gt;
+&lt;p&gt;&quot;The Knight! The Hill&#39;s sent the Knight!&quot; Children run along the scorch-line, daring each other closer. Somebody&#39;s ringing a bell. A woman holds up a loaf of bread so golden it shines.&lt;/p&gt;
+&lt;p&gt;Then a boy points at your shoulder and screams, &quot;&lt;em&gt;The Dragon&#39;s sign!&lt;/em&gt;&quot; _wyrmLine&lt;/p&gt;
+&lt;div class=&quot;choices&quot;&gt;
+  [[Walk down into the cheering|B2A1_Gaunt]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="213" name="B2A1_Gaunt" tags="nobr" position="350,2725" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
+&lt;&lt;run setup.domain.meetNpc(State.variables, &quot;edric-gaunt&quot;)&gt;&gt;
+&lt;&lt;set _gauntLine = {
+  renew: &quot;\&quot;You have the look of someone who keeps a bargain,\&quot; he says, quietly enough for you alone. \&quot;Good. This one needs keeping.\&quot;&quot;,
+  break: &quot;His eyes rest on you a beat too long. \&quot;You have the look of someone who has broken a seal or two,\&quot; he murmurs. \&quot;Not here, I hope.\&quot;&quot;,
+  seat: &quot;He studies you, and something in his face goes still, almost reverent. \&quot;You carry yourself like a warden who stood a long watch,\&quot; he says softly.&quot;,
+  merge: &quot;He leans close, and frowns. \&quot;You smell of fog,\&quot; he murmurs. \&quot;Fog that remembers things.\&quot; He doesn&#39;t seem to like it.&quot;
+}[$ending]&gt;&gt;
+&lt;p class=&quot;passage-kicker&quot;&gt;Act I &amp;middot; Wyrmsfoot&lt;/p&gt;
+&lt;h1&gt;The Lord Marshal&lt;/h1&gt;
+&lt;&lt;npcChip &quot;edric-gaunt&quot;&gt;&gt;
+&lt;p class=&quot;has-dropcap&quot;&gt;The crowd parts for a man in a grey surcoat with a silver hound-and-tower on the breast. He&#39;s tall and lean, and he smiles like someone who&#39;s practised it in a mirror. Lord Marshal Edric Gaunt takes your hand and raises it high, and the square goes wild.&lt;/p&gt;
+&lt;p&gt;_gauntLine&lt;/p&gt;
+&lt;p&gt;Then, loudly, for everyone: &quot;Tithe-Knight! The Stone named the Ashby boy, and the Ashbys have run with him. You know the old word. The barons aid you, the commons yield to you.&quot; He presses a hunting horn into your hand. &quot;The hunt is yours. Bring the child to the Hill by Tithe Day.&quot;&lt;/p&gt;
+&lt;p&gt;The cheering doubles. Nobody has asked you anything.&lt;/p&gt;
+&lt;div class=&quot;choices&quot;&gt;
+  [[Take the horn, and say nothing yet|B2A1_Pavilion]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="214" name="B2A1_Pavilion" tags="nobr" position="475,2725" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
+&lt;&lt;run setup.battle.recruit(&quot;ashmere:nessa-kestrel&quot;, { minLevel: 7 })&gt;&gt;
+&lt;p class=&quot;passage-kicker&quot;&gt;Act I &amp;middot; The Tithe-Knight&#39;s Pavilion&lt;/p&gt;
+&lt;h1&gt;Somebody Has Put the Kettle On&lt;/h1&gt;
+&lt;&lt;npcChip &quot;nessa-kestrel&quot;&gt;&gt;
+&lt;&lt;if $ledgerNessa === &quot;warm&quot;&gt;&gt;
+  &lt;p class=&quot;has-dropcap&quot;&gt;The Knight&#39;s pavilion is striped silk the colour of buttercups, and Nessa Kestrel is already inside it, sleeves rolled, a copper hair-fork through her curls. She came through the grey behind you, apparently, and found the place before you did. &quot;Sunlight,&quot; she says, beaming. &quot;Actual sunlight, &lt;&lt;= $pronouns.honorific&gt;&gt;. I&#39;d forgotten it was yellow.&quot;&lt;/p&gt;
+  &lt;p&gt;She breaks a golden loaf and hands you half. Then she chews, and slows, and stops. &quot;That&#39;s odd,&quot; she says. &quot;It tastes of nothing. Lovely-looking thing, and it tastes like it&#39;s already been eaten.&quot;&lt;/p&gt;
+&lt;&lt;elseif $ledgerNessa === &quot;guarded&quot;&gt;&gt;
+  &lt;p class=&quot;has-dropcap&quot;&gt;The Knight&#39;s pavilion is striped silk the colour of buttercups. Nessa Kestrel sits inside it at a trestle table, under a stack of borrowed tithe-rolls. She doesn&#39;t get up. She came through the grey behind you and went straight to the paperwork, because of course she did.&lt;/p&gt;
+  &lt;p&gt;&quot;Seven years between tithes,&quot; she says, running a finger down a column. &quot;That&#39;s the custom. That&#39;s what they say, anyway.&quot; She turns the page. &quot;I&#39;ll believe it when it adds up.&quot;&lt;/p&gt;
+&lt;&lt;else&gt;&gt;
+  &lt;p class=&quot;has-dropcap&quot;&gt;The Knight&#39;s pavilion is striped silk the colour of buttercups. Nessa Kestrel is standing in the middle of it with her arms folded. She came through the grey behind you, and she&#39;s clearly been waiting to say this the whole way.&lt;/p&gt;
+  &lt;p&gt;&quot;You took the job,&quot; she says, &quot;of walking a child up a hill.&quot; She lets that sit. &quot;Explain that.&quot;&lt;/p&gt;
+  &lt;p&gt;You can&#39;t, yet. She sees you can&#39;t. After a moment she nods once, and pulls out a stool. &quot;Then we find out what&#39;s up that hill first. Together.&quot;&lt;/p&gt;
+&lt;&lt;/if&gt;&gt;
+&lt;&lt;if $flags.book2Newcomer&gt;&gt;
+  &lt;p&gt;&quot;Ashmere,&quot; she adds, more quietly, &quot;would have liked the bunting. Never mind. You&#39;ll have to take my word for a few things, and I&#39;ll take yours.&quot;&lt;/p&gt;
+&lt;&lt;/if&gt;&gt;
+&lt;div class=&quot;callout-box is-success&quot;&gt;Nessa Kestrel has joined your squad.&lt;/div&gt;
+&lt;div class=&quot;choices&quot;&gt;
+  [[Step out into Wyrmsfoot|Hub_Wyrmsfoot]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="215" name="Hub_Wyrmsfoot" tags="nobr" position="600,2725" size="100,100">&lt;&lt;set _first = setup.domain.enterHub(State.variables, &quot;wyrmsfoot&quot;)&gt;&gt;
+&lt;&lt;set _core = setup.domain.getB2Act1CoreCount(State.variables)&gt;&gt;
+&lt;p class=&quot;passage-kicker&quot;&gt;Act &lt;&lt;= setup.actRoman($act)&gt;&gt; &amp;middot; Hub&lt;/p&gt;
+&lt;h1&gt;Wyrmsfoot&lt;/h1&gt;
+&lt;&lt;districtBanner &quot;wyrmsfoot&quot;&gt;&gt;
+&lt;&lt;if $flags.book2FlashpointFired&gt;&gt;
+  &lt;p class=&quot;has-dropcap&quot;&gt;The bunting is still up, but somebody has cut half of it down, and the rest hangs in ragged loops over the market cross. Golden crusts lie trodden into the cobbles. Shutters are closed at midday. When you pass, people stop talking, and they start again behind you, lower.&lt;/p&gt;
+  &lt;p&gt;Up the slope, the Hill sits in its ring of smoke, patient as a creditor. Tithe Day hasn&#39;t moved. Everybody here can count.&lt;/p&gt;
+&lt;&lt;elseif _first&gt;&gt;
+  &lt;p class=&quot;has-dropcap&quot;&gt;Wyrmsfoot is all festival. Banners hang from every gable, a fiddler saws at a jig on the steps of the market cross, and the bakers&#39; stalls are heaped with bread so golden it looks gilded. The fields beyond the rooftops shine. Above it all the Hill rises, green and quiet, with its ring of smoke around its foot.&lt;/p&gt;
+  &lt;p&gt;Everyone nods to you. Everyone&#39;s glad. Nobody mentions the Ashby boy, and you notice how carefully they don&#39;t.&lt;/p&gt;
+&lt;&lt;elseif _core === 3&gt;&gt;
+  &lt;p class=&quot;has-dropcap&quot;&gt;The fiddler has stopped playing. A knot of people stands round the market cross, and more are coming down every lane. Somebody&#39;s shouting the name Ashby, and somebody else is shouting it louder.&lt;/p&gt;
+&lt;&lt;else&gt;&gt;
+  &lt;p class=&quot;has-dropcap&quot;&gt;The festival goes on, bright as brass. Children chase each other through the bunting. A baker presses a golden roll into your hand and won&#39;t take a coin. &quot;For the Knight,&quot; she says, and doesn&#39;t quite meet your eye.&lt;/p&gt;
+&lt;&lt;/if&gt;&gt;
+&lt;&lt;mapTrigger&gt;&gt;
+&lt;div class=&quot;choices&quot;&gt;
+  &lt;&lt;hubStorylets &quot;wyrmsfoot&quot;&gt;&gt;
+  [[Duck into the Pavilion for a word with Nessa|B2A1_Pavilion_Rest]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="216" name="B2A1_Pavilion_Rest" tags="nobr" position="725,2725" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
+&lt;&lt;set _core = setup.domain.getB2Act1CoreCount(State.variables)&gt;&gt;
+&lt;p class=&quot;passage-kicker&quot;&gt;Act I &amp;middot; The Tithe-Knight&#39;s Pavilion&lt;/p&gt;
+&lt;h1&gt;The Buttercup Tent&lt;/h1&gt;
+&lt;&lt;if $flags.book2FlashpointFired&gt;&gt;
+  &lt;p class=&quot;has-dropcap&quot;&gt;Nessa has tied the pavilion flaps shut. Somebody threw a crust at the silk this morning, she says, and she&#39;s not having it. She pours you something hot and sits across from you with her elbows on the table.&lt;/p&gt;
+  &lt;p&gt;&quot;Funny town,&quot; she says. &quot;Loves you on Monday. Wants a child walked up a hill on Tuesday. And all of it gold.&quot; She pushes a roll round her plate. &quot;Ashmere paid in the dark. This lot pay in daylight and call it a party.&quot;&lt;/p&gt;
+&lt;&lt;elseif _core === 0&gt;&gt;
+  &lt;p class=&quot;has-dropcap&quot;&gt;Nessa has made the pavilion into something halfway to an inn: a kettle, a trestle, three borrowed stools. She sets a cup by your hand and taps the map she&#39;s pinned to the tent-pole.&lt;/p&gt;
+  &lt;p&gt;&quot;Greenwood&#39;s where the hunt went. That Shrine&#39;s where they keep the names. And somebody at the bakery says a bright thing came down out of the sky over Old Harrow.&quot; She shrugs. &quot;Pick one. I&#39;ll mind the tent.&quot;&lt;/p&gt;
+&lt;&lt;else&gt;&gt;
+  &lt;p class=&quot;has-dropcap&quot;&gt;The kettle&#39;s on. Nessa listens while you tell her what you&#39;ve found, and doesn&#39;t interrupt once, which you&#39;ve learned means she&#39;s adding it up.&lt;/p&gt;
+  &lt;p&gt;&quot;Whatever&#39;s going on,&quot; she says at last, &quot;it&#39;s going on faster than it&#39;s supposed to. You can feel it. Like a clock somebody&#39;s wound too tight.&quot;&lt;/p&gt;
+&lt;&lt;/if&gt;&gt;
+&lt;div class=&quot;choices&quot;&gt;
+  [[Back out into the sunlight|Hub_Wyrmsfoot]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="217" name="Hub_Greenwood" tags="nobr" position="850,2725" size="100,100">&lt;&lt;set _first = setup.domain.enterHub(State.variables, &quot;greenwood&quot;)&gt;&gt;
+&lt;p class=&quot;passage-kicker&quot;&gt;Act &lt;&lt;= setup.actRoman($act)&gt;&gt; &amp;middot; Spoke&lt;/p&gt;
+&lt;h1&gt;The Greenwood&lt;/h1&gt;
+&lt;&lt;districtBanner &quot;greenwood&quot;&gt;&gt;
+&lt;&lt;if _first&gt;&gt;
+  &lt;p class=&quot;has-dropcap&quot;&gt;The Greenwood starts all at once, at the edge of the last golden field, as if the trees had agreed on a line and kept to it. Under the leaves it&#39;s green and cool and full of small noises. Somewhere ahead a horn sounds, two short notes, and then doesn&#39;t sound again.&lt;/p&gt;
+  &lt;p&gt;There are snares here if you know how to look: a loop of twine at ankle height, a bent sapling, a scatter of grain to bait something. Somebody lives in this wood, and somebody doesn&#39;t want visitors.&lt;/p&gt;
+&lt;&lt;elseif $flags.book2CoreLeadWrenDone&gt;&gt;
+  &lt;p class=&quot;has-dropcap&quot;&gt;The wood seems quieter with Wren at your back. She moves without seeming to look where she&#39;s putting her feet. Once she stops, crouches, and quietly un-sets a snare that isn&#39;t hers.&lt;/p&gt;
+&lt;&lt;else&gt;&gt;
+  &lt;p class=&quot;has-dropcap&quot;&gt;Birdsong, leaf-light, the creak of branches. Every so often, far off, a hound gives tongue and falls silent.&lt;/p&gt;
+&lt;&lt;/if&gt;&gt;
+&lt;&lt;mapTrigger&gt;&gt;
+&lt;div class=&quot;choices&quot;&gt;
+  &lt;&lt;hubStorylets &quot;greenwood&quot;&gt;&gt;
+  [[Walk back to Wyrmsfoot|Hub_Wyrmsfoot]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="218" name="Hub_TitheStoneShrine" tags="nobr" position="975,2725" size="100,100">&lt;&lt;set _first = setup.domain.enterHub(State.variables, &quot;tithe-stone-shrine&quot;)&gt;&gt;
+&lt;p class=&quot;passage-kicker&quot;&gt;Act &lt;&lt;= setup.actRoman($act)&gt;&gt; &amp;middot; Spoke&lt;/p&gt;
+&lt;h1&gt;The Tithe-Stone Shrine&lt;/h1&gt;
+&lt;&lt;districtBanner &quot;tithe-stone-shrine&quot;&gt;&gt;
+&lt;&lt;if _first&gt;&gt;
+  &lt;p class=&quot;has-dropcap&quot;&gt;The Shrine is a ring of white columns on a rise east of town, open to the sky. In its centre stands the Tithe-Stone, taller than a man and pale as tallow. Names are cut into it in a long column, oldest at the top, worn almost smooth, newest at the bottom, still sharp.&lt;/p&gt;
+  &lt;p&gt;Grey-robed priests of the Ring Chapter move between the columns, sweeping and murmuring. Nobody here is celebrating. They&#39;re keeping a vigil.&lt;/p&gt;
+&lt;&lt;else&gt;&gt;
+  &lt;p class=&quot;has-dropcap&quot;&gt;Wind moves through the columns. A novice is laying fresh flowers at the foot of the Stone, one sprig under each name, all the way down.&lt;/p&gt;
+&lt;&lt;/if&gt;&gt;
+&lt;&lt;mapTrigger&gt;&gt;
+&lt;div class=&quot;choices&quot;&gt;
+  &lt;&lt;hubStorylets &quot;tithe-stone-shrine&quot;&gt;&gt;
+  [[Walk back to Wyrmsfoot|Hub_Wyrmsfoot]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="219" name="Hub_OldHarrowManor" tags="nobr" position="1100,2725" size="100,100">&lt;&lt;set _first = setup.domain.enterHub(State.variables, &quot;old-harrow-manor&quot;)&gt;&gt;
+&lt;p class=&quot;passage-kicker&quot;&gt;Act &lt;&lt;= setup.actRoman($act)&gt;&gt; &amp;middot; Spoke&lt;/p&gt;
+&lt;h1&gt;Old Harrow Manor&lt;/h1&gt;
+&lt;&lt;districtBanner &quot;old-harrow-manor&quot;&gt;&gt;
+&lt;&lt;if $flags.book2FlashpointFired&gt;&gt;
+  &lt;p class=&quot;has-dropcap&quot;&gt;At dusk the stubble out here goes the colour of ash, and something moves in it that isn&#39;t the wind. Lamps burn in the manor&#39;s upper windows. Nobody comes out to light the gate.&lt;/p&gt;
+&lt;&lt;elseif _first&gt;&gt;
+  &lt;p class=&quot;has-dropcap&quot;&gt;Old Harrow was the first manor in the Marches, and its fields were the first to go gold. You can tell. Everywhere else the wheat shines. Here it&#39;s the colour of old straw, then of dust, and at the far edge, by the hedgerows, it&#39;s grey as cold hearth-ash. The grey is moving inward. It isn&#39;t fast, but you can see where it was last week.&lt;/p&gt;
+  &lt;p&gt;The manor house watches it from the hill, all shut windows.&lt;/p&gt;
+&lt;&lt;else&gt;&gt;
+  &lt;p class=&quot;has-dropcap&quot;&gt;A dry wind combs the grey stubble. Chaff lifts and turns and settles, as if the field were breathing out.&lt;/p&gt;
+&lt;&lt;/if&gt;&gt;
+&lt;&lt;mapTrigger&gt;&gt;
+&lt;div class=&quot;choices&quot;&gt;
+  &lt;&lt;hubStorylets &quot;old-harrow-manor&quot;&gt;&gt;
+  [[Walk back to Wyrmsfoot|Hub_Wyrmsfoot]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="220" name="B2A1_Wren_Start" tags="nobr" position="1225,2725" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
+&lt;p class=&quot;passage-kicker&quot;&gt;Act I &amp;middot; The Greenwood&lt;/p&gt;
+&lt;h1&gt;The Hunt&#39;s Trail&lt;/h1&gt;
+&lt;p class=&quot;has-dropcap&quot;&gt;The hunt&#39;s trail is easy to follow: hoof-churn, a dropped glove, a broken horn-strap. Then it stops being easy. The prints scatter into the bracken. A little further on you find the hunt itself, or what&#39;s left of it. Three of Gaunt&#39;s huntsmen are sitting under an oak nursing bruises and a twisted ankle, and their hounds are nowhere.&lt;/p&gt;
+&lt;p&gt;&quot;Hedge-Brethren,&quot; one spits. &quot;Poachers. They turned us round in our own wood.&quot;&lt;/p&gt;
+&lt;p&gt;Ahead, between the trees, figures in leaf-brown cloaks are watching you. Dogs pace at their heels. One calls out, not unkindly: &quot;Go home, Knight. There&#39;s nothing up this path you want.&quot;&lt;/p&gt;
+&lt;p&gt;They don&#39;t move aside.&lt;/p&gt;
+&lt;div class=&quot;choices&quot;&gt;
+  [[Press on through them|B2A1_Wren_Skirmish]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="221" name="B2A1_Wren_Skirmish" tags="nobr" position="100,2850" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
+&lt;p class=&quot;passage-kicker&quot;&gt;Act I &amp;middot; The Greenwood&lt;/p&gt;
+&lt;h1&gt;Leaf-Brown Cloaks&lt;/h1&gt;
+&lt;p class=&quot;has-dropcap&quot;&gt;The Brethren fan out between the trunks, and their curs come in low and silent. They aren&#39;t fighting to kill. They&#39;re fighting to send you home.&lt;/p&gt;
+&lt;&lt;battleEncounter &quot;book2:hunt-skirmish&quot; &quot;B2A1_Wren_Track&quot; &quot;B2A1_Wren_SkirmishLost&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="222" name="B2A1_Wren_SkirmishLost" tags="nobr" position="225,2850" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
+&lt;p class=&quot;passage-kicker&quot;&gt;Act I &amp;middot; The Greenwood&lt;/p&gt;
+&lt;h1&gt;Turned Round&lt;/h1&gt;
+&lt;p class=&quot;has-dropcap&quot;&gt;You come to on your back in the bracken with a cur standing on your chest, licking your chin with great seriousness. Its owner whistles it off. The Brethren have melted back into the trees. They took nothing and broke nothing, and they left your horn neatly on a stump.&lt;/p&gt;
+&lt;p&gt;The message is clear enough: &lt;em&gt;not this way, not today&lt;/em&gt;. Nessa helps you up and picks a leaf out of your collar.&lt;/p&gt;
+&lt;p&gt;&quot;Again?&quot; she says. You nod.&lt;/p&gt;
+&lt;div class=&quot;choices&quot;&gt;
+  [[Go back up the path|B2A1_Wren_Skirmish]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="223" name="B2A1_Wren_Track" tags="nobr" position="350,2850" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
+&lt;p class=&quot;passage-kicker&quot;&gt;Act I &amp;middot; The Greenwood&lt;/p&gt;
+&lt;h1&gt;The Back Path&lt;/h1&gt;
+&lt;p class=&quot;has-dropcap&quot;&gt;The Brethren give way, grudgingly, and the curs slink after them. Beyond where they stood, the path forks. The left fork is wide and trampled, and it&#39;s plainly a lie. The right fork is barely there at all: a bent fern, a pale scuff on a root, a single long brown hair caught on a thorn.&lt;/p&gt;
+&lt;p&gt;You take the right fork. It climbs, and narrows, and then the trees close overhead and it goes very quiet. Not the quiet of an empty wood. The quiet of a wood that&#39;s holding its breath.&lt;/p&gt;
+&lt;p&gt;Something clicks, small and sharp, right by your boot.&lt;/p&gt;
+&lt;div class=&quot;choices&quot;&gt;
+  [[Freeze|B2A1_Wren_Ambush]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="224" name="B2A1_Wren_Ambush" tags="nobr" position="475,2850" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
+&lt;p class=&quot;passage-kicker&quot;&gt;Act I &amp;middot; The Greenwood&lt;/p&gt;
+&lt;h1&gt;The Snare&lt;/h1&gt;
+&lt;&lt;npcChip &quot;wren-ashby&quot;&gt;&gt;
+&lt;p class=&quot;has-dropcap&quot;&gt;A loop of twine snaps tight round your ankle, and a sling-stone cracks off the tree beside your head. &quot;That one was a warning,&quot; says a voice from above. A young woman drops out of the branches: freckled, scratched, in a poacher&#39;s patched coat, with a second stone already in her sling.&lt;/p&gt;
+&lt;p&gt;&quot;You&#39;ll be the Knight,&quot; she says. &quot;Come to fetch my brother up the Hill. You&#39;re not having him.&quot;&lt;/p&gt;
+&lt;&lt;battleEncounter &quot;book2:wrens-ambush&quot; &quot;B2A1_Wren_Won&quot; &quot;B2A1_Wren_Lost&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="225" name="B2A1_Wren_Won" tags="nobr" position="600,2850" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
+&lt;p class=&quot;passage-kicker&quot;&gt;Act I &amp;middot; The Greenwood&lt;/p&gt;
+&lt;h1&gt;Wren Ashby&lt;/h1&gt;
+&lt;p class=&quot;has-dropcap&quot;&gt;She&#39;s fast, and she&#39;s clever, and in the end she&#39;s out of stones. She ends up sitting in the leaf-litter with her own snare-line round her wrists and murder in her eyes. Nessa sits down opposite her without a word and offers a heel of bread.&lt;/p&gt;
+&lt;p&gt;The girl looks at the bread a long time. Then she takes it. &quot;Wren,&quot; she says, with her mouth full. &quot;Wren Ashby. And if you&#39;re going to drag me back to Gaunt, get on with it.&quot;&lt;/p&gt;
+&lt;p&gt;You cut the twine instead.&lt;/p&gt;
+&lt;div class=&quot;choices&quot;&gt;
+  [[Hear her out|B2A1_Wren_Joins]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="226" name="B2A1_Wren_Lost" tags="nobr" position="725,2850" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
+&lt;p class=&quot;passage-kicker&quot;&gt;Act I &amp;middot; The Greenwood&lt;/p&gt;
+&lt;h1&gt;Wren Ashby&lt;/h1&gt;
+&lt;p class=&quot;has-dropcap&quot;&gt;The last thing you see is the sling&#39;s shadow. The next thing is leaf-mould, a headache, and a freckled young woman crouching over you with a stone in one hand. She&#39;s looking at you the way you&#39;d look at a puzzle with a piece missing.&lt;/p&gt;
+&lt;p&gt;&quot;You could&#39;ve set the hounds on me,&quot; she says. &quot;Back at the fork. You&#39;d the horn. You didn&#39;t blow it.&quot; She sits back on her heels. &quot;Why not?&quot;&lt;/p&gt;
+&lt;p&gt;You tell her the truth: you haven&#39;t decided yet whose side you&#39;re on. She snorts. Then she puts the stone away. &quot;Wren,&quot; she says. &quot;Wren Ashby.&quot;&lt;/p&gt;
+&lt;div class=&quot;choices&quot;&gt;
+  [[Hear her out|B2A1_Wren_Joins]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="227" name="B2A1_Wren_Joins" tags="nobr" position="850,2850" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
+&lt;&lt;set $flags.book2CoreLeadWrenDone = true&gt;&gt;
+&lt;&lt;run setup.domain.meetNpc(State.variables, &quot;wren-ashby&quot;)&gt;&gt;
+&lt;&lt;run setup.domain.setNpcNote(State.variables, &quot;wren-ashby&quot;, &quot;Wary. Says Pip is safe with an aunt in the south. You don&#39;t believe her.&quot;)&gt;&gt;
+&lt;&lt;run setup.battle.recruit(&quot;book2:wren-ashby&quot;, { minLevel: 7 })&gt;&gt;
+&lt;p class=&quot;passage-kicker&quot;&gt;Act I &amp;middot; The Greenwood&lt;/p&gt;
+&lt;h1&gt;A Shield With a Sword In It&lt;/h1&gt;
+&lt;p class=&quot;has-dropcap&quot;&gt;Wren&#39;s terms are simple, and she says them like she&#39;s practised. She&#39;ll come with you. If the Knight is seen hunting with an Ashby, nobody else will be hunting Ashbys. &quot;You&#39;re the best hiding place in the Marches,&quot; she says. &quot;Everybody&#39;s watching you, so nobody&#39;s looking round you.&quot;&lt;/p&gt;
+&lt;p&gt;And her brother, Pip? &quot;Gone south. Aunt&#39;s place. Long gone.&quot; She says it too quickly, and she doesn&#39;t look at you while she says it.&lt;/p&gt;
+&lt;p&gt;You let it lie. She hasn&#39;t any reason to trust you yet, and you haven&#39;t given her one. Nessa catches your eye over Wren&#39;s head, and raises one eyebrow very slightly.&lt;/p&gt;
+&lt;div class=&quot;callout-box is-success&quot;&gt;Wren Ashby has joined your squad (Wary).&lt;/div&gt;
+&lt;div class=&quot;choices&quot;&gt;
+  [[Head back to the edge of the wood|Hub_Greenwood]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="228" name="B2A1_Falcon_Start" tags="nobr" position="975,2850" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
+&lt;p class=&quot;passage-kicker&quot;&gt;Act I &amp;middot; Old Harrow Manor&lt;/p&gt;
+&lt;h1&gt;The Bright Thing&lt;/h1&gt;
+&lt;p class=&quot;has-dropcap&quot;&gt;It&#39;s lying in the grey stubble at the edge of the fields, just where the gold gives out: a falcon made of brass. Its wing is sprung at the shoulder and its tail-feathers are bent like a spoon. Inside its chest, through a crack, you can see a tight coil of spring trembling, still trying to wind.&lt;/p&gt;
+&lt;p&gt;Red leather jesses hang from its legs, stamped with a silver hound-and-tower. Gaunt&#39;s mark. It&#39;s one of the huntsmen&#39;s birds, sent up to spot the Ashbys from the air.&lt;/p&gt;
+&lt;p&gt;The strange part is the gilt. Its breast was gilded once, you can tell. Where it lay against the grey stubble, the gilding has gone dull and pale. The colour&#39;s been drunk out of it.&lt;/p&gt;
+&lt;div class=&quot;choices&quot;&gt;
+  &lt;a data-passage=&quot;B2A1_Falcon_Mend&quot;&gt;&lt;span&gt;Kneel and mend the bird yourself &lt;&lt;checkTag &quot;insight&quot; 4 &quot;archivist&quot;&gt;&gt;&lt;/span&gt;&lt;/a&gt;
+  [[Carry it back to Gaunt&#39;s huntsmen|B2A1_Falcon_Return]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="229" name="B2A1_Falcon_Mend" tags="nobr" position="1100,2850" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
+&lt;&lt;set _chk = setup.domain.evaluateCheck(State.variables, &quot;insight&quot;, 4, &quot;archivist&quot;)&gt;&gt;
+&lt;&lt;set $flags.book2CoreLeadFalconDone = true&gt;&gt;
+&lt;&lt;run setup.domain.gainItem(State.variables, &quot;falcon-jesses&quot;)&gt;&gt;
+&lt;&lt;run setup.domain.adjustFaction(State.variables, &quot;council&quot;, -1)&gt;&gt;
+&lt;&lt;run setup.battle.recruit(&quot;book2:brass-falcon&quot;, { minLevel: 7 })&gt;&gt;
+&lt;p class=&quot;passage-kicker&quot;&gt;Act I &amp;middot; Old Harrow Manor&lt;/p&gt;
+&lt;h1&gt;Wound-Spring&lt;/h1&gt;
+&lt;&lt;if _chk.lens&gt;&gt;
+  &lt;p class=&quot;has-dropcap&quot;&gt;It&#39;s built like a ledger: every part numbered, every gear in its column. You read it the way you&#39;d read a set of accounts, and find the mistake in the wing-root inside a minute. A pin has sheared. You replace it with a nail from your boot-heel.&lt;/p&gt;
+&lt;&lt;elseif _chk.pass&gt;&gt;
+  &lt;p class=&quot;has-dropcap&quot;&gt;It takes most of an hour, a borrowed hairpin from Nessa, and a lot of patience, but you find the sheared pin in the wing-root and coax the spring back into its housing.&lt;/p&gt;
+&lt;&lt;else&gt;&gt;
+  &lt;p class=&quot;has-dropcap&quot;&gt;You get it wrong twice. The spring bites your thumb once. Nessa tuts and holds the light steady. On the third try, something clicks home in the wing-root, and you&#39;re not altogether sure it was you who did it.&lt;/p&gt;
+&lt;&lt;/if&gt;&gt;
+&lt;p&gt;The falcon shudders, flexes its wings, and looks at you with a cold glass eye. Then it steps onto your wrist. You unbuckle Gaunt&#39;s red jesses and pocket them. The huntsmen won&#39;t thank you for this.&lt;/p&gt;
+&lt;div class=&quot;callout-box is-success&quot;&gt;The brass falcon has joined your squad. The Banner Council&#39;s standing drops.&lt;/div&gt;
+&lt;div class=&quot;choices&quot;&gt;
+  [[Walk back across the fields|Hub_OldHarrowManor]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="230" name="B2A1_Falcon_Return" tags="nobr" position="1225,2850" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
+&lt;&lt;set $flags.book2CoreLeadFalconDone = true&gt;&gt;
+&lt;&lt;run setup.domain.gainItem(State.variables, &quot;falcon-jesses&quot;)&gt;&gt;
+&lt;&lt;run setup.domain.adjustFaction(State.variables, &quot;council&quot;, 1)&gt;&gt;
+&lt;p class=&quot;passage-kicker&quot;&gt;Act I &amp;middot; Old Harrow Manor&lt;/p&gt;
+&lt;h1&gt;Property of the Marshal&lt;/h1&gt;
+&lt;p class=&quot;has-dropcap&quot;&gt;The huntsmen are camped by the manor gate, and they&#39;re very glad to see the bird. Their master-falconer turns it over in his gloved hands and clicks his tongue at the bent tail. &quot;Came down over the grey,&quot; he says. &quot;They always do now. Something in the stubble gums up the works.&quot;&lt;/p&gt;
+&lt;p&gt;He hands you back one red jess, the one that tore. &quot;Keep it. For your trouble, Knight. The Lord Marshal will hear you were helpful.&quot;&lt;/p&gt;
+&lt;p&gt;Out in the grey, the patch where the falcon lay has spread a little further. Or maybe you&#39;re imagining it.&lt;/p&gt;
+&lt;div class=&quot;callout-box&quot;&gt;The Banner Council&#39;s standing rises.&lt;/div&gt;
+&lt;div class=&quot;choices&quot;&gt;
+  [[Walk back across the fields|Hub_OldHarrowManor]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="231" name="B2A1_Shrine_Start" tags="nobr" position="100,2975" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
+&lt;&lt;run setup.domain.meetNpc(State.variables, &quot;ysolde-ambry&quot;)&gt;&gt;
+&lt;p class=&quot;passage-kicker&quot;&gt;Act I &amp;middot; The Tithe-Stone Shrine&lt;/p&gt;
+&lt;h1&gt;The Keeper of the Stone&lt;/h1&gt;
+&lt;&lt;npcChip &quot;ysolde-ambry&quot;&gt;&gt;
+&lt;p class=&quot;has-dropcap&quot;&gt;Mother Ysolde Ambry is up a short ladder with a chisel, deepening the strokes of a name that the weather has softened. She&#39;s small and weathered, with a grey robe and a sunburnt nose, and she climbs down to greet you with real joy.&lt;/p&gt;
+&lt;p&gt;&quot;Knight. I prayed you&#39;d come to the Stone before you went to the Hill.&quot; She lays her palm against the pale rock. &quot;Every child the Hill has called is here. We keep them. We say their names at every vigil, so that nobody forgets what was given.&quot;&lt;/p&gt;
+&lt;p&gt;She means it, every word. You can see that she means it.&lt;/p&gt;
+&lt;div class=&quot;choices&quot;&gt;
+  [[Read down the column of names|B2A1_Shrine_Anomaly]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="232" name="B2A1_Shrine_Anomaly" tags="nobr" position="225,2975" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
+&lt;&lt;set $flags.book2CoreLeadShrineDone = true&gt;&gt;
+&lt;&lt;run setup.domain.gainItem(State.variables, &quot;tithe-stone-rubbing&quot;)&gt;&gt;
+&lt;p class=&quot;passage-kicker&quot;&gt;Act I &amp;middot; The Tithe-Stone Shrine&lt;/p&gt;
+&lt;h1&gt;Seven, Seven, Seven, Four&lt;/h1&gt;
+&lt;p class=&quot;has-dropcap&quot;&gt;There&#39;s a harvest-mark cut beside each name: a little sheaf, and a number. You read down them the way you&#39;d read down a column of figures. Seven harvests between this name and the next. Seven again. Seven. Seven. Seven.&lt;/p&gt;
+&lt;p&gt;And then, at the bottom, under the freshest name but one, there&#39;s a gap of four.&lt;/p&gt;
+&lt;p&gt;&quot;Hollis Wade,&quot; says Ambry fondly, following your finger. &quot;A sweet boy. Barely four harvests past, that was. The Hill asked early.&quot; She smiles at you, untroubled. &quot;It has its reasons. We don&#39;t presume to audit the Hill.&quot;&lt;/p&gt;
+&lt;p&gt;You take a rubbing, charcoal over paper, the last six names. Ambry doesn&#39;t stop you. She thinks it&#39;s devotion.&lt;/p&gt;
+&lt;div class=&quot;callout-box is-success&quot;&gt;Clue: Tithe-Stone Rubbing. The tithe has come three years early.&lt;/div&gt;
+&lt;div class=&quot;choices&quot;&gt;
+  [[Leave the Stone to its vigil|Hub_TitheStoneShrine]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="233" name="B2A1_Doubt_Start" tags="nobr" position="350,2975" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
+&lt;&lt;run setup.domain.meetNpc(State.variables, &quot;ysolde-ambry&quot;)&gt;&gt;
+&lt;p class=&quot;passage-kicker&quot;&gt;Side Quest &amp;middot; The Keeper&#39;s Doubt&lt;/p&gt;
+&lt;h1&gt;A Private Word&lt;/h1&gt;
+&lt;&lt;npcChip &quot;ysolde-ambry&quot;&gt;&gt;
+&lt;p class=&quot;has-dropcap&quot;&gt;The novice leads you round behind the columns to a little stone vestry stacked with tithe-rolls. Mother Ambry is waiting there. She shuts the door, which you get the feeling she doesn&#39;t often do.&lt;/p&gt;
+&lt;p&gt;&quot;It&#39;s nothing to do with the Hill,&quot; she says at once. &quot;Nothing holy. It&#39;s only that I&#39;ve kept these rolls for thirty years, and there&#39;s a line in this one that sits wrong with me, and I can&#39;t say why.&quot; She unrolls it on the table. &quot;The Ferrow farm. Every harvest they tithe forty bushels to the Granary-Mill. Every harvest the roll says forty. This year it says forty too. But Goodwife Ferrow came to me in tears. She says they gave sixty.&quot;&lt;/p&gt;
+&lt;p&gt;She looks at you anxiously. &quot;I&#39;m not accusing anyone.&quot;&lt;/p&gt;
+&lt;div class=&quot;choices&quot;&gt;
+  &lt;a data-passage=&quot;B2A1_Doubt_Roll&quot;&gt;&lt;span&gt;Go through the roll line by line &lt;&lt;checkTag &quot;insight&quot; 4 &quot;archivist&quot;&gt;&gt;&lt;/span&gt;&lt;/a&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="234" name="B2A1_Doubt_Roll" tags="nobr" position="475,2975" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
+&lt;&lt;set _chk = setup.domain.evaluateCheck(State.variables, &quot;insight&quot;, 4, &quot;archivist&quot;)&gt;&gt;
+&lt;&lt;set $leadsDone.b2a1_side_doubt = true&gt;&gt;
+&lt;&lt;set _award = setup.domain.awardSideQuestStat(State.variables, &quot;insight&quot;)&gt;&gt;
+&lt;&lt;run setup.battle.unlockTrinket(&quot;tithe-scale-coin&quot;)&gt;&gt;
+&lt;p class=&quot;passage-kicker&quot;&gt;Side Quest &amp;middot; The Keeper&#39;s Doubt&lt;/p&gt;
+&lt;h1&gt;The Second Hand&lt;/h1&gt;
+&lt;&lt;if _chk.lens&gt;&gt;
+  &lt;p class=&quot;has-dropcap&quot;&gt;You see it before she&#39;s finished smoothing the roll flat. The &lt;em&gt;forty&lt;/em&gt; is in Ambry&#39;s careful hand. But the tally-marks beside it, the ones the Mill clerk makes when the grain comes in, add up to sixty, and someone has scratched through twenty of them so lightly it looks like a crease.&lt;/p&gt;
+&lt;&lt;elseif _chk.pass&gt;&gt;
+  &lt;p class=&quot;has-dropcap&quot;&gt;It takes an hour and a borrowed lamp. The &lt;em&gt;forty&lt;/em&gt; is in Ambry&#39;s hand, all right. But the Mill clerk&#39;s tally-marks beside it come to sixty, and someone has scored through twenty of them, faint as a crease in the vellum.&lt;/p&gt;
+&lt;&lt;else&gt;&gt;
+  &lt;p class=&quot;has-dropcap&quot;&gt;You go through it three times and find nothing, and you&#39;re about to give up when the lamp shifts. In the raking light, twenty of the Mill clerk&#39;s tally-marks show a fine scratch through them, faint as a crease. Sixty came in. Forty got written down.&lt;/p&gt;
+&lt;&lt;/if&gt;&gt;
+&lt;p&gt;Ambry stares at the marks for a long moment. &quot;Twenty bushels,&quot; she says. &quot;Where do twenty bushels go?&quot; You don&#39;t know yet. But two columns that should match don&#39;t, and that&#39;s always where the story is.&lt;/p&gt;
+&lt;p&gt;She presses a worn coin into your hand, stamped with a tiny pair of scales. &quot;My mother&#39;s. For honest weights.&quot;&lt;/p&gt;
+&lt;&lt;if _award.overflow&gt;&gt;
+  &lt;div class=&quot;callout-box is-success&quot;&gt;Your Insight is already at its peak. Field Trinket: Tithe-Scale Coin.&lt;/div&gt;
+&lt;&lt;else&gt;&gt;
+  &lt;div class=&quot;callout-box is-success&quot;&gt;+1 Insight. Field Trinket: Tithe-Scale Coin.&lt;/div&gt;
+&lt;&lt;/if&gt;&gt;
+&lt;div class=&quot;choices&quot;&gt;
+  [[Leave the vestry|Hub_TitheStoneShrine]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="235" name="B2A1_Debts_Start" tags="nobr" position="600,2975" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
+&lt;p class=&quot;passage-kicker&quot;&gt;Side Quest &amp;middot; Old Debts&lt;/p&gt;
+&lt;h1&gt;The Pig in the Snare&lt;/h1&gt;
+&lt;p class=&quot;has-dropcap&quot;&gt;The smallholder is a broad, red-faced man named Dunny Pell, and he&#39;s flapping his hat at you over a hedge like a man warning off a bull. Then he sees who you are, goes pale, and tries to pretend he wasn&#39;t.&lt;/p&gt;
+&lt;p&gt;It comes out in a rush. His sow has got loose and run into the wood, and she&#39;s caught in an old snare up past the stream, squealing her head off. That snare&#39;s a Brethren snare, and the hunt&#39;s working the next valley over. &quot;If Gaunt&#39;s men find my pig in a poacher&#39;s loop, they&#39;ll say I&#39;ve been feeding the Ashbys,&quot; he says miserably. &quot;I haven&#39;t. Mostly haven&#39;t.&quot;&lt;/p&gt;
+&lt;p&gt;He twists his hat. &quot;You&#39;ll not tell them, Knight?&quot;&lt;/p&gt;
+&lt;div class=&quot;choices&quot;&gt;
+  &lt;a data-passage=&quot;B2A1_Debts_Pig&quot;&gt;&lt;span&gt;Slip past the hunt and fetch the sow back quietly &lt;&lt;checkTag &quot;guile&quot; 4 &quot;fixer&quot;&gt;&gt;&lt;/span&gt;&lt;/a&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="236" name="B2A1_Debts_Pig" tags="nobr" position="725,2975" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
+&lt;&lt;set _chk = setup.domain.evaluateCheck(State.variables, &quot;guile&quot;, 4, &quot;fixer&quot;)&gt;&gt;
+&lt;&lt;set $leadsDone.b2a1_side_debts = true&gt;&gt;
+&lt;&lt;set _award = setup.domain.awardSideQuestStat(State.variables, &quot;guile&quot;)&gt;&gt;
+&lt;&lt;run setup.battle.unlockTrinket(&quot;poachers-twine&quot;)&gt;&gt;
+&lt;&lt;set _markAside = {
+  renew: &quot;You re-tie the snare&#39;s slip-knot properly before you leave it, out of habit. A bargain mended stays mended. Dunny watches you do it and says nothing, but his face changes.&quot;,
+  break: &quot;You cut the snare&#39;s loop clean through before you leave it, and kick the stake out of the ground. Some knots aren&#39;t worth keeping. Dunny watches you and grins, slow and wide.&quot;,
+  seat: &quot;You find yourself standing guard at the stream while Dunny leads the sow home, very still, watching the trees. You&#39;ve stood a longer watch than this. Dunny gives you an odd look over his shoulder.&quot;,
+  merge: &quot;For a moment, in the green gloom, you remember the trees here as they were a hundred years ago, though you&#39;ve never been here. Then it&#39;s gone. Dunny asks if you&#39;re well.&quot;
+}[$ending]&gt;&gt;
+&lt;p class=&quot;passage-kicker&quot;&gt;Side Quest &amp;middot; Old Debts&lt;/p&gt;
+&lt;h1&gt;Quiet as a Poacher&lt;/h1&gt;
+&lt;&lt;if _chk.lens&gt;&gt;
+  &lt;p class=&quot;has-dropcap&quot;&gt;You know a hunt&#39;s habits like your own: where the beaters go, and where they never think to look. You&#39;re in and out between two horn-calls, with the sow trotting at your heels, muddy and offended.&lt;/p&gt;
+&lt;&lt;elseif _chk.pass&gt;&gt;
+  &lt;p class=&quot;has-dropcap&quot;&gt;You go upstream through the water to hide your scent, and lie flat in the ferns while two of Gaunt&#39;s huntsmen argue past. The sow, mercifully, has stopped squealing long enough for you to free her.&lt;/p&gt;
+&lt;&lt;else&gt;&gt;
+  &lt;p class=&quot;has-dropcap&quot;&gt;The sow squeals the whole way back, and the hunt hears. You spend a breathless half-hour behind a fallen oak with a pig in your arms, but the huntsmen go the wrong way in the end.&lt;/p&gt;
+&lt;&lt;/if&gt;&gt;
+&lt;p&gt;_markAside&lt;/p&gt;
+&lt;p&gt;Before you go, he presses a hank of greased twine into your hand. &quot;Poacher&#39;s twine. Don&#39;t ask whose.&quot;&lt;/p&gt;
+&lt;&lt;if _award.overflow&gt;&gt;
+  &lt;div class=&quot;callout-box is-success&quot;&gt;Your Guile is already at its peak. Field Trinket: Poacher&#39;s Twine.&lt;/div&gt;
+&lt;&lt;else&gt;&gt;
+  &lt;div class=&quot;callout-box is-success&quot;&gt;+1 Guile. Field Trinket: Poacher&#39;s Twine.&lt;/div&gt;
+&lt;&lt;/if&gt;&gt;
+&lt;div class=&quot;choices&quot;&gt;
+  [[Back to the edge of the wood|Hub_Greenwood]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="237" name="B2A1_Stocks" tags="nobr" position="850,2975" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
+&lt;p class=&quot;passage-kicker&quot;&gt;Flashpoint &amp;middot; The Market Cross&lt;/p&gt;
+&lt;h1&gt;The Stocks&lt;/h1&gt;
+&lt;p class=&quot;has-dropcap&quot;&gt;The crowd at the market cross is the same crowd that cheered you out of the smoke. Same faces, same bunting, same golden bread. Somebody is throwing the bread now. The crusts are aimed at the stocks.&lt;/p&gt;
+&lt;p&gt;A man and a woman are locked in them side by side, heads and hands through the boards. Farm folk, sunburnt, plain. Wren goes white beside you and doesn&#39;t make a sound. You don&#39;t need telling who they are.&lt;/p&gt;
+&lt;p&gt;&quot;They hid the named child!&quot; a baker shouts. &quot;The fields are greying because of them!&quot; Gaunt&#39;s men stand by the stocks with their arms folded, letting it happen. A priest of the Ring Chapter is trying to push through to them, and can&#39;t.&lt;/p&gt;
+&lt;p&gt;The whole square turns to see what the Tithe-Knight will do.&lt;/p&gt;
+&lt;div class=&quot;choices&quot;&gt;
+  &lt;a data-passage=&quot;B2A1_Stocks_Free&quot;&gt;&lt;span&gt;Break the stocks open and set them loose &lt;span class=&quot;choice-tag is-bottleneck&quot;&gt;[Pillar Choice]&lt;/span&gt;&lt;/span&gt;&lt;/a&gt;
+  &lt;a data-passage=&quot;B2A1_Stocks_Custody&quot;&gt;&lt;span&gt;Order them into the Marshal&#39;s custody, out of the mob&#39;s reach &lt;span class=&quot;choice-tag is-bottleneck&quot;&gt;[Pillar Choice]&lt;/span&gt;&lt;/span&gt;&lt;/a&gt;
+  &lt;a data-passage=&quot;B2A1_Stocks_Sanctuary&quot;&gt;&lt;span&gt;Give them to the Shrine, under sanctuary &lt;span class=&quot;choice-tag is-bottleneck&quot;&gt;[Pillar Choice]&lt;/span&gt;&lt;/span&gt;&lt;/a&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="238" name="B2A1_Stocks_Free" tags="nobr" position="975,2975" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
+&lt;&lt;set $pillars.W1 = &quot;free&quot;&gt;&gt;
+&lt;&lt;set $flags.book2FlashpointFired = true&gt;&gt;
+&lt;&lt;run setup.domain.adjustFaction(State.variables, &quot;council&quot;, -1)&gt;&gt;
+&lt;&lt;run setup.domain.adjustFaction(State.variables, &quot;brethren&quot;, 1)&gt;&gt;
+&lt;p class=&quot;passage-kicker&quot;&gt;Flashpoint &amp;middot; The Market Cross&lt;/p&gt;
+&lt;h1&gt;Broken Boards&lt;/h1&gt;
+&lt;p class=&quot;has-dropcap&quot;&gt;The pin on the stocks is iron, but the boards are old oak and the hinge is rusted. It takes you two blows. The crowd goes silent at the first one and starts to howl at the second.&lt;/p&gt;
+&lt;p&gt;The Ashbys stumble free, rubbing their wrists. Wren is there before you can turn, hustling them toward the Greenwood lane, and Hedge-Brethren cloaks close round them and are gone. Gaunt&#39;s men don&#39;t stop them. They look at each other, then at you, and one of them walks away fast toward the Keep.&lt;/p&gt;
+&lt;p&gt;That night somebody cuts the bunting off the Pavilion. Nessa ties it back up, every scrap of it, and doesn&#39;t say a word about it.&lt;/p&gt;
+&lt;div class=&quot;callout-box&quot;&gt;Pillar Choice: the Ashbys freed. The Hedge-Brethren remember. The Banner Council does too.&lt;/div&gt;
+&lt;div class=&quot;choices&quot;&gt;
+  [[Walk back through a quieter town|Hub_Wyrmsfoot]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="239" name="B2A1_Stocks_Custody" tags="nobr" position="1100,2975" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
+&lt;&lt;set $pillars.W1 = &quot;custody&quot;&gt;&gt;
+&lt;&lt;set $flags.book2FlashpointFired = true&gt;&gt;
+&lt;&lt;run setup.domain.adjustFaction(State.variables, &quot;council&quot;, 1)&gt;&gt;
+&lt;&lt;run setup.domain.adjustFaction(State.variables, &quot;brethren&quot;, -1)&gt;&gt;
+&lt;p class=&quot;passage-kicker&quot;&gt;Flashpoint &amp;middot; The Market Cross&lt;/p&gt;
+&lt;h1&gt;The Marshal&#39;s Keeping&lt;/h1&gt;
+&lt;p class=&quot;has-dropcap&quot;&gt;You raise your hand, and the Knight&#39;s word carries. &quot;Into the Marshal&#39;s keeping. Nobody lays a hand on them.&quot; Gaunt&#39;s men unlock the stocks with a brisk, practised efficiency that tells you they were waiting to be asked.&lt;/p&gt;
+&lt;p&gt;The Ashbys are walked away up the Keep road between two guards. They&#39;re safe from the bread and the stones, at least. Safe is a word that&#39;s doing a lot of work.&lt;/p&gt;
+&lt;p&gt;Wren doesn&#39;t speak to you for the rest of the day. When she finally does, all she says is, &quot;He&#39;ll use them. You know he&#39;ll use them.&quot; She isn&#39;t wrong.&lt;/p&gt;
+&lt;div class=&quot;callout-box&quot;&gt;Pillar Choice: the Ashbys taken into baronial custody. The Banner Council approves. The Hedge-Brethren do not.&lt;/div&gt;
+&lt;div class=&quot;choices&quot;&gt;
+  [[Walk back through a quieter town|Hub_Wyrmsfoot]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="240" name="B2A1_Stocks_Sanctuary" tags="nobr" position="1225,2975" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
+&lt;&lt;set $pillars.W1 = &quot;sanctuary&quot;&gt;&gt;
+&lt;&lt;set $flags.book2FlashpointFired = true&gt;&gt;
+&lt;&lt;run setup.domain.adjustFaction(State.variables, &quot;chapter&quot;, 1)&gt;&gt;
+&lt;p class=&quot;passage-kicker&quot;&gt;Flashpoint &amp;middot; The Market Cross&lt;/p&gt;
+&lt;h1&gt;Under the Ring&lt;/h1&gt;
+&lt;p class=&quot;has-dropcap&quot;&gt;You clear a path for the priest. &quot;Sanctuary,&quot; you say, loud enough for the back of the square. &quot;The Ring Chapter keeps them now.&quot; The priest throws a grey cloak over each of the Ashbys like a blessing, and even the baker lowers his arm.&lt;/p&gt;
+&lt;p&gt;Nobody in the Marches lays a hand on someone under the Ring&#39;s cloak. Not even Gaunt. Not in daylight, anyway.&lt;/p&gt;
+&lt;p&gt;They&#39;re led away east, toward the white columns of the Shrine. Wren watches them go. &quot;Ambry&#39;s kind,&quot; she says at last. &quot;Ambry also thinks the Hill is holy.&quot; She doesn&#39;t say anything else, but she stays close to you for the rest of the afternoon.&lt;/p&gt;
+&lt;div class=&quot;callout-box&quot;&gt;Pillar Choice: the Ashbys given Shrine sanctuary. The Ring Chapter approves.&lt;/div&gt;
+&lt;div class=&quot;choices&quot;&gt;
+  [[Walk back through a quieter town|Hub_Wyrmsfoot]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="241" name="B2A1_Harrow_Approach" tags="nobr" position="100,3100" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
+&lt;p class=&quot;passage-kicker&quot;&gt;Act I &amp;middot; Old Harrow Manor&lt;/p&gt;
+&lt;h1&gt;The Lane at Dusk&lt;/h1&gt;
+&lt;p class=&quot;has-dropcap&quot;&gt;The lane up to the manor house runs between two grey fields, and at dusk the fields aren&#39;t empty. Figures stand in the stubble at intervals, like scarecrows. Then one of them turns its head toward you, and you see they aren&#39;t scarecrows.&lt;/p&gt;
+&lt;p&gt;They&#39;re made of straw and sacking and old harvest-rope, tied in the shape of men, and the grey has got into them. Chaff drifts off them as they move. They come down off the fields to block the lane, slow and certain, like a tide.&lt;/p&gt;
+&lt;p&gt;Behind them, up at the house, something much bigger shifts in the dark of the barn door.&lt;/p&gt;
+&lt;div class=&quot;choices&quot;&gt;
+  [[Draw and hold the lane|B2A1_Harrow_Skirmish]]
+  [[Not yet. Back to Wyrmsfoot|Hub_Wyrmsfoot]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="242" name="B2A1_Harrow_Skirmish" tags="nobr" position="225,3100" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
+&lt;p class=&quot;passage-kicker&quot;&gt;Act I &amp;middot; Old Harrow Manor&lt;/p&gt;
+&lt;h1&gt;The Grounds-Keepers&lt;/h1&gt;
+&lt;p class=&quot;has-dropcap&quot;&gt;The straw men close in. Where your blows land, chaff bursts out of them like breath on a cold day, and some of them don&#39;t stay down.&lt;/p&gt;
+&lt;&lt;battleEncounter &quot;book2:old-harrow-skirmish&quot; &quot;B2A1_Greyman&quot; &quot;B2A1_Harrow_Retry&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="243" name="B2A1_Harrow_Retry" tags="nobr" position="350,3100" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
+&lt;p class=&quot;passage-kicker&quot;&gt;Act I &amp;middot; Old Harrow Manor&lt;/p&gt;
+&lt;h1&gt;Driven Back&lt;/h1&gt;
+&lt;p class=&quot;has-dropcap&quot;&gt;The grounds-keepers push you back down the lane to the gate and then stop, exactly at the edge of the grey, as if a line had been drawn there. They stand and watch you, chaff lifting off their shoulders. They don&#39;t follow.&lt;/p&gt;
+&lt;p&gt;Nessa binds a cut on your arm. Wren is already looking for another way up. There isn&#39;t one. It&#39;s the lane or nothing.&lt;/p&gt;
+&lt;div class=&quot;choices&quot;&gt;
+  [[Go back up the lane|B2A1_Harrow_Skirmish]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="244" name="B2A1_Greyman" tags="nobr" position="475,3100" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
+&lt;p class=&quot;passage-kicker&quot;&gt;Boss &amp;middot; The Greyman of Old Harrow&lt;/p&gt;
+&lt;h1&gt;The Greyman&lt;/h1&gt;
+&lt;p class=&quot;has-dropcap&quot;&gt;The barn door opens, and the Greyman of Old Harrow walks out into the wind. He&#39;s twice the height of the straw men, built of a whole harvest&#39;s sheaves bound round a thresher&#39;s frame, with a reaping hook for one hand. Where he steps, the stubble goes from grey to white.&lt;/p&gt;
+&lt;p&gt;The wind rises with him. Chaff whirls off the fields in a choking gale, and you can&#39;t see the house any more, only him.&lt;/p&gt;
+&lt;p&gt;Something in the way he moves reminds you of the falcon&#39;s dulled gilt. Whatever runs the Marches&#39; gold, this thing was made of it once, and it&#39;s running dry.&lt;/p&gt;
+&lt;&lt;battleEncounter &quot;book2:greyman-boss&quot; &quot;B2A1_Greyman_Falls&quot; &quot;B2A1_Greyman_Retry&quot; 1 &quot;chaff_gale&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="245" name="B2A1_Greyman_Retry" tags="nobr" position="600,3100" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
+&lt;p class=&quot;passage-kicker&quot;&gt;Boss &amp;middot; The Greyman of Old Harrow&lt;/p&gt;
+&lt;h1&gt;Chaff and Ash&lt;/h1&gt;
+&lt;p class=&quot;has-dropcap&quot;&gt;The gale knocks you flat, and the reaping hook comes down. It stops a hand&#39;s breadth from your face. The Greyman stands over you for a long moment, his straw head tilted, as if he can&#39;t quite remember what he was going to do next.&lt;/p&gt;
+&lt;p&gt;Then he turns, and walks back to stand in the barn door, and waits. You get up. Your squad gets up. Nobody&#39;s going anywhere else tonight.&lt;/p&gt;
+&lt;div class=&quot;choices&quot;&gt;
+  [[Face him again|B2A1_Greyman]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="246" name="B2A1_Greyman_Falls" tags="nobr" position="725,3100" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
+&lt;p class=&quot;passage-kicker&quot;&gt;Boss &amp;middot; The Greyman of Old Harrow&lt;/p&gt;
+&lt;h1&gt;Reseeding&lt;/h1&gt;
+&lt;p class=&quot;has-dropcap&quot;&gt;He goes down once, and the gale drops with him. Then, as you&#39;re lowering your weapon, every loose straw on the field lifts and flies back into him, and he stands up again. It&#39;s slower this time, and something has gone out of him. The second time he falls, he stays down.&lt;/p&gt;
+&lt;p&gt;What&#39;s left is a heap of sheaves and a rusted thresher-frame, and grey chaff blowing away across the fields. Underneath it all the ground is bare and white. It looks like nothing ever grew there. It looks like nothing ever will.&lt;/p&gt;
+&lt;p&gt;Behind you, the manor&#39;s upper windows have all gone dark.&lt;/p&gt;
+&lt;div class=&quot;choices&quot;&gt;
+  [[Look out over the grey fields|B2A1_GreyFields]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="247" name="B2A1_GreyFields" tags="nobr" position="850,3100" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
+&lt;p class=&quot;passage-kicker&quot;&gt;Pillar Choice &amp;middot; The Grey Fields&lt;/p&gt;
+&lt;h1&gt;What to Do With the Grey&lt;/h1&gt;
+&lt;p class=&quot;has-dropcap&quot;&gt;The grey fields stretch away under the moon. Wren crumbles a head of wheat between her fingers and it comes apart like ash. &quot;This is what they&#39;re blaming us for,&quot; she says. &quot;This.&quot;&lt;/p&gt;
+&lt;p&gt;The commons want it burned: clean it with fire, start again, never look at it. Nessa wants it kept exactly as it is. &quot;It&#39;s evidence,&quot; she says. &quot;Whatever did this left marks. You don&#39;t burn the ledger.&quot; And by morning there&#39;s a priest at the gate, sent by Mother Ambry, offering to have the Chapter bless the fields and pray the gold back into them.&lt;/p&gt;
+&lt;p&gt;All three are watching you.&lt;/p&gt;
+&lt;div class=&quot;choices&quot;&gt;
+  &lt;a data-passage=&quot;B2A1_Fields_Burn&quot;&gt;&lt;span&gt;Burn the fields clean &lt;span class=&quot;choice-tag is-bottleneck&quot;&gt;[Pillar Choice]&lt;/span&gt;&lt;/span&gt;&lt;/a&gt;
+  &lt;a data-passage=&quot;B2A1_Fields_Keep&quot;&gt;&lt;span&gt;Keep them as they are, as evidence &lt;span class=&quot;choice-tag is-bottleneck&quot;&gt;[Pillar Choice]&lt;/span&gt;&lt;/span&gt;&lt;/a&gt;
+  &lt;a data-passage=&quot;B2A1_Fields_Bless&quot;&gt;&lt;span&gt;Let the Ring Chapter bless them &lt;span class=&quot;choice-tag is-bottleneck&quot;&gt;[Pillar Choice]&lt;/span&gt;&lt;/span&gt;&lt;/a&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="248" name="B2A1_Fields_Burn" tags="nobr" position="975,3100" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
+&lt;&lt;set $pillars.W2 = &quot;burn&quot;&gt;&gt;
+&lt;&lt;set $flags.book2FieldsChoice = &quot;burn&quot;&gt;&gt;
+&lt;&lt;run setup.domain.adjustFaction(State.variables, &quot;brethren&quot;, 1)&gt;&gt;
+&lt;p class=&quot;passage-kicker&quot;&gt;Pillar Choice &amp;middot; The Grey Fields&lt;/p&gt;
+&lt;h1&gt;Fire in the Stubble&lt;/h1&gt;
+&lt;p class=&quot;has-dropcap&quot;&gt;The grey burns fast and strangely clean, with almost no smoke. By dawn Old Harrow is black earth from hedge to hedge, and the villagers who came out with torches go home lighter in the shoulders. The fields will be green again by spring. They won&#39;t be gold.&lt;/p&gt;
+&lt;p&gt;Nessa watches the last of it go up with her arms folded. &quot;Well,&quot; she says. &quot;Whatever was written there, nobody&#39;s reading it now.&quot; You know she&#39;s right. Somewhere in that ash was a mark you&#39;ll never get back.&lt;/p&gt;
+&lt;div class=&quot;callout-box&quot;&gt;Pillar Choice: the grey fields burned. One line of evidence is gone, though other roads remain.&lt;/div&gt;
+&lt;div class=&quot;choices&quot;&gt;
+  [[Walk back to Wyrmsfoot for Tithe Day|B2A1_TitheDay]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="249" name="B2A1_Fields_Keep" tags="nobr" position="1100,3100" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
+&lt;&lt;set $pillars.W2 = &quot;keep&quot;&gt;&gt;
+&lt;&lt;set $flags.book2FieldsChoice = &quot;keep&quot;&gt;&gt;
+&lt;&lt;run setup.domain.adjustFaction(State.variables, &quot;council&quot;, -1)&gt;&gt;
+&lt;p class=&quot;passage-kicker&quot;&gt;Pillar Choice &amp;middot; The Grey Fields&lt;/p&gt;
+&lt;h1&gt;Evidence&lt;/h1&gt;
+&lt;p class=&quot;has-dropcap&quot;&gt;You set a fence of hurdles round the worst of the grey and leave it exactly as it is. Nessa walks the edge of it with a notebook, mapping where it&#39;s spread. The villagers mutter. Who keeps a sickness?&lt;/p&gt;
+&lt;p&gt;By the next morning the grey has crept another foot beyond your hurdles. Nessa measures it and writes the number down. &quot;Faster than it was,&quot; she says. &quot;It&#39;s getting faster.&quot; Somebody up at the Keep will hear that you&#39;re keeping it, and somebody up there won&#39;t like it at all.&lt;/p&gt;
+&lt;div class=&quot;callout-box&quot;&gt;Pillar Choice: the grey fields kept as evidence. The Banner Council is uneasy.&lt;/div&gt;
+&lt;div class=&quot;choices&quot;&gt;
+  [[Walk back to Wyrmsfoot for Tithe Day|B2A1_TitheDay]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="250" name="B2A1_Fields_Bless" tags="nobr" position="1225,3100" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
+&lt;&lt;set $pillars.W2 = &quot;bless&quot;&gt;&gt;
+&lt;&lt;set $flags.book2FieldsChoice = &quot;bless&quot;&gt;&gt;
+&lt;&lt;run setup.domain.adjustFaction(State.variables, &quot;chapter&quot;, 1)&gt;&gt;
+&lt;p class=&quot;passage-kicker&quot;&gt;Pillar Choice &amp;middot; The Grey Fields&lt;/p&gt;
+&lt;h1&gt;The Ring&#39;s Blessing&lt;/h1&gt;
+&lt;p class=&quot;has-dropcap&quot;&gt;The priests come at dawn in a long grey line. They walk the fields singing and scattering water from silver bowls, and the villagers kneel along the hedgerows to watch. It&#39;s beautiful. It&#39;s honestly meant.&lt;/p&gt;
+&lt;p&gt;When they&#39;ve gone, you walk out into the middle of the field and crouch down. The grey is exactly as grey as it was. But the people of Old Harrow are smiling for the first time since you came, and a little of that is worth something too. Mother Ambry will hear that the Knight honoured the Chapter.&lt;/p&gt;
+&lt;div class=&quot;callout-box&quot;&gt;Pillar Choice: the grey fields blessed by the Ring Chapter.&lt;/div&gt;
+&lt;div class=&quot;choices&quot;&gt;
+  [[Walk back to Wyrmsfoot for Tithe Day|B2A1_TitheDay]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="251" name="B2A1_TitheDay" tags="nobr" position="100,3225" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
+&lt;&lt;set $location = &quot;wyrmsfoot&quot;&gt;&gt;
+&lt;p class=&quot;passage-kicker&quot;&gt;Bottleneck &amp;middot; Tithe Day&lt;/p&gt;
+&lt;h1&gt;Tithe Day&lt;/h1&gt;
+&lt;p class=&quot;has-dropcap&quot;&gt;Wyrmsfoot has turned out in its best for Tithe Day. There&#39;s bunting, and the bells are ringing, and there&#39;s a procession formed up at the foot of the Hill: priests and barons, banners and drums. Every face turns to you as you walk up.&lt;/p&gt;
+&lt;p&gt;The procession has a space in it, right at the front, the size of a child. There&#39;s no child to fill it. You didn&#39;t bring one. Everybody can see you didn&#39;t bring one.&lt;/p&gt;
+&lt;p&gt;The bells stop one by one. The drums stop. In the silence, Gaunt steps out of the line of barons with his face set and opens his mouth to speak.&lt;/p&gt;
+&lt;p&gt;Before he can, the smoke round the foot of the Hill begins to move.&lt;/p&gt;
+&lt;div class=&quot;choices&quot;&gt;
+  [[Turn and look|B2A1_TitheDay_Knight]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="252" name="B2A1_TitheDay_Knight" tags="nobr" position="225,3225" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
+&lt;&lt;run setup.domain.meetNpc(State.variables, &quot;edric-gaunt&quot;)&gt;&gt;
+&lt;&lt;set $fieldStatus.wyrmsfoot = &quot;greying&quot;&gt;&gt;
+&lt;&lt;if $pillars.W2 !== &quot;burn&quot;&gt;&gt;&lt;&lt;set $fieldStatus[&quot;old-harrow-manor&quot;] = &quot;ashen&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
+&lt;p class=&quot;passage-kicker&quot;&gt;Bottleneck &amp;middot; Tithe Day&lt;/p&gt;
+&lt;h1&gt;The Grey Knight&lt;/h1&gt;
+&lt;p class=&quot;has-dropcap&quot;&gt;A knight walks out of the dragon&#39;s smoke. Grey armour, grey cloak, a grey visor shut over no face you can see. They walk the way you did, on the day you came: out of the Breath and down toward the crowd. This time, nobody cheers.&lt;/p&gt;
+&lt;p&gt;They stop at the head of the procession, in the space where the child should be, and they speak. Their voice is dry as a turned page.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;&quot;The tithe is owed. The tithe is due. The Hill remembers what it is promised.&quot;&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;Lord Marshal Edric Gaunt takes off his helm, and in front of the whole of Wyrmsfoot, he kneels.&lt;/p&gt;
+&lt;p&gt;The Grey Knight doesn&#39;t look at him. The visor turns, slowly, until it&#39;s looking at you.&lt;/p&gt;
+&lt;div class=&quot;choices&quot;&gt;
+  [[Hold their gaze|B2A2_TitleCard]]
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="253" name="B2A2_TitleCard" tags="nobr" position="350,3225" size="100,100">&lt;&lt;set $act = 2&gt;&gt;
+&lt;&lt;set $inScene = true&gt;&gt;
+&lt;p class=&quot;passage-kicker&quot;&gt;The Wyrmtithe Marches&lt;/p&gt;
+&lt;h1&gt;Act II: &lt;em&gt;Two Knights&lt;/em&gt;&lt;/h1&gt;
+&lt;p class=&quot;has-dropcap&quot;&gt;The Marches have two Tithe-Knights now, and only one of them came down from the Hill. Wyrmsfoot&#39;s gold has begun to grey at the edges. In the Pavilion, Nessa lays out every tithe-roll she can find, and starts adding them up.&lt;/p&gt;
+&lt;div class=&quot;callout-box&quot;&gt;Act II of Book II is still being written. Your progress so far is saved with this run.&lt;/div&gt;
+&lt;&lt;backupNudge&gt;&gt;
+&lt;div class=&quot;choices&quot;&gt;
+  [[Return to the title|Title]]
 &lt;/div&gt;</tw-passagedata></tw-storydata>
 	<script id="script-sugarcube" type="text/javascript">
 	/*! SugarCube JS */
