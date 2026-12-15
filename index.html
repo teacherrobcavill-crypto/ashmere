@@ -1871,7 +1871,7 @@ body {
       name: "The Undercloud",
       passage: "Hub_Undercloud",
       art: "assets/art/book4/districts/undercloud.webp",
-      bed: "bed-becalm",
+      bed: "bed-undercloud",
       noField: true,
       barred: "Way barred.",
       openFromAct: 3,
@@ -1901,7 +1901,7 @@ body {
       name: "Caldra",
       passage: "B4A4_Arrival",
       art: "assets/art/book4/districts/caldra.webp",
-      bed: "bed-becalm",
+      bed: "bed-caldra",
       noField: true,
       hiddenUntilFlag: "b4DiveCommitted",
       x: 170,
@@ -1915,7 +1915,7 @@ body {
       name: "The Master-Anchor",
       passage: "B4A4_Convergence",
       art: "assets/art/book4/districts/master-anchor.webp",
-      bed: "bed-becalm",
+      bed: "bed-caldra",
       noField: true,
       hiddenUntilFlag: "b4DiveCommitted",
       x: 170,
@@ -1990,6 +1990,7 @@ body {
       name: "Commodore Maren Crane",
       faction: "The Admiralty",
       portrait: "assets/art/book4/portraits/maren-crane.webp",
+      unmaskedPortrait: "assets/art/book4/portraits/maren-crane-unmasked.webp",
       defaultNote: "Commodore of Salvage. Charming, patient, and after your seal."
     },
     "the-lamplighter": {
@@ -2789,6 +2790,9 @@ body {
     }
     if (npcId === "lady-vespera" && v && v.flags && !v.flags.book3MasqueDone && meta.unfrozenPortrait) {
       return meta.unfrozenPortrait;
+    }
+    if (npcId === "maren-crane" && v && v.flags && v.flags.b4A3FlashpointFired && meta.unmaskedPortrait) {
+      return meta.unmaskedPortrait;
     }
     if (npcId === "seren-frostbell" && serenTrustTier(v) !== "Wary" && meta.unmaskedPortrait) {
       return meta.unmaskedPortrait;
@@ -5550,7 +5554,20 @@ body {
     "cue-the-heirs": { url: "assets/audio/book4/web/cues/cue-the-heirs.m4a", loop: true },
     "cue-deck-duel": { url: "assets/audio/book4/web/cues/cue-deck-duel.m4a", loop: true },
     "stinger-rakes-war": { url: "assets/audio/book4/web/stingers/stinger-rakes-war.m4a", loop: false },
-    "stinger-lantern-answers": { url: "assets/audio/book4/web/stingers/stinger-lantern-answers.m4a", loop: false }
+    "stinger-lantern-answers": { url: "assets/audio/book4/web/stingers/stinger-lantern-answers.m4a", loop: false },
+    "bed-undercloud": { url: "assets/audio/book4/web/beds/bed-undercloud.m4a", loop: true },
+    "bed-lamp-house": { url: "assets/audio/book4/web/beds/bed-lamp-house.m4a", loop: true },
+    "cue-the-lamplighter": { url: "assets/audio/book4/web/cues/cue-the-lamplighter.m4a", loop: true },
+    "cue-commodore-unmasked": { url: "assets/audio/book4/web/cues/cue-commodore-unmasked.m4a", loop: true },
+    "cue-the-long-drop": { url: "assets/audio/book4/web/cues/cue-the-long-drop.m4a", loop: true },
+    "stinger-seal-strike": { url: "assets/audio/book4/web/stingers/stinger-seal-strike.m4a", loop: false },
+    "stinger-route-closes": { url: "assets/audio/book4/web/stingers/stinger-route-closes.m4a", loop: false },
+    "bed-caldra": { url: "assets/audio/book4/web/beds/bed-caldra.m4a", loop: true },
+    "cue-anchor-wrought": { url: "assets/audio/book4/web/cues/cue-anchor-wrought.m4a", loop: true },
+    "cue-wardens-sounding": { url: "assets/audio/book4/web/cues/cue-wardens-sounding.m4a", loop: true },
+    "setpiece-book4-epilogue": { url: "assets/audio/book4/web/setpieces/setpiece-book4-epilogue.m4a", loop: false },
+    "stinger-lock-set": { url: "assets/audio/book4/web/stingers/stinger-lock-set.m4a", loop: false },
+    "stinger-bearer": { url: "assets/audio/book4/web/stingers/stinger-bearer.m4a", loop: false }
   };
 
   if (typeof module === "object" && module.exports) {
@@ -6075,7 +6092,163 @@ body {
     "B3A4_Seren": { bed: "bed-bell-vault", cue: null, stinger: "stinger-spoken-name" },
     "B3A4_Pets": { bed: "bed-rime-hush", cue: null, fogOverlay: true },
     "B3A4_Tallyman": { bed: "bed-rime-hush", cue: null, fogOverlay: true, stinger: "stinger-tallyman-stamp" },
-    "B3A4_Leap": { bed: "bed-rime-hush", cue: null, fogOverlay: true }
+    "B3A4_Leap": { bed: "bed-rime-hush", cue: null, fogOverlay: true },
+    /* Book 4 — The Tethered Isles */
+    "PrologueSetup_Book4": { bed: null, cue: "setpiece-book4-title" },
+    "B4_Ledger": { bed: "bed-becalm", cue: null, fogOverlay: true },
+    "B4_Stamp": { bed: "bed-becalm", cue: null, stinger: "stinger-tallyman-stamp", fogOverlay: true },
+    "B4A1_Arrival": { bed: "bed-chainhead", district: "chainhead", cue: null },
+    "B4A1_ToGannet": { bed: "bed-gannet-reach", district: "gannet-reach", cue: "cue-pell-halyard" },
+    "Hub_Chainhead": { bed: "bed-chainhead", district: "chainhead", cue: null },
+    "B4_Lodge": { bed: "bed-chainhead", district: "chainhead", cue: "cue-nessa-hearth" },
+    "Hub_GannetReach": { bed: "bed-gannet-reach", district: "gannet-reach", cue: null },
+    "Hub_BallastExchange": { bed: "bed-ballast-exchange", district: "ballast-exchange", cue: null },
+    "Hub_Gantries": { bed: "bed-chain-wright-gantries", district: "chain-wright-gantries", cue: null },
+    "Hub_AdmiraltyYards": { bed: "bed-admiralty-yards", district: "admiralty-yards", cue: null },
+    "Hub_SalvageFleet": { bed: "bed-salvage-fleet", district: "salvage-fleet", cue: null },
+    "Hub_SignalLoft": { bed: "bed-signal-loft", district: "signal-loft", cue: null },
+    "Hub_Undercloud": { bed: "bed-undercloud", district: "undercloud", cue: null },
+    "B4A1_SoundChain_Start": { bed: "bed-gannet-reach", district: "gannet-reach", cue: "cue-pell-halyard" },
+    "B4A1_SoundChain_Battle": { bed: "bed-gannet-reach", district: "gannet-reach", cue: null, stinger: "stinger-drag-wrought-reveal" },
+    "B4A1_SoundChain_Defeat": { bed: "bed-gannet-reach", district: "gannet-reach", cue: null },
+    "B4A1_SoundChain_Victory": { bed: "bed-gannet-reach", district: "gannet-reach", cue: "cue-pell-halyard" },
+    "B4A1_BrassGull_Start": { bed: "bed-ballast-exchange", district: "ballast-exchange", cue: null },
+    "B4A1_BrassGull_Take": { bed: "bed-ballast-exchange", district: "ballast-exchange", cue: null },
+    "B4A1_BrassGull_Return": { bed: "bed-ballast-exchange", district: "ballast-exchange", cue: null },
+    "B4A1_TensionLog_Start": { bed: "bed-chain-wright-gantries", district: "chain-wright-gantries", cue: null },
+    "B4_LastOneOff_Start": { bed: "bed-gannet-reach", district: "gannet-reach", cue: null },
+    "B4_LastOneOff_Done": { bed: "bed-gannet-reach", district: "gannet-reach", cue: null },
+    "B4_ShortWeight_Start": { bed: "bed-ballast-exchange", district: "ballast-exchange", cue: null },
+    "B4_ShortWeight_Done": { bed: "bed-ballast-exchange", district: "ballast-exchange", cue: null },
+    "B4A1_Flashpoint_Start": { bed: "bed-gannet-reach", district: "gannet-reach", cue: null, stinger: "stinger-drag-tide" },
+    "B4A1_Flashpoint_Battle": { bed: "bed-gannet-reach", district: "gannet-reach", cue: null },
+    "B4A1_Flashpoint_Defeat": { bed: "bed-gannet-reach", district: "gannet-reach", cue: null },
+    "B4A1_Flashpoint_Choice": { bed: "bed-gannet-reach", district: "gannet-reach", cue: null },
+    "B4A1_Pillar1_Holds": { bed: "bed-gannet-reach", district: "gannet-reach", cue: null },
+    "B4A1_Pillar1_Evacuate": { bed: "bed-gannet-reach", district: "gannet-reach", cue: null },
+    "B4A1_Pillar1_Retension": { bed: "bed-gannet-reach", district: "gannet-reach", cue: null },
+    "B4A1_Dockside_Start": { bed: "bed-chainhead", district: "chainhead", cue: null },
+    "B4A1_Dockside_Battle": { bed: "bed-chainhead", district: "chainhead", cue: null },
+    "B4A1_Dockside_Defeat": { bed: "bed-chainhead", district: "chainhead", cue: null },
+    "B4A1_Dockside_Victory": { bed: "bed-chainhead", district: "chainhead", cue: null },
+    "B4A1_Merrow_Board": { bed: "bed-salvage-fleet", district: "salvage-fleet", cue: "cue-merrow-lark" },
+    "B4A1_Merrow_Battle": { bed: "bed-salvage-fleet", district: "salvage-fleet", cue: "cue-merrow-lark" },
+    "B4A1_Merrow_Defeat": { bed: "bed-salvage-fleet", district: "salvage-fleet", cue: null },
+    "B4A1_Merrow_Victory": { bed: "bed-salvage-fleet", district: "salvage-fleet", cue: null },
+    "B4A1_Pillar2_Return": { bed: "bed-salvage-fleet", district: "salvage-fleet", cue: null },
+    "B4A1_Pillar2_Keep": { bed: "bed-salvage-fleet", district: "salvage-fleet", cue: null },
+    "B4A1_Pillar2_Crack": { bed: "bed-salvage-fleet", district: "salvage-fleet", cue: null },
+    "B4A1_Bottleneck": { bed: "bed-chainhead", district: "chainhead", cue: "cue-commodore-crane" },
+    "B4A1_Act1_End": { bed: "bed-chainhead", district: "chainhead", cue: null, stinger: "stinger-pillar-weight" },
+    "B4A2_TitleCard": { bed: "bed-chainhead", district: "chainhead", cue: null },
+    "B4A2_Opening": { bed: "bed-chainhead", district: "chainhead", cue: "cue-commodore-crane" },
+    "B4A2_Commodore_Chat1": { bed: "bed-chainhead", district: "chainhead", cue: "cue-commodore-crane" },
+    "B4A2_Commodore_Chat2": { bed: "bed-chainhead", district: "chainhead", cue: "cue-commodore-crane" },
+    "B4A2_Commodore_Chat3": { bed: "bed-chainhead", district: "chainhead", cue: "cue-commodore-crane" },
+    "B4A2_Yards_Summons": { bed: "bed-admiralty-yards", district: "admiralty-yards", cue: null },
+    "B4A2_Squall_Battle": { bed: "bed-admiralty-yards", district: "admiralty-yards", cue: null },
+    "B4A2_Squall_Defeat": { bed: "bed-admiralty-yards", district: "admiralty-yards", cue: null },
+    "B4A2_Squall_Victory": { bed: "bed-admiralty-yards", district: "admiralty-yards", cue: null },
+    "B4A2_StormKite_Shelter": { bed: "bed-admiralty-yards", district: "admiralty-yards", cue: null },
+    "B4A2_StormKite_LetGo": { bed: "bed-admiralty-yards", district: "admiralty-yards", cue: null },
+    "B4_PressedHands_Start": { bed: "bed-admiralty-yards", district: "admiralty-yards", cue: null },
+    "B4_PressedHands_Done": { bed: "bed-admiralty-yards", district: "admiralty-yards", cue: null },
+    "B4A2_ExtraPlace_Start": { bed: "bed-gannet-reach", district: "gannet-reach", cue: "cue-pell-halyard" },
+    "B4A2_ExtraPlace_Done": { bed: "bed-gannet-reach", district: "gannet-reach", cue: "cue-the-heirs" },
+    "B4A2_Audit_Start": { bed: "bed-ballast-exchange", district: "ballast-exchange", cue: null },
+    "B4A2_Audit_Vouch": { bed: "bed-ballast-exchange", district: "ballast-exchange", cue: null },
+    "B4A2_Audit_Ledgers": { bed: "bed-ballast-exchange", district: "ballast-exchange", cue: null, stinger: "stinger-clue-discovery" },
+    "B4A2_Vaults_Battle": { bed: "bed-ballast-exchange", district: "ballast-exchange", cue: null },
+    "B4A2_Vaults_Defeat": { bed: "bed-ballast-exchange", district: "ballast-exchange", cue: null },
+    "B4A2_Audit_Linn": { bed: "bed-chain-wright-gantries", district: "chain-wright-gantries", cue: null },
+    "B4A2_WardenRolls_Start": { bed: "bed-chainhead", district: "chainhead", cue: "cue-nessa-hearth" },
+    "B4A2_Rhyme": { bed: "bed-chainhead", district: "chainhead", cue: "cue-nessa-hearth" },
+    "B4A2_Heirs_Start": { bed: "bed-signal-loft", district: "signal-loft", cue: "cue-the-heirs" },
+    "B4A2_Pillar1_Announce": { bed: "bed-chainhead", district: "chainhead", cue: null },
+    "B4A2_Pillar1_Rowe": { bed: "bed-chainhead", district: "chainhead", cue: null },
+    "B4A2_Pillar1_Wrights": { bed: "bed-chainhead", district: "chainhead", cue: null },
+    "B4A2_Flashpoint_Start": { bed: "bed-chain-wright-gantries", district: "chain-wright-gantries", cue: null, stinger: "stinger-rakes-war" },
+    "B4A2_Flashpoint_Battle": { bed: "bed-chain-wright-gantries", district: "chain-wright-gantries", cue: null },
+    "B4A2_Flashpoint_Defeat": { bed: "bed-chain-wright-gantries", district: "chain-wright-gantries", cue: null },
+    "B4A2_Flashpoint_Choice": { bed: "bed-chain-wright-gantries", district: "chain-wright-gantries", cue: null },
+    "B4A2_Pillar2_Stop": { bed: "bed-chain-wright-gantries", district: "chain-wright-gantries", cue: null },
+    "B4A2_Pillar2_Arrest": { bed: "bed-chain-wright-gantries", district: "chain-wright-gantries", cue: null },
+    "B4A2_Pillar2_Lantern": { bed: "bed-chain-wright-gantries", district: "chain-wright-gantries", cue: null },
+    "B4_FathersShift_Start": { bed: "bed-chain-wright-gantries", district: "chain-wright-gantries", cue: null },
+    "B4_FathersShift_Done": { bed: "bed-chain-wright-gantries", district: "chain-wright-gantries", cue: null },
+    "B4_SignedLog_Start": { bed: "bed-chain-wright-gantries", district: "chain-wright-gantries", cue: null },
+    "B4A2_Board_Confirm": { bed: "bed-salvage-fleet", district: "salvage-fleet", cue: "cue-deck-duel" },
+    "B4A2_Duel_Battle": { bed: "bed-salvage-fleet", district: "salvage-fleet", cue: "cue-deck-duel" },
+    "B4A2_Duel_Victory": { bed: "bed-salvage-fleet", district: "salvage-fleet", cue: "cue-commodore-crane" },
+    "B4A2_Duel_Defeat": { bed: "bed-salvage-fleet", district: "salvage-fleet", cue: "cue-commodore-crane" },
+    "B4A2_Bottleneck": { bed: "bed-chainhead", district: "chainhead", cue: null, stinger: "stinger-lantern-answers" },
+    "B4A2_Act2_End": { bed: "bed-chainhead", district: "chainhead", cue: null, stinger: "stinger-pillar-weight" },
+    "B4A3_TitleCard": { bed: "bed-chainhead", district: "chainhead", cue: null },
+    "B4A3_Opening": { bed: "bed-chainhead", district: "chainhead", cue: null },
+    "B4A3_Descent_Warning": { bed: "bed-undercloud", district: "undercloud", cue: null },
+    "B4A3_UpperChain": { bed: "bed-undercloud", district: "undercloud", cue: null },
+    "B4A3_UpperChain_Battle": { bed: "bed-undercloud", district: "undercloud", cue: null },
+    "B4A3_UpperChain_Victory": { bed: "bed-undercloud", district: "undercloud", cue: null },
+    "B4A3_UpperChain_Defeat": { bed: "bed-undercloud", district: "undercloud", cue: null },
+    "B4A3_Nets_Start": { bed: "bed-undercloud", district: "undercloud", cue: null },
+    "B4A3_Nets_Battle": { bed: "bed-undercloud", district: "undercloud", cue: null },
+    "B4A3_Nets_Defeat": { bed: "bed-undercloud", district: "undercloud", cue: null },
+    "B4A3_Nets_Victory": { bed: "bed-undercloud", district: "undercloud", cue: null },
+    "B4A3_CloudRay_Freed": { bed: "bed-undercloud", district: "undercloud", cue: null },
+    "B4A3_CloudRay_Left": { bed: "bed-undercloud", district: "undercloud", cue: null },
+    "B4A3_LongDrop": { bed: "bed-undercloud", district: "undercloud", cue: "cue-the-long-drop" },
+    "B4A3_LongDrop_Stay": { bed: "bed-undercloud", district: "undercloud", cue: "cue-the-long-drop" },
+    "B4A3_LongDrop_Move": { bed: "bed-undercloud", district: "undercloud", cue: "cue-the-long-drop" },
+    "B4A3_LampHouse": { bed: "bed-lamp-house", cue: "cue-the-lamplighter" },
+    "B4A3_Writ": { bed: "bed-lamp-house", cue: "cue-the-lamplighter", stinger: "stinger-clue-discovery" },
+    "B4A3_Unmasking": { bed: "bed-lamp-house", cue: "cue-commodore-unmasked", stinger: "stinger-seal-strike" },
+    "B4A3_Pillar1": { bed: "bed-lamp-house", cue: null },
+    "B4A3_Pillar1_Rowe": { bed: "bed-lamp-house", cue: null },
+    "B4A3_Pillar1_Lamplighter": { bed: "bed-lamp-house", cue: "cue-the-lamplighter" },
+    "B4A3_Pillar1_Copy": { bed: "bed-lamp-house", cue: null },
+    "B4A3_Cutters_Start": { bed: "bed-undercloud", district: "undercloud", cue: "cue-commodore-unmasked" },
+    "B4A3_Cutters_Battle": { bed: "bed-undercloud", district: "undercloud", cue: null },
+    "B4A3_Cutters_Defeat": { bed: "bed-undercloud", district: "undercloud", cue: null },
+    "B4A3_Cutters_Choice": { bed: "bed-undercloud", district: "undercloud", cue: null },
+    "B4A3_Cutters_Outcome": { bed: "bed-undercloud", district: "undercloud", cue: null },
+    "B4A3_Boss_Start": { bed: "bed-undercloud", district: "undercloud", cue: "cue-commodore-unmasked" },
+    "B4A3_Boss_Battle": { bed: "bed-undercloud", district: "undercloud", cue: "cue-commodore-unmasked" },
+    "B4A3_Boss_Defeat": { bed: "bed-undercloud", district: "undercloud", cue: null },
+    "B4A3_Boss_Victory": { bed: "bed-undercloud", district: "undercloud", cue: null },
+    "B4A3_Spare": { bed: "bed-undercloud", district: "undercloud", cue: null },
+    "B4A3_Expose": { bed: "bed-undercloud", district: "undercloud", cue: null, stinger: "stinger-seal-strike" },
+    "B4A3_Bottleneck": { bed: "bed-undercloud", district: "undercloud", cue: null, stinger: "stinger-route-closes" },
+    "B4A3_Act3_End": { bed: "bed-chainhead", district: "chainhead", cue: null, stinger: "stinger-pillar-weight" },
+    "B4A4_TitleCard": { bed: "bed-chainhead", district: "chainhead", cue: null },
+    "B4A4_Opening": { bed: "bed-chainhead", district: "chainhead", cue: null },
+    "B4A4_Dive_Warning": { bed: "bed-gannet-reach", district: "gannet-reach", cue: null },
+    "B4A4_Dive": { bed: "bed-becalm", cue: "cue-pell-halyard", fogOverlay: true },
+    "B4A4_Arrival": { bed: "bed-caldra", district: "caldra", cue: null },
+    "B4A4_Approach_Start": { bed: "bed-caldra", district: "caldra", cue: null },
+    "B4A4_Approach_Battle": { bed: "bed-caldra", district: "caldra", cue: null },
+    "B4A4_Approach_Defeat": { bed: "bed-caldra", district: "caldra", cue: null },
+    "B4A4_Approach_Victory": { bed: "bed-caldra", district: "caldra", cue: null },
+    "B4A4_Cutters_Start": { bed: "bed-caldra", district: "caldra", cue: null },
+    "B4A4_Cutters_Battle": { bed: "bed-caldra", district: "caldra", cue: null },
+    "B4A4_Cutters_Defeat": { bed: "bed-caldra", district: "caldra", cue: null },
+    "B4A4_Cutters_Victory": { bed: "bed-caldra", district: "caldra", cue: null },
+    "B4A4_HalyardTable": { bed: "bed-caldra", district: "caldra", cue: "cue-the-heirs" },
+    "B4A4_Convergence": { bed: "bed-caldra", district: "master-anchor", cue: "cue-anchor-wrought", stinger: "stinger-drag-wrought-reveal" },
+    "B4A4_Finale": { bed: "bed-caldra", district: "master-anchor", cue: "cue-anchor-wrought" },
+    "B4A4_Finale_Retry": { bed: "bed-caldra", district: "master-anchor", cue: null },
+    "B4A4_HandOff": { bed: "bed-caldra", district: "master-anchor", cue: null, stinger: "stinger-lock-set" },
+    "B4A4_Voices": { bed: "bed-caldra", district: "master-anchor", cue: "cue-wardens-sounding" },
+    "B4A4_Sounding": { bed: "bed-caldra", district: "master-anchor", cue: "cue-wardens-sounding" },
+    "B4A4_End_Renew": { bed: "bed-caldra", district: "caldra", cue: null, stinger: "stinger-pillar-weight" },
+    "B4A4_End_Break": { bed: "bed-caldra", district: "caldra", cue: null, stinger: "stinger-pillar-weight" },
+    "B4A4_End_Seat": { bed: "bed-caldra", district: "master-anchor", cue: null, stinger: "stinger-pillar-weight" },
+    "B4A4_End_Merge": { bed: "bed-caldra", district: "caldra", cue: null, stinger: "stinger-pillar-weight" },
+    "B4A4_Season": { bed: null, cue: "setpiece-book4-epilogue" },
+    "B4A4_Pell": { bed: "bed-chainhead", district: "chainhead", cue: "cue-pell-halyard" },
+    "B4A4_Pets": { bed: "bed-becalm", cue: null, fogOverlay: true },
+    "B4A4_Tallyman": { bed: "bed-becalm", cue: null, stinger: "stinger-tallyman-stamp", fogOverlay: true },
+    "B4A4_Leap": { bed: "bed-becalm", cue: null, fogOverlay: true, stinger: "stinger-bearer" },
+    "B4A4_EndScreen": { bed: "bed-becalm", cue: null, fogOverlay: true }
   };
 
   function resolveDistrictBed(districtId, domain) {
@@ -14370,8 +14543,7 @@ document.addEventListener("error", function (ev) {
 &lt;div class=&quot;choices&quot;&gt;
   [[Then the chain moves|B4A2_Bottleneck]]
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="561" name="B4A2_Bottleneck" tags="nobr" position="100,7100" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
-&lt;p class=&quot;passage-kicker&quot;&gt;Act II &amp;middot; Bottleneck&lt;/p&gt;
-&lt;h1&gt;A Lantern Answers&lt;/h1&gt;
+&lt;&lt;heroPlate &quot;book4/plates/act2-lantern-answers.webp&quot; &quot;A Lantern Answers&quot; &quot;Act II · Bottleneck&quot; &quot;A Lantern Answers&quot;&gt;&gt;
 &lt;p class=&quot;has-dropcap&quot;&gt;The drag-tide hits every isle at once. The &lt;em&gt;Long Reckoning&lt;/em&gt; heels over, the whole Chainhead groans, and the master chain gives a single deep note you feel in your spine.&lt;/p&gt;
 &lt;p&gt;Then, far below, through a gap in the cloud, a lantern. Not an heir&#39;s signal. Something steadier and older, burning patiently, in the place where the chain goes down into the dark. It&#39;s looking up at you. You&#39;re sure of it.&lt;/p&gt;
 &lt;p&gt;The cloud opens round the master chain like a door. The way into the Undercloud is clear.&lt;/p&gt;
@@ -14499,9 +14671,8 @@ document.addEventListener("error", function (ev) {
 &lt;div class=&quot;choices&quot;&gt;
   [[Keep going down|B4A3_LongDrop]]
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="576" name="B4A3_LongDrop" tags="nobr" position="725,7225" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
+&lt;&lt;heroPlate &quot;book4/plates/act3-the-long-drop.webp&quot; &quot;The Long Drop&quot; &quot;Act III · The Descent · The Ledge&quot; &quot;The Long Drop&quot;&gt;&gt;
 &lt;&lt;npcChip &quot;pell-halyard&quot;&gt;&gt;
-&lt;p class=&quot;passage-kicker&quot;&gt;Act III &amp;middot; The Descent &amp;middot; The Ledge&lt;/p&gt;
-&lt;h1&gt;The Long Drop&lt;/h1&gt;
 &lt;p class=&quot;has-dropcap&quot;&gt;There&#39;s a ledge where the chain passes a broken outcrop of island-root, the first solid thing since the Chainhead. You step down onto it. Pell doesn&#39;t.&lt;/p&gt;
 &lt;p&gt;He&#39;s frozen on the chain above you with both hands locked on the links. The drag-tide is swelling up from below, and the chain is swinging in long, slow arcs over nothing. His face is grey. &quot;I&#39;ve never,&quot; he says. &quot;Not once. Not ever touched ground. My mother didn&#39;t. Hers didn&#39;t.&quot;&lt;/p&gt;
 &lt;p&gt;The ledge is a yard wide. Beyond it is a mile of air.&lt;/p&gt;
@@ -14529,9 +14700,8 @@ document.addEventListener("error", function (ev) {
 &lt;div class=&quot;choices&quot;&gt;
   [[Follow the light|B4A3_LampHouse]]
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="579" name="B4A3_LampHouse" tags="nobr" position="1100,7225" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
+&lt;&lt;heroPlate &quot;book4/plates/act3-lamp-house.webp&quot; &quot;The Lamp-House&quot; &quot;Act III · The Descent · The Lamp-House&quot; &quot;The Lamplighter&quot;&gt;&gt;
 &lt;&lt;npcChip &quot;the-lamplighter&quot;&gt;&gt;
-&lt;p class=&quot;passage-kicker&quot;&gt;Act III &amp;middot; The Descent &amp;middot; The Lamp-House&lt;/p&gt;
-&lt;h1&gt;The Lamplighter&lt;/h1&gt;
 &lt;p class=&quot;has-dropcap&quot;&gt;The lantern hangs from the eaves of a hut built into the chain itself, lashed between two great links. There&#39;s smoke from a stovepipe. There&#39;s a mat at the door. An old woman in a patched grey coat opens it before you knock.&lt;/p&gt;
 &lt;p&gt;&quot;Warden,&quot; she says. &quot;I lit it for you. I&#39;ve been lighting it for forty years, but this time it was for you.&quot; She steps aside to let you in.&lt;/p&gt;
 &lt;p&gt;Inside, every wall is shelves, and every shelf is logs: lamp-logs, tension-logs, a seal-line traced in grey ink across a hundred years of names. She was the Grey Knight&#39;s last apprentice, she says, before he went topside and never came back. &lt;em&gt;He went to stand guard over a town by the water. He never said which.&lt;/em&gt;&lt;/p&gt;
@@ -14732,8 +14902,7 @@ document.addEventListener("error", function (ev) {
   [[The chain moves|B4A3_Bottleneck]]
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="597" name="B4A3_Bottleneck" tags="nobr" position="850,7475" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
 &lt;&lt;run setup.domain.applyB4Act3Bottleneck(State.variables)&gt;&gt;
-&lt;p class=&quot;passage-kicker&quot;&gt;Act III &amp;middot; Bottleneck&lt;/p&gt;
-&lt;h1&gt;The Route Closes&lt;/h1&gt;
+&lt;&lt;heroPlate &quot;book4/plates/act3-route-closes.webp&quot; &quot;The Route Closes&quot; &quot;Act III · Bottleneck&quot; &quot;The Route Closes&quot;&gt;&gt;
 &lt;p class=&quot;has-dropcap&quot;&gt;The chain gives one long groan from top to bottom, and the heirs&#39; rungs start to fold. All the way up, a hundred hands are hauling the old route shut behind you, link by link, so that nobody can come down this way again.&lt;/p&gt;
 &lt;p&gt;The Lamplighter presses a lantern into your hand. &quot;Go up,&quot; she says. &quot;This is my end of it. Yours is up there.&quot;&lt;/p&gt;
 &lt;&lt;if $flags.recruitedCloudRay&gt;&gt;
@@ -14857,10 +15026,8 @@ document.addEventListener("error", function (ev) {
 &lt;div class=&quot;choices&quot;&gt;
   [[Go in|B4A4_HalyardTable]]
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="612" name="B4A4_HalyardTable" tags="nobr" position="225,7725" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
-&lt;&lt;heroPlate &quot;book4/plates/act4-extra-place-below.webp&quot; &quot;The Extra Place&quot; &quot;Act IV · The Caldran Halyards&quot; &quot;A Place for Above&quot;&gt;&gt;
+&lt;&lt;heroPlate &quot;book4/plates/act4-extra-place-below.webp&quot; &quot;The Extra Place&quot; &quot;Act IV · The Extra Place from Below&quot; &quot;A Place for Above&quot;&gt;&gt;
 &lt;&lt;npcChip &quot;pell-halyard&quot;&gt;&gt;
-&lt;p class=&quot;passage-kicker&quot;&gt;Act IV &amp;middot; The Extra Place from Below&lt;/p&gt;
-&lt;h1&gt;A Place for Above&lt;/h1&gt;
 &lt;p class=&quot;has-dropcap&quot;&gt;The Caldran Halyards have always laid one more place at their table than they have people: a place &lt;em&gt;for above&lt;/em&gt;, for the family they were cut off from. Tonight they lay it for Pell. He sits down in it very carefully, as if it might not hold him, and doesn&#39;t say anything for a long time.&lt;/p&gt;
 &lt;p&gt;Beside their door stands a tall grey stone, cut with names: the Raising Stone. Caldra&#39;s record of its willing signature, the day their grandparents agreed to stay below and hold the isles up. &quot;We signed it,&quot; Pell&#39;s uncle says. &quot;Nobody made us, then. It could be signed again. Differently.&quot;&lt;/p&gt;
 &lt;&lt;if $flags.b4A3Pillar1 === &quot;copy_clause&quot;&gt;&gt;
@@ -14962,8 +15129,6 @@ document.addEventListener("error", function (ev) {
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="619" name="B4A4_End_Renew" tags="nobr" position="1100,7725" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
 &lt;&lt;set $flags.book4Ending = &quot;renew&quot;&gt;&gt;
 &lt;&lt;heroPlate &quot;book4/plates/ending-renew.webp&quot; &quot;The Honest Anchorage&quot; &quot;Reconciliation · Chain-Renewer&quot; &quot;The Honest Anchorage&quot;&gt;&gt;
-&lt;p class=&quot;passage-kicker&quot;&gt;Reconciliation &amp;middot; The Honest Anchorage&lt;/p&gt;
-&lt;h1&gt;The Honest Anchorage&lt;/h1&gt;
 &lt;p class=&quot;has-dropcap&quot;&gt;You sound the anchor for a new Compact, signed honestly and signed again by every generation. Ione opens a consent roll on the Raising Stone. Those who choose to stay below as counterweight sign it; those who don&#39;t begin the long climb up. The outer isles sink a little lower to make up the difference.&lt;/p&gt;
 &lt;p&gt;Rowe takes charge of the new roll. Quell is stripped of the Exchange before nightfall.&lt;/p&gt;
 &lt;&lt;if $flags.commodoreFate === &quot;spared&quot;&gt;&gt;
@@ -14977,8 +15142,6 @@ document.addEventListener("error", function (ev) {
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="620" name="B4A4_End_Break" tags="nobr" position="1225,7725" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
 &lt;&lt;set $flags.book4Ending = &quot;break&quot;&gt;&gt;
 &lt;&lt;heroPlate &quot;book4/plates/ending-break.webp&quot; &quot;The Settling&quot; &quot;Reconciliation · Sky-Settler&quot; &quot;The Settling&quot;&gt;&gt;
-&lt;p class=&quot;passage-kicker&quot;&gt;Reconciliation &amp;middot; The Settling&lt;/p&gt;
-&lt;h1&gt;The Settling&lt;/h1&gt;
 &lt;p class=&quot;has-dropcap&quot;&gt;You sound the anchor for an ending. The bargain is over. Slowly, over days, the isles come down out of the sky and settle on to their own roots, and Caldra rises to meet them, until there&#39;s one kingdom at the level of the sea, lean and skyless and whole.&lt;/p&gt;
 &lt;p&gt;The Admiralty becomes a ferry service. The guilds collapse inside a month.&lt;/p&gt;
 &lt;&lt;if $flags.commodoreFate === &quot;spared&quot;&gt;&gt;
@@ -14992,8 +15155,6 @@ document.addEventListener("error", function (ev) {
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="621" name="B4A4_End_Seat" tags="nobr" position="100,7850" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
 &lt;&lt;set $flags.book4Ending = &quot;seat&quot;&gt;&gt;
 &lt;&lt;heroPlate &quot;book4/plates/ending-seat.webp&quot; &quot;The Warden&#39;s Watch&quot; &quot;Reconciliation · Anchor-Keeper&quot; &quot;The Warden&#39;s Watch&quot;&gt;&gt;
-&lt;p class=&quot;passage-kicker&quot;&gt;Reconciliation &amp;middot; The Warden&#39;s Watch&lt;/p&gt;
-&lt;h1&gt;The Warden&#39;s Watch&lt;/h1&gt;
 &lt;p class=&quot;has-dropcap&quot;&gt;You sound the anchor and keep your hand on it. For one season you&#39;ll carry its load yourself, while Linn lowers the isles by degrees and the heirs rise in turns, a few families at a time, into a daylight they&#39;ve never seen.&lt;/p&gt;
 &lt;p&gt;Far up the chain, in their lamp-house, the Lamplighter puts out their last lantern. They don&#39;t need to keep the watch any more. You&#39;re keeping it.&lt;/p&gt;
 &lt;&lt;if $flags.commodoreFate === &quot;spared&quot;&gt;&gt;
@@ -15007,8 +15168,6 @@ document.addEventListener("error", function (ev) {
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="622" name="B4A4_End_Merge" tags="nobr" position="225,7850" size="100,100">&lt;&lt;set $inScene = true&gt;&gt;
 &lt;&lt;set $flags.book4Ending = &quot;merge&quot;&gt;&gt;
 &lt;&lt;heroPlate &quot;book4/plates/ending-merge.webp&quot; &quot;The Shared Lift&quot; &quot;Reconciliation · Lift-Sharer&quot; &quot;The Shared Lift&quot;&gt;&gt;
-&lt;p class=&quot;passage-kicker&quot;&gt;Reconciliation &amp;middot; The Shared Lift&lt;/p&gt;
-&lt;h1&gt;The Shared Lift&lt;/h1&gt;
 &lt;p class=&quot;has-dropcap&quot;&gt;You sound the anchor for everyone. Every soul above gives a little of their daylight, you and Nessa too. The days up there grow shorter, and the isles hang a little lower, and down in Caldra, for the first time in centuries, there&#39;s a dawn.&lt;/p&gt;
 &lt;p&gt;The Admiralty, the guilds and the crews share the cost between them. The guilds lose their hoard.&lt;/p&gt;
 &lt;&lt;if $flags.commodoreFate === &quot;spared&quot;&gt;&gt;
@@ -15038,10 +15197,8 @@ document.addEventListener("error", function (ev) {
 &lt;&lt;set _end = $flags.book4Ending&gt;&gt;
 &lt;&lt;set _sworn = setup.domain.pellTrustTier(State.variables) === &quot;Sworn&quot;&gt;&gt;
 &lt;&lt;set _keeper = {renew: &quot;Ione, keeper of the consent roll&quot;, &quot;break&quot;: &quot;the Caldran Halyards&quot;, seat: &quot;Elder Linn&quot;, merge: &quot;the families of Gannet Reach, to hang at the Chainhead&quot;}[_end] || &quot;Ione&quot;&gt;&gt;
-&lt;&lt;if _sworn&gt;&gt;&lt;&lt;heroPlate &quot;book4/plates/epilogue-pell-sky.webp&quot; &quot;Pell Crosses&quot; &quot;Epilogue · Sworn&quot; &quot;Pell Crosses&quot;&gt;&gt;&lt;&lt;else&gt;&gt;&lt;&lt;heroPlate &quot;book4/plates/epilogue-pell-ground.webp&quot; &quot;Pell Crosses&quot; &quot;Epilogue · Trusting&quot; &quot;Pell Crosses&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
+&lt;&lt;if _sworn&gt;&gt;&lt;&lt;heroPlate &quot;book4/plates/epilogue-pell-sky.webp&quot; &quot;Pell Crosses&quot; &quot;Epilogue · The Witness&quot; &quot;Pell Crosses&quot;&gt;&gt;&lt;&lt;else&gt;&gt;&lt;&lt;heroPlate &quot;book4/plates/epilogue-pell-ground.webp&quot; &quot;Pell Crosses&quot; &quot;Epilogue · The Witness&quot; &quot;Pell Crosses&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
 &lt;&lt;npcChip &quot;pell-halyard&quot;&gt;&gt;
-&lt;p class=&quot;passage-kicker&quot;&gt;Epilogue &amp;middot; The Witness&lt;/p&gt;
-&lt;h1&gt;Pell Crosses&lt;/h1&gt;
 &lt;&lt;if _sworn&gt;&gt;
   &lt;p class=&quot;has-dropcap&quot;&gt;He climbs the chain one last time, all the way up to where it meets the cloud. Then he lets go of the rail. Not falling: gliding, arms out, into the Becalm, because he chose to, with no fear left in him at all.&lt;/p&gt;
 &lt;&lt;else&gt;&gt;
