@@ -60,6 +60,95 @@
         "harvest_born": 0.1
       },
       "description": "Dust and chaff blown off the dying fields. Lowers Accuracy by 10% and boosts Harvest-Born damage by 10% (home-turf advantage)."
+    },
+    "summer_thunder": {
+      "id": "summer_thunder",
+      "name": "Summer Thunder",
+      "duration": 5,
+      "endOfRoundDamage": {
+        "family": "brass_automaton",
+        "base": 6
+      },
+      "familyDamageBonus": {
+        "brass_automaton": 0.15
+      },
+      "description": "Humid lightning over the Marches. Deals light Brass Automaton damage to active units each round and boosts Brass Automaton damage by 15%."
+    },
+    "scorch_smoke": {
+      "id": "scorch_smoke",
+      "name": "Scorch-Smoke",
+      "duration": 5,
+      "accuracyMod": -0.05,
+      "endOfRoundDamage": {
+        "family": "brass_automaton",
+        "base": 8
+      },
+      "familyDamageBonus": {
+        "brass_automaton": 0.15
+      },
+      "description": "Fake dragon-smoke from the Scorched Ring. Burns active units for Brass Automaton damage each round, lowers Accuracy by 5%, and boosts Brass Automaton damage by 15%."
+    },
+    "wyrms_breath": {
+      "id": "wyrms_breath",
+      "name": "Wyrm's Breath",
+      "duration": 5,
+      "healingMod": -0.25,
+      "familyDamageBonus": {
+        "hollowed_year": 0.2
+      },
+      "description": "Cold years-fog off the Hill. Boosts Hollowed Year damage by 20% and cuts all healing by 25%."
+    },
+    "star_clear": {
+      "id": "star_clear",
+      "name": "Star-Clear",
+      "duration": 5,
+      "description": "Clear starlit winter night over Chimed districts. Purely a Hush Status signal — no combat effect."
+    },
+    "rime_hush": {
+      "id": "rime_hush",
+      "name": "Rime-Hush",
+      "duration": 5,
+      "healingMod": -0.25,
+      "familyDamageBonus": {
+        "unnamed_echo": 0.2
+      },
+      "description": "Dead-quiet frost-mist between stalled seasons. Boosts Unnamed Echo damage by 20% and cuts all healing by 25%."
+    },
+    "glass_sleet": {
+      "id": "glass_sleet",
+      "name": "Glass-Sleet",
+      "duration": 5,
+      "accuracyMod": -0.1,
+      "endOfRoundDamage": {
+        "family": "glass_frozen",
+        "base": 6
+      },
+      "familyDamageBonus": {
+        "glass_frozen": 0.15
+      },
+      "description": "Needle-sharp ice from the over-pressurised palace. Deals Glass-Frozen damage each round, lowers Accuracy by 10%, and boosts Glass-Frozen damage by 15%."
+    },
+    "thaw_gale": {
+      "id": "thaw_gale",
+      "name": "Thaw-Gale",
+      "duration": 5,
+      "accuracyMod": -0.1,
+      "shortenHostileDotsBy": 1,
+      "familyDamageBonus": {
+        "court_clockwork": 0.15
+      },
+      "description": "Warm border-wind off the Sun-Host's braziers. Lowers Accuracy by 10%, shortens hostile DoTs by 1 round, and boosts Court-Clockwork damage by 15%."
+    },
+    "bell_fog": {
+      "id": "bell_fog",
+      "name": "Bell-Fog",
+      "duration": 5,
+      "accuracyMod": -0.1,
+      "familyDamageBonus": {
+        "court_clockwork": 0.15,
+        "unnamed_echo": 0.1
+      },
+      "description": "Resonant silver-bell mist. Lowers Accuracy by 10% and boosts Court-Clockwork (+15%) and Unnamed Echo (+10%) damage."
     }
   },
   "statuses": {
@@ -145,13 +234,76 @@
       "id": "shrieked",
       "name": "Shrieked",
       "kind": "debuff",
-      "description": "Rattled by a clockwork shriek. -10% Accuracy on its own attacks."
+      "description": "Rattled by a clockwork shriek. -10% Accuracy on its own attacks.",
+      "accuracyMod": -0.1
     },
     "dragons_sign": {
       "id": "dragons_sign",
       "name": "Dragon's Sign",
       "kind": "buff",
       "description": "Rallied by the wyrmling's roar. +20% damage."
+    },
+    "blinded": {
+      "id": "blinded",
+      "name": "Blinded",
+      "kind": "debuff",
+      "accuracyMod": -0.15,
+      "description": "Chaff in the eyes. -15% Accuracy on its own attacks. Exploited by Reap the Blind."
+    },
+    "husk_veiled": {
+      "id": "husk_veiled",
+      "name": "Husk-Veiled",
+      "kind": "buff",
+      "evasionMod": 0.3,
+      "description": "Wrapped in whirling husks. Attacks against it have -30% Accuracy."
+    },
+    "knights_ward": {
+      "id": "knights_ward",
+      "name": "Knight's Ward",
+      "kind": "buff",
+      "damageTakenMult": 0.75,
+      "description": "Under the Tithe-Knight's ward. Takes 25% less damage from attacks."
+    },
+    "borrowed_time_slip": {
+      "id": "borrowed_time_slip",
+      "name": "Out of Time",
+      "kind": "buff",
+      "avoidsAllAttacks": true,
+      "description": "Slipped out of the present: avoids all attacks until it returns."
+    },
+    "borrowed_haste": {
+      "id": "borrowed_haste",
+      "name": "Borrowed Haste",
+      "kind": "buff",
+      "speedMult": 1.25,
+      "description": "Returned from borrowed time: +25% Speed."
+    },
+    "quickened": {
+      "id": "quickened",
+      "name": "Quickened",
+      "kind": "buff",
+      "speedMult": 1.25,
+      "description": "+25% Speed."
+    },
+    "gilded_blur": {
+      "id": "gilded_blur",
+      "name": "Gilded Blur",
+      "kind": "buff",
+      "evasionMod": 0.35,
+      "description": "A golden blur of movement: attacks against it are 35% less likely to hit."
+    },
+    "cowed": {
+      "id": "cowed",
+      "name": "Cowed",
+      "kind": "debuff",
+      "damageDealtMult": 0.8,
+      "description": "Shaken by a true roar: deals 20% less damage."
+    },
+    "withering": {
+      "id": "withering",
+      "name": "Withering",
+      "kind": "dot",
+      "description": "Years drain away: takes Hollowed Year damage each round."
     }
   },
   "abilities": {
@@ -1114,6 +1266,1322 @@
         }
       ],
       "description": "A hooked reaping strike that always finds its mark under a Chaff-Gale."
+    },
+    "husk_whip": {
+      "id": "husk_whip",
+      "name": "Husk Whip",
+      "family": "harvest_born",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 20
+        }
+      ],
+      "description": "A lashing coil of husks dealing Harvest-Born damage."
+    },
+    "blinding_thresh": {
+      "id": "blinding_thresh",
+      "name": "Blinding Thresh",
+      "family": "harvest_born",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 8
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "blinded",
+          "target": "enemy",
+          "duration": 2
+        }
+      ],
+      "description": "Light Harvest-Born damage; Blinds the target (-15% Accuracy) for 2 rounds."
+    },
+    "winnowing_gust": {
+      "id": "winnowing_gust",
+      "name": "Winnowing Gust",
+      "family": "harvest_born",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 10
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "blinded",
+          "target": "enemy",
+          "duration": 1,
+          "hitsAllEnemies": true
+        }
+      ],
+      "description": "Light Harvest-Born damage; Blinds every enemy for 1 round."
+    },
+    "reap_the_blind": {
+      "id": "reap_the_blind",
+      "name": "Reap the Blind",
+      "family": "harvest_born",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "conditionalBonus",
+          "base": 16,
+          "bonusBase": 30,
+          "requires": {
+            "targetStatus": "blinded"
+          }
+        }
+      ],
+      "description": "Heavy bonus Harvest-Born damage against a Blinded target."
+    },
+    "scatter_husk": {
+      "id": "scatter_husk",
+      "name": "Scatter-Husk",
+      "family": "harvest_born",
+      "style": "buff",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "applyStatus",
+          "statusId": "husk_veiled",
+          "target": "self",
+          "duration": 1
+        },
+        {
+          "kind": "dot",
+          "base": 8,
+          "duration": 2,
+          "statusId": "bleeding"
+        }
+      ],
+      "description": "Veils itself in husks (-30% Accuracy against it) for 1 round and leaves the active enemy Bleeding for 2 rounds."
+    },
+    "golden_squall": {
+      "id": "golden_squall",
+      "name": "Golden Squall",
+      "family": "harvest_born",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 4,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 34
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "blinded",
+          "target": "enemy",
+          "duration": 2,
+          "hitsAllEnemies": true
+        }
+      ],
+      "description": "A heavy Harvest-Born finisher; Blinds every enemy for 2 rounds."
+    },
+    "knights_ward": {
+      "id": "knights_ward",
+      "name": "Knight's Ward",
+      "family": "humanoid",
+      "style": "buff",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 4,
+      "effects": [
+        {
+          "kind": "applyStatus",
+          "statusId": "knights_ward",
+          "target": "self",
+          "duration": 2,
+          "hitsAllAllies": true
+        },
+        {
+          "kind": "cleanse",
+          "count": 1
+        }
+      ],
+      "description": "The whole squad takes 25% less damage for 2 rounds; clears 1 debuff from the Surveyor."
+    },
+    "salt_ledger_critique": {
+      "id": "salt_ledger_critique",
+      "name": "Salt-Ledger Critique",
+      "family": "humanoid",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 4,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 12
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "howl_amp",
+          "target": "enemy",
+          "duration": 1
+        }
+      ],
+      "description": "Light Humanoid damage; Shatters the target's Guard (2x damage taken) for 1 round."
+    },
+    "ember_crest": {
+      "id": "ember_crest",
+      "name": "Ember-Crest",
+      "family": "dragonkin",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "ignoresAccuracyMods": true,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 32
+        }
+      ],
+      "description": "A heavy Dragonkin strike that ignores all Accuracy and evasion penalties."
+    },
+    "dead_fall_snare": {
+      "id": "dead_fall_snare",
+      "name": "Dead-Fall Snare",
+      "family": "humanoid",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "conditionalBonus",
+          "base": 18,
+          "bonusBase": 36,
+          "requires": {
+            "targetStatus": "snared"
+          }
+        },
+        {
+          "kind": "extendStatus",
+          "statusId": "snared",
+          "target": "enemy",
+          "by": 1
+        }
+      ],
+      "description": "Heavy bonus Humanoid damage against a Snared target, and keeps the Snare on 1 round longer."
+    },
+    "mainspring_dive": {
+      "id": "mainspring_dive",
+      "name": "Mainspring Dive",
+      "family": "brass_automaton",
+      "style": "melee",
+      "priority": 1,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "conditionalBonus",
+          "base": 18,
+          "bonusBase": 24,
+          "requires": {
+            "selfHpBelowPct": 50
+          }
+        }
+      ],
+      "description": "Priority +1. A Brass Automaton dive with bonus damage while Wound-Spring is active (below 50% HP)."
+    },
+    "quick_foot_kick": {
+      "id": "quick_foot_kick",
+      "name": "Quick-Foot Kick",
+      "family": "beast",
+      "style": "melee",
+      "priority": 1,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 16
+        }
+      ],
+      "description": "Priority +1. A lightning kick dealing Beast damage."
+    },
+    "gilded_feint": {
+      "id": "gilded_feint",
+      "name": "Gilded Feint",
+      "family": "beast",
+      "style": "buff",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "applyStatus",
+          "statusId": "gilded_blur",
+          "target": "self",
+          "duration": 1
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "quickened",
+          "target": "self",
+          "duration": 2
+        }
+      ],
+      "description": "Blurs out of reach this round (attacks are 35% less likely to hit) and gains +25% Speed for 2 rounds."
+    },
+    "flank_leap": {
+      "id": "flank_leap",
+      "name": "Flank-Leap",
+      "family": "beast",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 2,
+      "effects": [
+        {
+          "kind": "conditionalBonus",
+          "base": 18,
+          "bonusBase": 16,
+          "requires": {
+            "targetSlower": true
+          }
+        }
+      ],
+      "description": "Bonus Beast damage against a slower target."
+    },
+    "hares_turn": {
+      "id": "hares_turn",
+      "name": "Hare's Turn",
+      "family": "beast",
+      "style": "melee",
+      "priority": 1,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "applyStatus",
+          "statusId": "braced",
+          "target": "self",
+          "duration": 1
+        },
+        {
+          "kind": "damage",
+          "base": 14
+        }
+      ],
+      "description": "Priority +1. Turns to meet the blow: takes 50% less damage this round and strikes back for Beast damage."
+    },
+    "briar_sprint": {
+      "id": "briar_sprint",
+      "name": "Briar-Sprint",
+      "family": "beast",
+      "style": "buff",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 4,
+      "effects": [
+        {
+          "kind": "cleanse",
+          "count": 2
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "quickened",
+          "target": "self",
+          "duration": 2,
+          "hitsAllAllies": true
+        }
+      ],
+      "description": "Shakes off up to 2 debuffs and gives the whole squad +25% Speed for 2 rounds."
+    },
+    "sun_bolt_rush": {
+      "id": "sun_bolt_rush",
+      "name": "Sun-Bolt Rush",
+      "family": "beast",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "conditionalBonus",
+          "base": 22,
+          "bonusBase": 24,
+          "requires": {
+            "selfHpBelowPct": 50
+          }
+        }
+      ],
+      "description": "A heavy Beast finisher with bonus damage while Enrage is active (below 50% HP)."
+    },
+    "golden_blur": {
+      "id": "golden_blur",
+      "name": "Golden Blur",
+      "family": "beast",
+      "style": "melee",
+      "priority": 1,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "multiHit",
+          "base": 14,
+          "minHits": 2,
+          "maxHits": 2
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "gilded_blur",
+          "target": "self",
+          "duration": 1
+        }
+      ],
+      "description": "Priority +1. Two quick Beast strikes, then blurs out of reach for the rest of the round."
+    },
+    "tithe_breakers_vow": {
+      "id": "tithe_breakers_vow",
+      "name": "Tithe-Breaker's Vow",
+      "family": "humanoid",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "conditionalBonus",
+          "base": 26,
+          "bonusBase": 22,
+          "requires": {
+            "targetHasBuff": true
+          }
+        }
+      ],
+      "description": "A heavy Humanoid strike with bonus damage against a buffed or shielded target."
+    },
+    "clean_ledger": {
+      "id": "clean_ledger",
+      "name": "Clean Ledger",
+      "family": "humanoid",
+      "style": "buff",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 4,
+      "targetAlly": true,
+      "effects": [
+        {
+          "kind": "heal",
+          "base": 32
+        },
+        {
+          "kind": "cleanse",
+          "count": 3
+        }
+      ],
+      "description": "Heals an ally and clears up to 3 debuffs and DoTs (strong against Scorch-Smoke burns)."
+    },
+    "true_bone_roar": {
+      "id": "true_bone_roar",
+      "name": "True-Bone Roar",
+      "family": "dragonkin",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 4,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 22
+        },
+        {
+          "kind": "dispel",
+          "count": 2
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "cowed",
+          "target": "enemy",
+          "duration": 2
+        }
+      ],
+      "description": "Dragonkin damage that strips up to 2 enemy buffs and Cows the target (-20% damage) for 2 rounds."
+    },
+    "hill_path_volley": {
+      "id": "hill_path_volley",
+      "name": "Hill-Path Volley",
+      "family": "humanoid",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "conditionalBonus",
+          "base": 18,
+          "bonusBase": 20,
+          "requires": {
+            "targetStatus": "snared"
+          }
+        }
+      ],
+      "description": "A volley of Humanoid shots with bonus damage against a Snared target."
+    },
+    "gilded_pinion": {
+      "id": "gilded_pinion",
+      "name": "Gilded Pinion",
+      "family": "brass_automaton",
+      "style": "melee",
+      "priority": 1,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 18
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "marked",
+          "target": "enemy",
+          "duration": 2
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "quickened",
+          "target": "self",
+          "duration": 2
+        }
+      ],
+      "description": "Priority +1. A Brass Automaton dive that Marks the target and gives the falcon +25% Speed for 2 rounds."
+    },
+    "harvest_hollow": {
+      "id": "harvest_hollow",
+      "name": "Harvest Hollow",
+      "family": "harvest_born",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 20
+        },
+        {
+          "kind": "extendStatus",
+          "statusId": "blinded",
+          "target": "enemy",
+          "by": 1
+        },
+        {
+          "kind": "extendStatus",
+          "statusId": "shrieked",
+          "target": "enemy",
+          "by": 1
+        },
+        {
+          "kind": "heal",
+          "base": 10
+        }
+      ],
+      "description": "Harvest-Born damage that keeps Blinded and Shrieked on the target 1 round longer, and heals the Chaff-devil slightly."
+    },
+    "year_siphon": {
+      "id": "year_siphon",
+      "name": "Year-Siphon",
+      "family": "hollowed_year",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 20
+        }
+      ],
+      "description": "Draws the years out of the target, dealing Hollowed Year damage."
+    },
+    "stolen_hour": {
+      "id": "stolen_hour",
+      "name": "Stolen Hour",
+      "family": "hollowed_year",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 12
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "cowed",
+          "target": "enemy",
+          "duration": 2
+        }
+      ],
+      "description": "Hollowed Year damage that Cows the target (-20% damage) for 2 rounds."
+    },
+    "dust_of_years": {
+      "id": "dust_of_years",
+      "name": "Dust of Years",
+      "family": "hollowed_year",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "dot",
+          "base": 10,
+          "duration": 3,
+          "statusId": "withering"
+        }
+      ],
+      "description": "Withers the target for Hollowed Year damage each round for 3 rounds."
+    },
+    "stoke_the_furnace": {
+      "id": "stoke_the_furnace",
+      "name": "Stoke the Furnace",
+      "family": "humanoid",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 2,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 12
+        },
+        {
+          "kind": "dot",
+          "base": 10,
+          "duration": 2,
+          "statusId": "burning"
+        }
+      ],
+      "description": "A shovel of live coals: Humanoid damage that Burns for 2 rounds."
+    },
+    "smoke_pot": {
+      "id": "smoke_pot",
+      "name": "Smoke-Pot",
+      "family": "humanoid",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 5,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 10
+        },
+        {
+          "kind": "setWeather",
+          "weatherId": "scorch_smoke",
+          "duration": 5
+        }
+      ],
+      "description": "Hurls a smoke-pot, dealing Humanoid damage and summoning Scorch-Smoke for 5 rounds."
+    },
+    "piston_ram": {
+      "id": "piston_ram",
+      "name": "Piston Ram",
+      "family": "brass_automaton",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "isBossOnly": true,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 22
+        }
+      ],
+      "description": "A brass piston slams forward, dealing Brass Automaton damage."
+    },
+    "scorch_bellows": {
+      "id": "scorch_bellows",
+      "name": "Scorch-Bellows",
+      "family": "brass_automaton",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 4,
+      "isBossOnly": true,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 20
+        },
+        {
+          "kind": "setWeather",
+          "weatherId": "scorch_smoke",
+          "duration": 5
+        }
+      ],
+      "description": "The bellows blast fake dragon-smoke: Brass Automaton damage and Scorch-Smoke for 5 rounds."
+    },
+    "dragon_roar": {
+      "id": "dragon_roar",
+      "name": "Dragon-Roar",
+      "family": "brass_automaton",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "isBossOnly": true,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 10
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "shrieked",
+          "target": "enemy",
+          "duration": 2
+        }
+      ],
+      "description": "A brass horn bellows a dragon's roar: light damage and Shrieked (-10% Accuracy) for 2 rounds."
+    },
+    "open_furnace": {
+      "id": "open_furnace",
+      "name": "Open Furnace",
+      "family": "brass_automaton",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "isBossOnly": true,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 46
+        },
+        {
+          "kind": "dot",
+          "base": 12,
+          "duration": 2,
+          "statusId": "burning"
+        }
+      ],
+      "description": "Telegraphed. The cracked casing vents the whole furnace: massive Brass Automaton damage and a 2-round Burn."
+    },
+    "frost_bell_chime": {
+      "id": "frost_bell_chime",
+      "name": "Frost-Bell Chime",
+      "family": "humanoid",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 20
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "marked",
+          "target": "enemy",
+          "duration": 2
+        }
+      ],
+      "description": "A clean silver bell-note that rings out the target's outline: steady damage and Marked (+15% damage taken) for 2 rounds."
+    },
+    "stagger_toll": {
+      "id": "stagger_toll",
+      "name": "Stagger Toll",
+      "family": "humanoid",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 95,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 14
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "stunned",
+          "target": "enemy",
+          "duration": 1
+        }
+      ],
+      "description": "A dead-stop low chime from Seren's Frost-Bell: light damage and Stuns the target for 1 round."
+    },
+    "frost_veil": {
+      "id": "frost_veil",
+      "name": "Frost-Veil",
+      "family": "humanoid",
+      "style": "buff",
+      "priority": 1,
+      "accuracy": 100,
+      "cooldown": 3,
+      "targetAlly": true,
+      "effects": [
+        {
+          "kind": "applyStatus",
+          "statusId": "braced",
+          "target": "self",
+          "duration": 2,
+          "hitsAllAllies": true
+        }
+      ],
+      "description": "Priority. Wraps the squad in a crystalline chime-ward, granting Braced (50% damage reduction) to all allies for 2 rounds."
+    },
+    "shatter_chime": {
+      "id": "shatter_chime",
+      "name": "Shatter-Chime",
+      "family": "humanoid",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 2,
+      "effects": [
+        {
+          "kind": "conditionalBonus",
+          "base": 20,
+          "bonusBase": 18,
+          "requires": {
+            "targetStatus": "marked"
+          }
+        }
+      ],
+      "description": "Strikes a resonant overtone: deals heavy bonus damage if the target is Marked."
+    },
+    "lullaby_note": {
+      "id": "lullaby_note",
+      "name": "Lullaby Note",
+      "family": "court_clockwork",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 2,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 16
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "cowed",
+          "target": "enemy",
+          "duration": 2
+        }
+      ],
+      "description": "A tiny mortal lullaby whistled in brass: Court-Clockwork damage and Cowed (-20% damage dealt) for 2 rounds."
+    },
+    "brass_trill": {
+      "id": "brass_trill",
+      "name": "Brass Trill",
+      "family": "court_clockwork",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 95,
+      "cooldown": 0,
+      "effects": [
+        {
+          "kind": "multiHit",
+          "base": 9,
+          "minHits": 2,
+          "maxHits": 3
+        }
+      ],
+      "description": "Darts in with clipped brass wings for 2 to 3 quick Court-Clockwork hits."
+    },
+    "wind_spring": {
+      "id": "wind_spring",
+      "name": "Wind Spring",
+      "family": "court_clockwork",
+      "style": "buff",
+      "priority": 1,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "applyStatus",
+          "statusId": "quickened",
+          "target": "self",
+          "duration": 3
+        },
+        {
+          "kind": "heal",
+          "base": 20
+        }
+      ],
+      "description": "Priority. Tightens its mainspring, restoring HP and granting Quickened (+25% Speed) for 3 rounds."
+    },
+    "hollow_whisper": {
+      "id": "hollow_whisper",
+      "name": "Hollow Whisper",
+      "family": "unnamed_echo",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 19
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "shrieked",
+          "target": "enemy",
+          "duration": 2
+        }
+      ],
+      "description": "A borrowed voice asking for its own name: Unnamed Echo damage and Shrieked (-10% Accuracy) for 2 rounds."
+    },
+    "glass_fang": {
+      "id": "glass_fang",
+      "name": "Glass Fang",
+      "family": "glass_frozen",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 21
+        }
+      ],
+      "description": "A jagged crystal lunge dealing steady Glass-Frozen damage."
+    },
+    "crystal_halberd": {
+      "id": "crystal_halberd",
+      "name": "Crystal Halberd",
+      "family": "glass_frozen",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 95,
+      "cooldown": 1,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 24
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "marked",
+          "target": "enemy",
+          "duration": 2
+        }
+      ],
+      "description": "A sweeping frost-glazed halberd cut: Glass-Frozen damage and Marked for 2 rounds."
+    },
+    "weir_sleet_surge": {
+      "id": "weir_sleet_surge",
+      "name": "Weir Sleet-Surge",
+      "family": "glass_frozen",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "isBossOnly": true,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 18
+        },
+        {
+          "kind": "setWeather",
+          "weatherId": "glass_sleet",
+          "duration": 5
+        }
+      ],
+      "description": "Ruptures a frozen sluice-pipe: Glass-Frozen damage and summons Glass-Sleet for 5 rounds."
+    },
+    "amber_glaze_slam": {
+      "id": "amber_glaze_slam",
+      "name": "Amber-Glaze Slam",
+      "family": "glass_frozen",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "isBossOnly": true,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 44
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "howl_amp",
+          "target": "enemy",
+          "duration": 1
+        }
+      ],
+      "description": "Telegraphed. The colossus brings both amber-veined fists down: heavy Glass-Frozen damage and Shattered Guard for 1 round."
+    },
+    "briar_snap": {
+      "id": "briar_snap",
+      "name": "Briar Snap",
+      "family": "beast",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 20
+        }
+      ],
+      "description": "A sharp winter-briar bite dealing steady Beast damage."
+    },
+    "frost_briar_snare": {
+      "id": "frost_briar_snare",
+      "name": "Frost-Briar Snare",
+      "family": "beast",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 12
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "snared",
+          "target": "enemy",
+          "duration": 2
+        }
+      ],
+      "description": "Tangles the foe's footing in rime-briars: light Beast damage and Snared for 2 rounds."
+    },
+    "burrow_slip": {
+      "id": "burrow_slip",
+      "name": "Burrow Slip",
+      "family": "beast",
+      "style": "buff",
+      "priority": 1,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "deflect"
+        }
+      ],
+      "description": "Priority +1. Slips under the snowline to avoid all incoming attacks for the current round."
+    },
+    "sun_lance": {
+      "id": "sun_lance",
+      "name": "Sun-Bronze Lance",
+      "family": "humanoid",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 22
+        }
+      ],
+      "description": "A disciplined thrust with a bronze-shod pike dealing steady Humanoid damage."
+    },
+    "ember_bolas": {
+      "id": "ember_bolas",
+      "name": "Ember Bolas",
+      "family": "humanoid",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 95,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 14
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "snared",
+          "target": "enemy",
+          "duration": 2
+        }
+      ],
+      "description": "Hurls heated border-bolas: Humanoid damage and Snared for 2 rounds."
+    },
+    "gilded_halberd": {
+      "id": "gilded_halberd",
+      "name": "Gilded Halberd",
+      "family": "court_clockwork",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 22
+        }
+      ],
+      "description": "A calibrated bronze-and-spring sweep dealing Court-Clockwork damage."
+    },
+    "chime_barrier": {
+      "id": "chime_barrier",
+      "name": "Chime Barrier",
+      "family": "court_clockwork",
+      "style": "buff",
+      "priority": 1,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "applyStatus",
+          "statusId": "braced",
+          "target": "self",
+          "duration": 2
+        }
+      ],
+      "description": "Priority +1. Locks its gilded plates into formation, granting Braced for 2 rounds."
+    },
+    "thaw_gale_command": {
+      "id": "thaw_gale_command",
+      "name": "Thaw-Gale Command",
+      "family": "humanoid",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "isBossOnly": true,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 18
+        },
+        {
+          "kind": "setWeather",
+          "weatherId": "thaw_gale",
+          "duration": 5
+        }
+      ],
+      "description": "Signals Summer's braziers to flare: Humanoid damage and summons Thaw-Gale for 5 rounds."
+    },
+    "solstice_reckoning": {
+      "id": "solstice_reckoning",
+      "name": "Solstice Reckoning",
+      "family": "humanoid",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "isBossOnly": true,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 42
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "marked",
+          "target": "enemy",
+          "duration": 2
+        }
+      ],
+      "description": "Telegraphed. Sun-Marshal Auren drives his bronze standard through your guard for heavy Humanoid damage and Marked for 2 rounds."
+    },
+    "rime_kick": {
+      "id": "rime_kick",
+      "name": "Rime Kick",
+      "family": "glass_frozen",
+      "style": "melee",
+      "priority": 1,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 20
+        }
+      ],
+      "description": "Priority +1. A crisp frost-shod kick dealing Glass-Frozen damage."
+    },
+    "frost_flake_echo": {
+      "id": "frost_flake_echo",
+      "name": "Frost-Flake Echo",
+      "family": "glass_frozen",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 2,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 15
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "marked",
+          "target": "enemy",
+          "duration": 2
+        }
+      ],
+      "description": "Sheds frost-chips echoing a forgotten name: Glass-Frozen damage and Marked for 2 rounds."
+    },
+    "hush_hop": {
+      "id": "hush_hop",
+      "name": "Hush Hop",
+      "family": "glass_frozen",
+      "style": "buff",
+      "priority": 1,
+      "accuracy": 100,
+      "cooldown": 3,
+      "effects": [
+        {
+          "kind": "applyStatus",
+          "statusId": "deflecting",
+          "target": "self",
+          "duration": 1
+        }
+      ],
+      "description": "Priority +1. Darts into a pocket of Rime-Hush, deflecting the next incoming attack."
+    },
+    "carillon_toll": {
+      "id": "carillon_toll",
+      "name": "Carillon Toll",
+      "family": "court_clockwork",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "isBossOnly": true,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 20
+        },
+        {
+          "kind": "setWeather",
+          "weatherId": "bell_fog",
+          "duration": 5
+        }
+      ],
+      "description": "Strikes the iron belfry drums: Court-Clockwork damage and summons Bell-Fog for 5 rounds."
+    },
+    "iron_clapper_sweep": {
+      "id": "iron_clapper_sweep",
+      "name": "Iron Clapper Sweep",
+      "family": "court_clockwork",
+      "style": "melee",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "isBossOnly": true,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 26
+        }
+      ],
+      "description": "Swings a weighted bronze clapper across the sluice for solid Court-Clockwork damage."
+    },
+    "peal_of_silence": {
+      "id": "peal_of_silence",
+      "name": "Peal of Silence",
+      "family": "court_clockwork",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "isBossOnly": true,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 44
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "stunned",
+          "target": "enemy",
+          "duration": 1
+        }
+      ],
+      "description": "Telegraphed. The Grand Carillon looses a deafening bronze peal: heavy Court-Clockwork damage and Stunned for 1 round."
+    },
+    "anchor_hum": {
+      "id": "anchor_hum",
+      "name": "Frozen Resonance",
+      "family": "glass_frozen",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 14
+        },
+        {
+          "kind": "applyStatus",
+          "statusId": "snared",
+          "target": "enemy",
+          "duration": 1
+        }
+      ],
+      "description": "Pulses with locked-season frost: Glass-Frozen damage and Snared for 1 round."
+    },
+    "crown_echo_rend": {
+      "id": "crown_echo_rend",
+      "name": "Crown-Echo Rend",
+      "family": "unnamed_echo",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 0,
+      "isBossOnly": true,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 24
+        }
+      ],
+      "description": "A sweep of colliding seasonal frost and nameless memory dealing Unnamed Echo damage."
+    },
+    "solstice_bell_toll": {
+      "id": "solstice_bell_toll",
+      "name": "Solstice Bell-Toll",
+      "family": "unnamed_echo",
+      "style": "spell",
+      "priority": 0,
+      "accuracy": 100,
+      "cooldown": 3,
+      "isBossOnly": true,
+      "effects": [
+        {
+          "kind": "damage",
+          "base": 18
+        },
+        {
+          "kind": "setWeather",
+          "weatherId": "bell_fog",
+          "duration": 5
+        }
+      ],
+      "description": "Turns the stalled Wheel: Unnamed Echo damage and shrouds the Dais in Bell-Fog for 5 rounds."
     }
   }
 }
